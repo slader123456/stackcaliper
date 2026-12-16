@@ -1,5 +1,5 @@
 name: "StackCaliper PR Cost, CVE & EOL Guard"
-description: "Scans repositories for retiring billing rails, EOL Python/Node runtimes, Cloudflare config traps, retired LLMs, and leaked keys."
+description: "Scans repositories for retiring billing rails, EOL Python/Node runtimes, edge config traps, retired LLMs, and leaked keys."
 author: "slader123456"
 
 inputs:

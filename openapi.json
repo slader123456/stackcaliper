@@ -1,6 +1,6 @@
 {
   "info": {
-    "description": "Priority-ordered AI coding/writing/reasoning benchmarks, pricing diffs, NVD/CISA CVEs, runtime EOL dates, live ISO currency conversion, Remote MCP tools, Account/Alert webhooks, Zero Trust owner controls, and A3 SVG technical plates.",
+    "description": "Priority-ordered AI coding/writing/reasoning benchmarks, pricing diffs, NVD/CISA CVEs, runtime EOL dates, live ISO currency conversion, 12-language localization, Remote MCP tools, Account/Alert webhooks, and A3 SVG technical plates.",
     "title": "StackCaliper AI Benchmarks, Pricing Diff, CVE & Vector Plate API",
     "version": "1.2.0"
   },
@@ -14,6 +14,16 @@
           }
         },
         "summary": "Configure Email, Slack, Discord, and signed JSON alert webhooks"
+      }
+    },
+    "/api/v1/account/alerts/test": {
+      "post": {
+        "responses": {
+          "200": {
+            "description": "Dispatched"
+          }
+        },
+        "summary": "Send verified live test notification across configured channels"
       }
     },
     "/api/v1/account/keys/rotate": {
@@ -34,29 +44,6 @@
           }
         },
         "summary": "Inspect signed-in user tier, stored key, and alert webhooks"
-      }
-    },
-    "/api/v1/admin/config": {
-      "post": {
-        "responses": {
-          "200": {
-            "description": "Updated"
-          }
-        },
-        "summary": "Update dynamic pricing, checkout URLs, currency, and copy in KV"
-      }
-    },
-    "/api/v1/admin/overview": {
-      "get": {
-        "responses": {
-          "200": {
-            "description": "Owner summary"
-          },
-          "403": {
-            "description": "Access JWT required"
-          }
-        },
-        "summary": "Zero Trust owner overview for admin.stackcaliper.ca"
       }
     },
     "/api/v1/advisories": {
@@ -96,7 +83,17 @@
             "description": "Created"
           }
         },
-        "summary": "Create StackCaliper account and mint initial sc_live_* key"
+        "summary": "Create StackCaliper account and generate initial sc_live_* API key"
+      }
+    },
+    "/api/v1/auth/reset-password": {
+      "post": {
+        "responses": {
+          "200": {
+            "description": "Password updated"
+          }
+        },
+        "summary": "Complete single-use token password reset"
       }
     },
     "/api/v1/badges/{badge}.svg": {
@@ -161,6 +158,27 @@
               ],
               "type": "string"
             }
+          },
+          {
+            "in": "query",
+            "name": "lang",
+            "schema": {
+              "enum": [
+                "en",
+                "fr",
+                "es",
+                "de",
+                "pt",
+                "it",
+                "nl",
+                "ja",
+                "ko",
+                "zh",
+                "hi",
+                "ar"
+              ],
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -168,7 +186,7 @@
             "description": "Ranked recommendations"
           }
         },
-        "summary": "Rank best AI models by task (coding, writing, reasoning, value, cheap) in any supported currency"
+        "summary": "Rank best AI models by task (coding, writing, reasoning, value, cheap) in any supported currency & language"
       }
     },
     "/api/v1/catalog": {
@@ -199,6 +217,27 @@
                 "GBP",
                 "AUD",
                 "JPY"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "lang",
+            "schema": {
+              "enum": [
+                "en",
+                "fr",
+                "es",
+                "de",
+                "pt",
+                "it",
+                "nl",
+                "ja",
+                "ko",
+                "zh",
+                "hi",
+                "ar"
               ],
               "type": "string"
             }
@@ -279,7 +318,17 @@
             "description": "OK"
           }
         },
-        "summary": "Service health, freshness, and circuit-breaker state"
+        "summary": "Public service availability check"
+      }
+    },
+    "/api/v1/languages": {
+      "get": {
+        "responses": {
+          "200": {
+            "description": "Language directory"
+          }
+        },
+        "summary": "Supported display languages (12 locales including RTL Arabic)"
       }
     },
     "/api/v1/pricing/estimate": {
@@ -299,7 +348,7 @@
             "description": "Public config"
           }
         },
-        "summary": "Public dynamic banner, pricing, checkout, and currency defaults"
+        "summary": "Public dynamic banner, pricing, currency, and language defaults"
       }
     },
     "/api/v1/webhooks/billing": {
@@ -309,7 +358,7 @@
             "description": "Processed"
           }
         },
-        "summary": "HMAC-SHA256 Polar.sh / Stripe payment entitlement webhook"
+        "summary": "Signed payment entitlement notification webhook"
       }
     },
     "/feed.xml": {
@@ -329,16 +378,13 @@
             "description": "JSON-RPC 2.0"
           }
         },
-        "summary": "Remote MCP JSON-RPC 2.0 server with 5 multi-currency tools"
+        "summary": "Remote MCP JSON-RPC 2.0 server with 5 multi-currency and multi-language tools"
       }
     }
   },
   "servers": [
     {
       "url": "https://stackcaliper.ca"
-    },
-    {
-      "url": "https://stg.stackcaliper.ca"
     },
     {
       "url": "http://127.0.0.1:8787"

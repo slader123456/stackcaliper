@@ -1,6 +1,6 @@
 # 1. 5-Minute GitHub Action Setup
 
-StackCaliper checks your Pull Requests automatically so expired runtimes, retiring payment APIs, missing Cloudflare limits, and leaked API keys never merge silently.
+StackCaliper checks your Pull Requests automatically so expired runtimes, retiring payment APIs, missing edge worker limits, and leaked API keys never merge silently.
 
 1. In your GitHub repo, create `.github/workflows/stackcaliper.yml`:
 

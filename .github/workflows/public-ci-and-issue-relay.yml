@@ -36,7 +36,6 @@ jobs:
     timeout-minutes: 5
     steps:
       - name: Dispatch sanitized issue metadata to stackcaliper-core
-        if: env.CORE_DISPATCH_PAT != ''
         env:
           CORE_DISPATCH_PAT: ${{ secrets.CORE_DISPATCH_PAT }}
           ISSUE_NUMBER: ${{ github.event.issue.number }}
@@ -47,6 +46,10 @@ jobs:
         run: |
           python3 - <<'PY'
           import json, os, urllib.request
+          token = (os.environ.get("CORE_DISPATCH_PAT") or "").strip()
+          if not token:
+              print("::warning::CORE_DISPATCH_PAT secret is not set; skipping private core dispatch.")
+              raise SystemExit(0)
           payload = {
               "event_type": "public_issue_opened",
               "client_payload": {
@@ -62,8 +65,8 @@ jobs:
               data=json.dumps(payload).encode("utf-8"),
               headers={
                   "Accept": "application/vnd.github+json",
-                  "Authorization": f"Bearer {os.environ['CORE_DISPATCH_PAT']}",
-                  "User-Agent": "StackCaliper-Issue-Relay/1.1",
+                  "Authorization": f"Bearer {token}",
+                  "User-Agent": "StackCaliper-Issue-Relay/1.3",
               },
               method="POST",
           )

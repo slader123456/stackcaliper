@@ -41,6 +41,7 @@ Formats supported: `--format text`, `--format json`, `--format sarif`.
 
 Add `https://stackcaliper.ca/mcp` to Cursor, Claude Desktop, or Windsurf.
 Available tools: `query_sku_diffs`, `estimate_workload_cost`, `recommend_model_for_task`, `audit_cve_and_eol`, `render_architecture_blueprint`.
+All REST and MCP tools support 6 currencies (`?currency=USD|CAD|EUR|GBP|AUD|JPY`) and 12 languages (`?lang=en|fr|es|de|pt|it|nl|ja|ko|zh|hi|ar`).
 
 ## Documentation & Support
 
