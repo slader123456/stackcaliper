@@ -1,0 +1,72 @@
+name: "Public Guard CI & Issue Relay"
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  issues:
+    types: ["opened"]
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  rust-guard-ci:
+    if: github.event_name != 'issues'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout public repo
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+
+      - name: Run Rust Guard unit tests and clippy
+        run: |
+          export PATH="${HOME}/.cargo/bin:${PATH}"
+          cargo test --manifest-path rust-guard/Cargo.toml
+          cargo clippy --manifest-path rust-guard/Cargo.toml -- -D warnings
+          cargo run --manifest-path rust-guard/Cargo.toml -- . --strict
+
+  relay-issue-to-core:
+    if: github.event_name == 'issues'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Dispatch sanitized issue metadata to stackcaliper-core
+        if: env.CORE_DISPATCH_PAT != ''
+        env:
+          CORE_DISPATCH_PAT: ${{ secrets.CORE_DISPATCH_PAT }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+          ISSUE_URL: ${{ github.event.issue.html_url }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request
+          payload = {
+              "event_type": "public_issue_opened",
+              "client_payload": {
+                  "issue_number": int(os.environ.get("ISSUE_NUMBER", "0") or "0"),
+                  "title": (os.environ.get("ISSUE_TITLE") or "")[:200],
+                  "body": (os.environ.get("ISSUE_BODY") or "")[:2000],
+                  "author": (os.environ.get("ISSUE_AUTHOR") or "")[:64],
+                  "html_url": (os.environ.get("ISSUE_URL") or "")[:300],
+              },
+          }
+          req = urllib.request.Request(
+              "https://api.github.com/repos/slader123456/stackcaliper-core/dispatches",
+              data=json.dumps(payload).encode("utf-8"),
+              headers={
+                  "Accept": "application/vnd.github+json",
+                  "Authorization": f"Bearer {os.environ['CORE_DISPATCH_PAT']}",
+                  "User-Agent": "StackCaliper-Issue-Relay/1.1",
+              },
+              method="POST",
+          )
+          with urllib.request.urlopen(req, timeout=10) as resp:
+              print("Dispatched status:", resp.status)
+          PY

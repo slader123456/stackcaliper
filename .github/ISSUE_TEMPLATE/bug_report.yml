@@ -1,0 +1,19 @@
+name: Bug Report
+description: Report a scanner false positive, false negative, or wrong AI/CVE metric
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: input
+    id: component
+    attributes:
+      label: Area
+      placeholder: "rust-guard / benchmark recommender / CVE feed / MCP server"
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to Reproduce & Expected Output
+      placeholder: "Share the command run, target config snippet (redact secrets!), and expected result."
+    validations:
+      required: true

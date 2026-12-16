@@ -1,0 +1,19 @@
+name: Data Source Request
+description: Suggest a new AI model, cloud region rate, benchmark, or runtime EOL tracker
+title: "[Feed]: "
+labels: ["enhancement"]
+body:
+  - type: input
+    id: vendor
+    attributes:
+      label: Provider / Ecosystem
+      placeholder: "e.g., Anthropic, Go, Postgres, Fastly"
+    validations:
+      required: true
+  - type: input
+    id: source_url
+    attributes:
+      label: Official Documentation or JSON Feed URL (HTTPS)
+      placeholder: "https://..."
+    validations:
+      required: true

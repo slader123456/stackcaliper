@@ -1,0 +1,62 @@
+name: "StackCaliper PR Cost, CVE & EOL Guard"
+description: "Scans repositories for retiring billing rails, EOL Python/Node runtimes, Cloudflare config traps, retired LLMs, and leaked keys."
+author: "slader123456"
+
+inputs:
+  target-path:
+    description: "Repository directory or file to scan"
+    required: false
+    default: "."
+  output-format:
+    description: "Output format: text, json, or sarif"
+    required: false
+    default: "text"
+  fail-on-findings:
+    description: "Exit non-zero if any findings are detected"
+    required: false
+    default: "true"
+
+outputs:
+  findings-count:
+    description: "Total count of findings detected"
+    value: ${{ steps.scan.outputs.count }}
+
+runs:
+  using: "composite"
+  steps:
+    - name: Run StackCaliper Rust Guard
+      id: scan
+      shell: bash
+      env:
+        ACTION_DIR: ${{ github.action_path }}
+        INPUT_TARGET_PATH: ${{ inputs.target-path }}
+        INPUT_OUTPUT_FORMAT: ${{ inputs.output-format }}
+        INPUT_FAIL_ON_FINDINGS: ${{ inputs.fail-on-findings }}
+      run: |
+        set -euo pipefail
+        case "${INPUT_OUTPUT_FORMAT}" in
+          text|json|sarif) ;;
+          *)
+            echo "::error::Invalid output-format '${INPUT_OUTPUT_FORMAT}'. Expected text, json, or sarif."
+            exit 2
+            ;;
+        esac
+        TARGET="${INPUT_TARGET_PATH:-.}"
+        case "${TARGET}" in
+          -*) TARGET="./${TARGET}" ;;
+        esac
+        EXTRA_FLAGS=()
+        if [ "${INPUT_FAIL_ON_FINDINGS}" = "true" ]; then
+          EXTRA_FLAGS+=(--strict)
+        fi
+        cargo build --release --manifest-path "${ACTION_DIR}/rust-guard/Cargo.toml" --quiet
+        set +e
+        OUT="$("${ACTION_DIR}/rust-guard/target/release/stackcaliper-guard" "${TARGET}" --format "${INPUT_OUTPUT_FORMAT}" "${EXTRA_FLAGS[@]}")"
+        RC=$?
+        set -e
+        printf '%s\n' "${OUT}"
+        COUNT="$(cargo run --quiet --manifest-path "${ACTION_DIR}/rust-guard/Cargo.toml" -- "${TARGET}" --format json | python3 -c 'import json,sys; print(json.load(sys.stdin).get("count", 0))')"
+        if [ -n "${GITHUB_OUTPUT:-}" ]; then
+          printf 'count=%s\n' "${COUNT}" >> "${GITHUB_OUTPUT}"
+        fi
+        exit "${RC}"

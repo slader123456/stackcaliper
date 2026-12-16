@@ -1,0 +1,347 @@
+{
+  "info": {
+    "description": "Priority-ordered AI coding/writing/reasoning benchmarks, pricing diffs, NVD/CISA CVEs, runtime EOL dates, live ISO currency conversion, Remote MCP tools, Account/Alert webhooks, Zero Trust owner controls, and A3 SVG technical plates.",
+    "title": "StackCaliper AI Benchmarks, Pricing Diff, CVE & Vector Plate API",
+    "version": "1.2.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/api/v1/account/alerts": {
+      "post": {
+        "responses": {
+          "200": {
+            "description": "Saved"
+          }
+        },
+        "summary": "Configure Email, Slack, Discord, and signed JSON alert webhooks"
+      }
+    },
+    "/api/v1/account/keys/rotate": {
+      "post": {
+        "responses": {
+          "200": {
+            "description": "New key issued"
+          }
+        },
+        "summary": "Rotate compromised sc_live_* key immediately"
+      }
+    },
+    "/api/v1/account/me": {
+      "get": {
+        "responses": {
+          "200": {
+            "description": "Account profile"
+          }
+        },
+        "summary": "Inspect signed-in user tier, stored key, and alert webhooks"
+      }
+    },
+    "/api/v1/admin/config": {
+      "post": {
+        "responses": {
+          "200": {
+            "description": "Updated"
+          }
+        },
+        "summary": "Update dynamic pricing, checkout URLs, currency, and copy in KV"
+      }
+    },
+    "/api/v1/admin/overview": {
+      "get": {
+        "responses": {
+          "200": {
+            "description": "Owner summary"
+          },
+          "403": {
+            "description": "Access JWT required"
+          }
+        },
+        "summary": "Zero Trust owner overview for admin.stackcaliper.ca"
+      }
+    },
+    "/api/v1/advisories": {
+      "get": {
+        "responses": {
+          "200": {
+            "description": "Advisories"
+          }
+        },
+        "summary": "Runtime EOL sunsets and NVD/OSV/KEV CVEs with EPSS probabilities"
+      }
+    },
+    "/api/v1/auth/forgot-password": {
+      "post": {
+        "responses": {
+          "200": {
+            "description": "Generic OK"
+          }
+        },
+        "summary": "Anti-enumeration password reset email dispatch"
+      }
+    },
+    "/api/v1/auth/login": {
+      "post": {
+        "responses": {
+          "200": {
+            "description": "Authenticated"
+          }
+        },
+        "summary": "Sign in to account portal"
+      }
+    },
+    "/api/v1/auth/register": {
+      "post": {
+        "responses": {
+          "201": {
+            "description": "Created"
+          }
+        },
+        "summary": "Create StackCaliper account and mint initial sc_live_* key"
+      }
+    },
+    "/api/v1/badges/{badge}.svg": {
+      "get": {
+        "responses": {
+          "200": {
+            "description": "SVG badge"
+          }
+        },
+        "summary": "Live embeddable SVG README badges"
+      }
+    },
+    "/api/v1/benchmarks/recommend": {
+      "get": {
+        "parameters": [
+          {
+            "in": "query",
+            "name": "task",
+            "schema": {
+              "enum": [
+                "coding",
+                "writing",
+                "reasoning",
+                "value",
+                "cheap"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "input_millions",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "output_millions",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "current_sku",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "currency",
+            "schema": {
+              "enum": [
+                "USD",
+                "CAD",
+                "EUR",
+                "GBP",
+                "AUD",
+                "JPY"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Ranked recommendations"
+          }
+        },
+        "summary": "Rank best AI models by task (coding, writing, reasoning, value, cheap) in any supported currency"
+      }
+    },
+    "/api/v1/catalog": {
+      "get": {
+        "parameters": [
+          {
+            "in": "query",
+            "name": "vertical",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "provider",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "currency",
+            "schema": {
+              "enum": [
+                "USD",
+                "CAD",
+                "EUR",
+                "GBP",
+                "AUD",
+                "JPY"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Catalog records list"
+          }
+        },
+        "summary": "Query priority-sorted catalog (15-row preview unauthenticated; 100% + remediation docs authenticated)"
+      }
+    },
+    "/api/v1/currencies": {
+      "get": {
+        "responses": {
+          "200": {
+            "description": "FX rates table"
+          }
+        },
+        "summary": "Supported ISO 4217 display currencies and live FX rates from USD"
+      }
+    },
+    "/api/v1/diffs": {
+      "get": {
+        "responses": {
+          "200": {
+            "description": "Diff list"
+          }
+        },
+        "summary": "Priority-ordered verified pricing, benchmark, EOL, and CVE diffs"
+      }
+    },
+    "/api/v1/foundry/render": {
+      "get": {
+        "parameters": [
+          {
+            "in": "query",
+            "name": "preset",
+            "schema": {
+              "enum": [
+                "ai-coding-pareto-frontier",
+                "task-benchmark-matrix",
+                "compute-cost-contour",
+                "price-change-velocity",
+                "cve-exploit-matrix",
+                "deprecation-chronicle",
+                "cloud-storage-egress-bars",
+                "edge-topology-grid"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "theme",
+            "schema": {
+              "enum": [
+                "archival",
+                "instrument"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "SVG 1.1 plate"
+          }
+        },
+        "summary": "Render one of 8 A3 SVG technical plates"
+      }
+    },
+    "/api/v1/health": {
+      "get": {
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "summary": "Service health, freshness, and circuit-breaker state"
+      }
+    },
+    "/api/v1/pricing/estimate": {
+      "get": {
+        "responses": {
+          "200": {
+            "description": "Sorted SKU estimates"
+          }
+        },
+        "summary": "Compare monthly spend across AI token SKUs in chosen currency"
+      }
+    },
+    "/api/v1/site-config": {
+      "get": {
+        "responses": {
+          "200": {
+            "description": "Public config"
+          }
+        },
+        "summary": "Public dynamic banner, pricing, checkout, and currency defaults"
+      }
+    },
+    "/api/v1/webhooks/billing": {
+      "post": {
+        "responses": {
+          "200": {
+            "description": "Processed"
+          }
+        },
+        "summary": "HMAC-SHA256 Polar.sh / Stripe payment entitlement webhook"
+      }
+    },
+    "/feed.xml": {
+      "get": {
+        "responses": {
+          "200": {
+            "description": "Atom XML"
+          }
+        },
+        "summary": "Atom 1.0 RSS subscription feed"
+      }
+    },
+    "/mcp": {
+      "post": {
+        "responses": {
+          "200": {
+            "description": "JSON-RPC 2.0"
+          }
+        },
+        "summary": "Remote MCP JSON-RPC 2.0 server with 5 multi-currency tools"
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://stackcaliper.ca"
+    },
+    {
+      "url": "https://stg.stackcaliper.ca"
+    },
+    {
+      "url": "http://127.0.0.1:8787"
+    }
+  ]
+}

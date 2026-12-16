@@ -1,0 +1,17 @@
+[package]
+name = "stackcaliper-guard"
+version = "1.1.0"
+edition = "2021"
+license = "MIT"
+description = "Fast zero-dependency repository guard for AI cost drift, EOL runtimes, Cloudflare caps, and credential leaks."
+repository = "https://github.com/slader123456/stackcaliper"
+homepage = "https://stackcaliper.ca"
+
+[[bin]]
+name = "stackcaliper-guard"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = 3
+lto = true
+strip = true
