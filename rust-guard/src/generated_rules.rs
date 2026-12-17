@@ -214,6 +214,20 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
     CompiledRule {
         id: "SC-ADV-0016",
         category: "advisories",
+        scope: "iac",
+        match_kind: "contains_ci",
+        needle: "microsoft-windows-/-azure-arc-host-agent:0.0.0",
+        min_tail: 0,
+        level: "error",
+        name: "CVE-2026-21519 (microsoft-windows-/-azure-arc-host-agent)",
+        short_description: "Detect vulnerable pin 'microsoft-windows-/-azure-arc-host-agent:0.0.0' for CVE-2026-21519.",
+        message: "CVE-2026-21519 vulnerable Cloud dependency/image pin 'microsoft-windows-/-azure-arc-host-agent:0.0.0' detected.",
+        remediation: "Apply November/December 2026 Azure Update Manager security patches across Windows & Arc hosts. (https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-21519)",
+        monthly_savings_usd: 0,
+    },
+    CompiledRule {
+        id: "SC-ADV-0017",
+        category: "advisories",
         scope: "dockerfile",
         match_kind: "contains_ci",
         needle: "xz-utils:5.6.0",
@@ -226,7 +240,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0017",
+        id: "SC-ADV-0018",
         category: "advisories",
         scope: "dockerfile",
         match_kind: "contains_ci",
@@ -240,7 +254,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0018",
+        id: "SC-ADV-0019",
         category: "advisories",
         scope: "dockerfile",
         match_kind: "contains_ci",
@@ -254,7 +268,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0019",
+        id: "SC-ADV-0020",
         category: "advisories",
         scope: "dockerfile",
         match_kind: "contains_ci",
@@ -268,7 +282,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0020",
+        id: "SC-ADV-0021",
         category: "advisories",
         scope: "iac",
         match_kind: "contains_ci",
@@ -282,7 +296,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0021",
+        id: "SC-ADV-0022",
         category: "advisories",
         scope: "iac",
         match_kind: "contains_ci",
@@ -296,7 +310,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0022",
+        id: "SC-ADV-0023",
         category: "advisories",
         scope: "iac",
         match_kind: "contains_ci",
@@ -310,7 +324,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0023",
+        id: "SC-ADV-0024",
         category: "advisories",
         scope: "iac",
         match_kind: "contains_ci",
@@ -324,7 +338,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0024",
+        id: "SC-ADV-0025",
         category: "advisories",
         scope: "iac",
         match_kind: "contains_ci",
@@ -338,7 +352,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0025",
+        id: "SC-ADV-0026",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -352,7 +366,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0026",
+        id: "SC-ADV-0027",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -366,7 +380,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0027",
+        id: "SC-ADV-0028",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -380,7 +394,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0028",
+        id: "SC-ADV-0029",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -394,7 +408,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0029",
+        id: "SC-ADV-0030",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -408,7 +422,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0030",
+        id: "SC-ADV-0031",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -422,7 +436,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0031",
+        id: "SC-ADV-0032",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -436,7 +450,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0032",
+        id: "SC-ADV-0033",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -450,7 +464,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0033",
+        id: "SC-ADV-0034",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -464,7 +478,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0034",
+        id: "SC-ADV-0035",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -478,7 +492,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0035",
+        id: "SC-ADV-0036",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -492,7 +506,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0036",
+        id: "SC-ADV-0037",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -506,7 +520,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0037",
+        id: "SC-ADV-0038",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -520,7 +534,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0038",
+        id: "SC-ADV-0039",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -534,7 +548,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0039",
+        id: "SC-ADV-0040",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -548,7 +562,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0040",
+        id: "SC-ADV-0041",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -562,7 +576,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0041",
+        id: "SC-ADV-0042",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -576,7 +590,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0042",
+        id: "SC-ADV-0043",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -590,7 +604,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0043",
+        id: "SC-ADV-0044",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -604,7 +618,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0044",
+        id: "SC-ADV-0045",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -618,7 +632,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0045",
+        id: "SC-ADV-0046",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -632,7 +646,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0046",
+        id: "SC-ADV-0047",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -646,7 +660,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0047",
+        id: "SC-ADV-0048",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -660,7 +674,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0048",
+        id: "SC-ADV-0049",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -674,7 +688,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0049",
+        id: "SC-ADV-0050",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -688,7 +702,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0050",
+        id: "SC-ADV-0051",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -702,7 +716,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0051",
+        id: "SC-ADV-0052",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -716,7 +730,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0052",
+        id: "SC-ADV-0053",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -730,7 +744,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0053",
+        id: "SC-ADV-0054",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -744,7 +758,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0054",
+        id: "SC-ADV-0055",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -758,7 +772,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0055",
+        id: "SC-ADV-0056",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -772,7 +786,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0056",
+        id: "SC-ADV-0057",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -786,7 +800,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0057",
+        id: "SC-ADV-0058",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -800,7 +814,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0058",
+        id: "SC-ADV-0059",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -814,7 +828,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0059",
+        id: "SC-ADV-0060",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -828,7 +842,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0060",
+        id: "SC-ADV-0061",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -842,7 +856,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0061",
+        id: "SC-ADV-0062",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -856,7 +870,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0062",
+        id: "SC-ADV-0063",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -870,7 +884,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0063",
+        id: "SC-ADV-0064",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -884,7 +898,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0064",
+        id: "SC-ADV-0065",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -898,7 +912,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0065",
+        id: "SC-ADV-0066",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -912,7 +926,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0066",
+        id: "SC-ADV-0067",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -926,7 +940,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0067",
+        id: "SC-ADV-0068",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -940,7 +954,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0068",
+        id: "SC-ADV-0069",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -954,7 +968,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0069",
+        id: "SC-ADV-0070",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -968,7 +982,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0070",
+        id: "SC-ADV-0071",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -982,7 +996,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0071",
+        id: "SC-ADV-0072",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -996,7 +1010,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0072",
+        id: "SC-ADV-0073",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -1010,7 +1024,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0073",
+        id: "SC-ADV-0074",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -1024,7 +1038,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0074",
+        id: "SC-ADV-0075",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -1038,7 +1052,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0075",
+        id: "SC-ADV-0076",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -1052,7 +1066,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0076",
+        id: "SC-ADV-0077",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -1066,7 +1080,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0077",
+        id: "SC-ADV-0078",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -1080,7 +1094,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0078",
+        id: "SC-ADV-0079",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -1094,7 +1108,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0079",
+        id: "SC-ADV-0080",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -1108,7 +1122,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0080",
+        id: "SC-ADV-0081",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -1122,7 +1136,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0081",
+        id: "SC-ADV-0082",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -1136,7 +1150,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0082",
+        id: "SC-ADV-0083",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -1150,7 +1164,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0083",
+        id: "SC-ADV-0084",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -1164,7 +1178,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0084",
+        id: "SC-ADV-0085",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -1178,7 +1192,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0085",
+        id: "SC-ADV-0086",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -1192,7 +1206,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0086",
+        id: "SC-ADV-0087",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -1206,7 +1220,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0087",
+        id: "SC-ADV-0088",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -1220,7 +1234,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0088",
+        id: "SC-ADV-0089",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -1234,7 +1248,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0089",
+        id: "SC-ADV-0090",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -1248,7 +1262,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0090",
+        id: "SC-ADV-0091",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -1262,7 +1276,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0091",
+        id: "SC-ADV-0092",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -1276,7 +1290,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0092",
+        id: "SC-ADV-0093",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -1290,7 +1304,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0093",
+        id: "SC-ADV-0094",
         category: "advisories",
         scope: "iac",
         match_kind: "contains_ci",
@@ -1304,7 +1318,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0094",
+        id: "SC-ADV-0095",
         category: "advisories",
         scope: "iac",
         match_kind: "contains_ci",
@@ -1318,7 +1332,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0095",
+        id: "SC-ADV-0096",
         category: "advisories",
         scope: "iac",
         match_kind: "contains_ci",
@@ -1332,7 +1346,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0096",
+        id: "SC-ADV-0097",
         category: "advisories",
         scope: "iac",
         match_kind: "contains_ci",
@@ -1346,7 +1360,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0097",
+        id: "SC-ADV-0098",
         category: "advisories",
         scope: "iac",
         match_kind: "contains_ci",
@@ -1360,7 +1374,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0098",
+        id: "SC-ADV-0099",
         category: "advisories",
         scope: "iac",
         match_kind: "contains_ci",
@@ -1374,7 +1388,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0099",
+        id: "SC-ADV-0100",
         category: "advisories",
         scope: "iac",
         match_kind: "contains_ci",
@@ -1388,7 +1402,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0100",
+        id: "SC-ADV-0101",
         category: "advisories",
         scope: "iac",
         match_kind: "contains_ci",
@@ -1402,7 +1416,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0101",
+        id: "SC-ADV-0102",
         category: "advisories",
         scope: "iac",
         match_kind: "contains_ci",
@@ -1416,7 +1430,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0102",
+        id: "SC-ADV-0103",
         category: "advisories",
         scope: "iac",
         match_kind: "contains_ci",
@@ -1430,7 +1444,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0103",
+        id: "SC-ADV-0104",
         category: "advisories",
         scope: "iac",
         match_kind: "contains_ci",
@@ -1444,7 +1458,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0104",
+        id: "SC-ADV-0105",
         category: "advisories",
         scope: "iac",
         match_kind: "contains_ci",
@@ -1458,7 +1472,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0105",
+        id: "SC-ADV-0106",
         category: "advisories",
         scope: "iac",
         match_kind: "contains_ci",
@@ -1472,7 +1486,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0106",
+        id: "SC-ADV-0107",
         category: "advisories",
         scope: "iac",
         match_kind: "contains_ci",
@@ -1486,7 +1500,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0107",
+        id: "SC-ADV-0108",
         category: "advisories",
         scope: "iac",
         match_kind: "contains_ci",
@@ -1500,7 +1514,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0108",
+        id: "SC-ADV-0109",
         category: "advisories",
         scope: "iac",
         match_kind: "contains_ci",
@@ -1514,7 +1528,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0109",
+        id: "SC-ADV-0110",
         category: "advisories",
         scope: "iac",
         match_kind: "contains_ci",
@@ -1528,7 +1542,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0110",
+        id: "SC-ADV-0111",
         category: "advisories",
         scope: "iac",
         match_kind: "contains_ci",
@@ -1542,7 +1556,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0111",
+        id: "SC-ADV-0112",
         category: "advisories",
         scope: "iac",
         match_kind: "contains_ci",
@@ -1556,7 +1570,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0112",
+        id: "SC-ADV-0113",
         category: "advisories",
         scope: "iac",
         match_kind: "contains_ci",
@@ -1570,7 +1584,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0113",
+        id: "SC-ADV-0114",
         category: "advisories",
         scope: "iac",
         match_kind: "contains_ci",
@@ -1584,7 +1598,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0114",
+        id: "SC-ADV-0115",
         category: "advisories",
         scope: "iac",
         match_kind: "contains_ci",
@@ -1598,7 +1612,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0115",
+        id: "SC-ADV-0116",
         category: "advisories",
         scope: "iac",
         match_kind: "contains_ci",
@@ -1612,7 +1626,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0116",
+        id: "SC-ADV-0117",
         category: "advisories",
         scope: "iac",
         match_kind: "contains_ci",
@@ -1626,7 +1640,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0117",
+        id: "SC-ADV-0118",
         category: "advisories",
         scope: "iac",
         match_kind: "contains_ci",
@@ -1640,7 +1654,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0118",
+        id: "SC-ADV-0119",
         category: "advisories",
         scope: "iac",
         match_kind: "contains_ci",
@@ -1654,7 +1668,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0119",
+        id: "SC-ADV-0120",
         category: "advisories",
         scope: "iac",
         match_kind: "contains_ci",
@@ -1668,7 +1682,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0120",
+        id: "SC-ADV-0121",
         category: "advisories",
         scope: "iac",
         match_kind: "contains_ci",
@@ -1682,7 +1696,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0121",
+        id: "SC-ADV-0122",
         category: "advisories",
         scope: "iac",
         match_kind: "contains_ci",
@@ -1696,7 +1710,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0122",
+        id: "SC-ADV-0123",
         category: "advisories",
         scope: "iac",
         match_kind: "contains_ci",
@@ -1710,7 +1724,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0123",
+        id: "SC-ADV-0124",
         category: "advisories",
         scope: "iac",
         match_kind: "contains_ci",
@@ -1724,7 +1738,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0124",
+        id: "SC-ADV-0125",
         category: "advisories",
         scope: "iac",
         match_kind: "contains_ci",
@@ -1738,7 +1752,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0125",
+        id: "SC-ADV-0126",
         category: "advisories",
         scope: "iac",
         match_kind: "contains_ci",
@@ -1752,7 +1766,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0126",
+        id: "SC-ADV-0127",
         category: "advisories",
         scope: "iac",
         match_kind: "contains_ci",
@@ -1766,7 +1780,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0127",
+        id: "SC-ADV-0128",
         category: "advisories",
         scope: "iac",
         match_kind: "contains_ci",
@@ -1780,7 +1794,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0128",
+        id: "SC-ADV-0129",
         category: "advisories",
         scope: "iac",
         match_kind: "contains_ci",
@@ -1794,7 +1808,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0129",
+        id: "SC-ADV-0130",
         category: "advisories",
         scope: "iac",
         match_kind: "contains_ci",
@@ -1808,7 +1822,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0130",
+        id: "SC-ADV-0131",
         category: "advisories",
         scope: "iac",
         match_kind: "contains_ci",
@@ -1822,7 +1836,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0131",
+        id: "SC-ADV-0132",
         category: "advisories",
         scope: "iac",
         match_kind: "contains_ci",
@@ -1836,7 +1850,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0132",
+        id: "SC-ADV-0133",
         category: "advisories",
         scope: "iac",
         match_kind: "contains_ci",
@@ -1850,7 +1864,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0133",
+        id: "SC-ADV-0134",
         category: "advisories",
         scope: "iac",
         match_kind: "contains_ci",
@@ -1864,7 +1878,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0134",
+        id: "SC-ADV-0135",
         category: "advisories",
         scope: "iac",
         match_kind: "contains_ci",
@@ -1878,7 +1892,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0135",
+        id: "SC-ADV-0136",
         category: "advisories",
         scope: "iac",
         match_kind: "contains_ci",
@@ -1892,7 +1906,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0136",
+        id: "SC-ADV-0137",
         category: "advisories",
         scope: "iac",
         match_kind: "contains_ci",
@@ -1906,7 +1920,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0137",
+        id: "SC-ADV-0138",
         category: "advisories",
         scope: "iac",
         match_kind: "contains_ci",
@@ -1920,7 +1934,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0138",
+        id: "SC-ADV-0139",
         category: "advisories",
         scope: "iac",
         match_kind: "contains_ci",
@@ -1934,7 +1948,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0139",
+        id: "SC-ADV-0140",
         category: "advisories",
         scope: "iac",
         match_kind: "contains_ci",
@@ -1948,7 +1962,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0140",
+        id: "SC-ADV-0141",
         category: "advisories",
         scope: "iac",
         match_kind: "contains_ci",
@@ -1962,7 +1976,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0141",
+        id: "SC-ADV-0142",
         category: "advisories",
         scope: "iac",
         match_kind: "contains_ci",
@@ -1976,7 +1990,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0142",
+        id: "SC-ADV-0143",
         category: "advisories",
         scope: "iac",
         match_kind: "contains_ci",
@@ -1990,7 +2004,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0143",
+        id: "SC-ADV-0144",
         category: "advisories",
         scope: "iac",
         match_kind: "contains_ci",
@@ -2004,7 +2018,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0144",
+        id: "SC-ADV-0145",
         category: "advisories",
         scope: "iac",
         match_kind: "contains_ci",
@@ -2018,7 +2032,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0145",
+        id: "SC-ADV-0146",
         category: "advisories",
         scope: "dockerfile",
         match_kind: "contains_ci",
@@ -2032,7 +2046,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0146",
+        id: "SC-ADV-0147",
         category: "advisories",
         scope: "dockerfile",
         match_kind: "contains_ci",
@@ -2046,7 +2060,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0147",
+        id: "SC-ADV-0148",
         category: "advisories",
         scope: "dockerfile",
         match_kind: "contains_ci",
@@ -2060,7 +2074,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0148",
+        id: "SC-ADV-0149",
         category: "advisories",
         scope: "dockerfile",
         match_kind: "contains_ci",
@@ -2074,7 +2088,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0149",
+        id: "SC-ADV-0150",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -2088,7 +2102,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0150",
+        id: "SC-ADV-0151",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -2102,7 +2116,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0151",
+        id: "SC-ADV-0152",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -2116,7 +2130,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0152",
+        id: "SC-ADV-0153",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -2130,7 +2144,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0153",
+        id: "SC-ADV-0154",
         category: "advisories",
         scope: "iac",
         match_kind: "contains_ci",
@@ -2144,7 +2158,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0154",
+        id: "SC-ADV-0155",
         category: "advisories",
         scope: "iac",
         match_kind: "contains_ci",
@@ -2158,7 +2172,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0155",
+        id: "SC-ADV-0156",
         category: "advisories",
         scope: "iac",
         match_kind: "contains_ci",
@@ -2172,7 +2186,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0156",
+        id: "SC-ADV-0157",
         category: "advisories",
         scope: "iac",
         match_kind: "contains_ci",
@@ -2186,7 +2200,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0157",
+        id: "SC-ADV-0158",
         category: "advisories",
         scope: "dockerfile",
         match_kind: "contains_ci",
@@ -2200,7 +2214,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0158",
+        id: "SC-ADV-0159",
         category: "advisories",
         scope: "dockerfile",
         match_kind: "contains_ci",
@@ -2214,7 +2228,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0159",
+        id: "SC-ADV-0160",
         category: "advisories",
         scope: "dockerfile",
         match_kind: "contains_ci",
@@ -2228,7 +2242,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0160",
+        id: "SC-ADV-0161",
         category: "advisories",
         scope: "dockerfile",
         match_kind: "contains_ci",
@@ -2242,7 +2256,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0161",
+        id: "SC-ADV-0162",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -2256,7 +2270,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0162",
+        id: "SC-ADV-0163",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -2270,7 +2284,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0163",
+        id: "SC-ADV-0164",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -2284,7 +2298,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0164",
+        id: "SC-ADV-0165",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -2298,7 +2312,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0165",
+        id: "SC-ADV-0166",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -2312,7 +2326,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0166",
+        id: "SC-ADV-0167",
         category: "advisories",
         scope: "iac",
         match_kind: "contains_ci",
@@ -2326,7 +2340,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0167",
+        id: "SC-ADV-0168",
         category: "advisories",
         scope: "workflow",
         match_kind: "contains_ci",
@@ -2340,7 +2354,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0168",
+        id: "SC-ADV-0169",
         category: "advisories",
         scope: "workflow",
         match_kind: "contains_ci",
@@ -2354,7 +2368,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0169",
+        id: "SC-ADV-0170",
         category: "advisories",
         scope: "workflow",
         match_kind: "contains_ci",
@@ -2368,7 +2382,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0170",
+        id: "SC-ADV-0171",
         category: "advisories",
         scope: "dockerfile",
         match_kind: "contains_ci",
@@ -2382,7 +2396,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0171",
+        id: "SC-ADV-0172",
         category: "advisories",
         scope: "dockerfile",
         match_kind: "contains_ci",
@@ -2396,7 +2410,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0172",
+        id: "SC-ADV-0173",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -2410,7 +2424,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0173",
+        id: "SC-ADV-0174",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -2424,7 +2438,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0174",
+        id: "SC-ADV-0175",
         category: "advisories",
         scope: "iac",
         match_kind: "contains_ci",
@@ -2438,7 +2452,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0175",
+        id: "SC-ADV-0176",
         category: "advisories",
         scope: "iac",
         match_kind: "contains_ci",
@@ -2452,7 +2466,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0176",
+        id: "SC-ADV-0177",
         category: "advisories",
         scope: "iac",
         match_kind: "contains_ci",
@@ -2466,7 +2480,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0177",
+        id: "SC-ADV-0178",
         category: "advisories",
         scope: "iac",
         match_kind: "contains_ci",
@@ -2480,7 +2494,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0178",
+        id: "SC-ADV-0179",
         category: "advisories",
         scope: "iac",
         match_kind: "contains_ci",
@@ -2494,7 +2508,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0179",
+        id: "SC-ADV-0180",
         category: "advisories",
         scope: "iac",
         match_kind: "contains_ci",
@@ -2508,7 +2522,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0180",
+        id: "SC-ADV-0181",
         category: "advisories",
         scope: "iac",
         match_kind: "contains_ci",
@@ -2522,7 +2536,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0181",
+        id: "SC-ADV-0182",
         category: "advisories",
         scope: "iac",
         match_kind: "contains_ci",
@@ -2536,7 +2550,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0182",
+        id: "SC-ADV-0183",
         category: "advisories",
         scope: "iac",
         match_kind: "contains_ci",
@@ -2550,7 +2564,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0183",
+        id: "SC-ADV-0184",
         category: "advisories",
         scope: "iac",
         match_kind: "contains_ci",
@@ -2564,7 +2578,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0184",
+        id: "SC-ADV-0185",
         category: "advisories",
         scope: "iac",
         match_kind: "contains_ci",
@@ -2578,7 +2592,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0185",
+        id: "SC-ADV-0186",
         category: "advisories",
         scope: "iac",
         match_kind: "contains_ci",
@@ -2592,7 +2606,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0186",
+        id: "SC-ADV-0187",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -2606,7 +2620,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0187",
+        id: "SC-ADV-0188",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -2620,7 +2634,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0188",
+        id: "SC-ADV-0189",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -2634,7 +2648,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0189",
+        id: "SC-ADV-0190",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -2648,7 +2662,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0190",
+        id: "SC-ADV-0191",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -2662,7 +2676,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0191",
+        id: "SC-ADV-0192",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -2676,7 +2690,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0192",
+        id: "SC-ADV-0193",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -2690,7 +2704,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0193",
+        id: "SC-ADV-0194",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -2704,7 +2718,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0194",
+        id: "SC-ADV-0195",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -2718,7 +2732,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0195",
+        id: "SC-ADV-0196",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -2732,7 +2746,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0196",
+        id: "SC-ADV-0197",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -2746,7 +2760,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0197",
+        id: "SC-ADV-0198",
         category: "advisories",
         scope: "iac",
         match_kind: "contains_ci",
@@ -2760,7 +2774,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0198",
+        id: "SC-ADV-0199",
         category: "advisories",
         scope: "dockerfile",
         match_kind: "contains_ci",
@@ -2774,7 +2788,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0199",
+        id: "SC-ADV-0200",
         category: "advisories",
         scope: "dockerfile",
         match_kind: "contains_ci",
@@ -2788,7 +2802,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0200",
+        id: "SC-ADV-0201",
         category: "advisories",
         scope: "workflow",
         match_kind: "contains_ci",
@@ -2802,7 +2816,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0201",
+        id: "SC-ADV-0202",
         category: "advisories",
         scope: "iac",
         match_kind: "contains_ci",
@@ -2816,7 +2830,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0202",
+        id: "SC-ADV-0203",
         category: "advisories",
         scope: "iac",
         match_kind: "contains_ci",
@@ -2830,7 +2844,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0203",
+        id: "SC-ADV-0204",
         category: "advisories",
         scope: "iac",
         match_kind: "contains_ci",
@@ -2844,7 +2858,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0204",
+        id: "SC-ADV-0205",
         category: "advisories",
         scope: "iac",
         match_kind: "contains_ci",
@@ -2858,7 +2872,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0205",
+        id: "SC-ADV-0206",
         category: "advisories",
         scope: "iac",
         match_kind: "contains_ci",
@@ -2872,7 +2886,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0206",
+        id: "SC-ADV-0207",
         category: "advisories",
         scope: "iac",
         match_kind: "contains_ci",
@@ -2886,7 +2900,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0207",
+        id: "SC-ADV-0208",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -2900,7 +2914,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0208",
+        id: "SC-ADV-0209",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -2914,7 +2928,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0209",
+        id: "SC-ADV-0210",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -2928,7 +2942,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0210",
+        id: "SC-ADV-0211",
         category: "advisories",
         scope: "workflow",
         match_kind: "contains_ci",
@@ -2942,7 +2956,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0211",
+        id: "SC-ADV-0212",
         category: "advisories",
         scope: "iac",
         match_kind: "contains_ci",
@@ -2956,7 +2970,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0212",
+        id: "SC-ADV-0213",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -2970,7 +2984,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0213",
+        id: "SC-ADV-0214",
         category: "advisories",
         scope: "iac",
         match_kind: "contains_ci",
@@ -2984,7 +2998,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0214",
+        id: "SC-ADV-0215",
         category: "advisories",
         scope: "dockerfile",
         match_kind: "contains_ci",
@@ -2998,7 +3012,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0215",
+        id: "SC-ADV-0216",
         category: "advisories",
         scope: "iac",
         match_kind: "contains_ci",
@@ -3012,7 +3026,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0216",
+        id: "SC-ADV-0217",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -3026,7 +3040,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0217",
+        id: "SC-ADV-0218",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -3040,7 +3054,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0218",
+        id: "SC-ADV-0219",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -3054,7 +3068,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0219",
+        id: "SC-ADV-0220",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -3068,7 +3082,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0220",
+        id: "SC-ADV-0221",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -3082,7 +3096,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0221",
+        id: "SC-ADV-0222",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -3096,7 +3110,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0222",
+        id: "SC-ADV-0223",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -3110,7 +3124,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0223",
+        id: "SC-ADV-0224",
         category: "advisories",
         scope: "iac",
         match_kind: "contains_ci",
@@ -3124,7 +3138,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0224",
+        id: "SC-ADV-0225",
         category: "advisories",
         scope: "iac",
         match_kind: "contains_ci",
@@ -3138,7 +3152,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0225",
+        id: "SC-ADV-0226",
         category: "advisories",
         scope: "iac",
         match_kind: "contains_ci",
@@ -3152,7 +3166,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0226",
+        id: "SC-ADV-0227",
         category: "advisories",
         scope: "iac",
         match_kind: "contains_ci",
@@ -3166,7 +3180,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0227",
+        id: "SC-ADV-0228",
         category: "advisories",
         scope: "dockerfile",
         match_kind: "contains_ci",
@@ -3180,7 +3194,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0228",
+        id: "SC-ADV-0229",
         category: "advisories",
         scope: "dockerfile",
         match_kind: "contains_ci",
@@ -3194,7 +3208,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0229",
+        id: "SC-ADV-0230",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -3208,7 +3222,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0230",
+        id: "SC-ADV-0231",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -3222,7 +3236,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0231",
+        id: "SC-ADV-0232",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -3236,7 +3250,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0232",
+        id: "SC-ADV-0233",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -3250,7 +3264,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0233",
+        id: "SC-ADV-0234",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -3264,7 +3278,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0234",
+        id: "SC-ADV-0235",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -3278,7 +3292,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0235",
+        id: "SC-ADV-0236",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -3292,7 +3306,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0236",
+        id: "SC-ADV-0237",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -3306,7 +3320,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0237",
+        id: "SC-ADV-0238",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -3320,7 +3334,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0238",
+        id: "SC-ADV-0239",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -3334,7 +3348,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0239",
+        id: "SC-ADV-0240",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -3348,7 +3362,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0240",
+        id: "SC-ADV-0241",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -3362,7 +3376,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0241",
+        id: "SC-ADV-0242",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -3376,7 +3390,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0242",
+        id: "SC-ADV-0243",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -3390,7 +3404,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0243",
+        id: "SC-ADV-0244",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -3404,7 +3418,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0244",
+        id: "SC-ADV-0245",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -3418,7 +3432,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0245",
+        id: "SC-ADV-0246",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -3432,7 +3446,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0246",
+        id: "SC-ADV-0247",
         category: "advisories",
         scope: "dockerfile",
         match_kind: "contains_ci",
@@ -3446,7 +3460,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0247",
+        id: "SC-ADV-0248",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -3460,7 +3474,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0248",
+        id: "SC-ADV-0249",
         category: "advisories",
         scope: "iac",
         match_kind: "contains_ci",
@@ -3474,7 +3488,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0249",
+        id: "SC-ADV-0250",
         category: "advisories",
         scope: "dockerfile",
         match_kind: "contains_ci",
@@ -3488,7 +3502,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0250",
+        id: "SC-ADV-0251",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -3502,7 +3516,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0251",
+        id: "SC-ADV-0252",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -3516,7 +3530,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0252",
+        id: "SC-ADV-0253",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -3530,7 +3544,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0253",
+        id: "SC-ADV-0254",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -3544,7 +3558,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0254",
+        id: "SC-ADV-0255",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -3558,7 +3572,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0255",
+        id: "SC-ADV-0256",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -3572,7 +3586,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0256",
+        id: "SC-ADV-0257",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -3586,7 +3600,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0257",
+        id: "SC-ADV-0258",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -3600,7 +3614,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0258",
+        id: "SC-ADV-0259",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -3614,7 +3628,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0259",
+        id: "SC-ADV-0260",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -3628,7 +3642,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0260",
+        id: "SC-ADV-0261",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -3642,7 +3656,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0261",
+        id: "SC-ADV-0262",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -3656,7 +3670,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0262",
+        id: "SC-ADV-0263",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -3670,7 +3684,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0263",
+        id: "SC-ADV-0264",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -3684,7 +3698,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0264",
+        id: "SC-ADV-0265",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -3698,7 +3712,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0265",
+        id: "SC-ADV-0266",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -3712,7 +3726,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0266",
+        id: "SC-ADV-0267",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -3726,7 +3740,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0267",
+        id: "SC-ADV-0268",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -3740,7 +3754,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0268",
+        id: "SC-ADV-0269",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -3754,7 +3768,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0269",
+        id: "SC-ADV-0270",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -3768,7 +3782,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0270",
+        id: "SC-ADV-0271",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -3782,7 +3796,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0271",
+        id: "SC-ADV-0272",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -3796,7 +3810,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0272",
+        id: "SC-ADV-0273",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -3810,7 +3824,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0273",
+        id: "SC-ADV-0274",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -3824,7 +3838,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0274",
+        id: "SC-ADV-0275",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -3838,7 +3852,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0275",
+        id: "SC-ADV-0276",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -3852,7 +3866,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0276",
+        id: "SC-ADV-0277",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -3866,7 +3880,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0277",
+        id: "SC-ADV-0278",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -3880,7 +3894,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0278",
+        id: "SC-ADV-0279",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -3894,7 +3908,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0279",
+        id: "SC-ADV-0280",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -3908,7 +3922,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0280",
+        id: "SC-ADV-0281",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -3922,7 +3936,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0281",
+        id: "SC-ADV-0282",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -3936,7 +3950,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0282",
+        id: "SC-ADV-0283",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -3950,7 +3964,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0283",
+        id: "SC-ADV-0284",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -3964,7 +3978,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0284",
+        id: "SC-ADV-0285",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -3978,7 +3992,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0285",
+        id: "SC-ADV-0286",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -3992,7 +4006,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0286",
+        id: "SC-ADV-0287",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -4006,7 +4020,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0287",
+        id: "SC-ADV-0288",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -4020,7 +4034,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0288",
+        id: "SC-ADV-0289",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -4034,7 +4048,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0289",
+        id: "SC-ADV-0290",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -4048,7 +4062,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0290",
+        id: "SC-ADV-0291",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -4062,7 +4076,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0291",
+        id: "SC-ADV-0292",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -4076,7 +4090,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0292",
+        id: "SC-ADV-0293",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -4090,7 +4104,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0293",
+        id: "SC-ADV-0294",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -4104,7 +4118,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0294",
+        id: "SC-ADV-0295",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -4118,7 +4132,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0295",
+        id: "SC-ADV-0296",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -4132,7 +4146,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0296",
+        id: "SC-ADV-0297",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -4146,7 +4160,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0297",
+        id: "SC-ADV-0298",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -4160,7 +4174,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0298",
+        id: "SC-ADV-0299",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -4174,7 +4188,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0299",
+        id: "SC-ADV-0300",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -4188,7 +4202,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0300",
+        id: "SC-ADV-0301",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -4202,7 +4216,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0301",
+        id: "SC-ADV-0302",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -4216,7 +4230,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0302",
+        id: "SC-ADV-0303",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -4230,7 +4244,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0303",
+        id: "SC-ADV-0304",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -4244,7 +4258,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0304",
+        id: "SC-ADV-0305",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -4258,7 +4272,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0305",
+        id: "SC-ADV-0306",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -4272,7 +4286,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0306",
+        id: "SC-ADV-0307",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -4286,7 +4300,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0307",
+        id: "SC-ADV-0308",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -4300,7 +4314,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0308",
+        id: "SC-ADV-0309",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -4314,7 +4328,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0309",
+        id: "SC-ADV-0310",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -4328,7 +4342,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0310",
+        id: "SC-ADV-0311",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -4342,7 +4356,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0311",
+        id: "SC-ADV-0312",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -4356,7 +4370,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0312",
+        id: "SC-ADV-0313",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -4370,7 +4384,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0313",
+        id: "SC-ADV-0314",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -4384,7 +4398,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0314",
+        id: "SC-ADV-0315",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -4398,7 +4412,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0315",
+        id: "SC-ADV-0316",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -4412,7 +4426,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0316",
+        id: "SC-ADV-0317",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -4426,7 +4440,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0317",
+        id: "SC-ADV-0318",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -4440,7 +4454,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0318",
+        id: "SC-ADV-0319",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -4454,7 +4468,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0319",
+        id: "SC-ADV-0320",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -4468,7 +4482,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0320",
+        id: "SC-ADV-0321",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -4482,7 +4496,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0321",
+        id: "SC-ADV-0322",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -4496,7 +4510,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0322",
+        id: "SC-ADV-0323",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -4510,7 +4524,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0323",
+        id: "SC-ADV-0324",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -4524,7 +4538,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0324",
+        id: "SC-ADV-0325",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -4538,7 +4552,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0325",
+        id: "SC-ADV-0326",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -4552,7 +4566,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0326",
+        id: "SC-ADV-0327",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -4566,7 +4580,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0327",
+        id: "SC-ADV-0328",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -4580,7 +4594,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0328",
+        id: "SC-ADV-0329",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -4594,7 +4608,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0329",
+        id: "SC-ADV-0330",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -4608,7 +4622,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0330",
+        id: "SC-ADV-0331",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -4622,7 +4636,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0331",
+        id: "SC-ADV-0332",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -4636,7 +4650,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0332",
+        id: "SC-ADV-0333",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -4650,7 +4664,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0333",
+        id: "SC-ADV-0334",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -4664,7 +4678,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0334",
+        id: "SC-ADV-0335",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -4678,7 +4692,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0335",
+        id: "SC-ADV-0336",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -4692,7 +4706,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0336",
+        id: "SC-ADV-0337",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -4706,7 +4720,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0337",
+        id: "SC-ADV-0338",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -4720,7 +4734,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0338",
+        id: "SC-ADV-0339",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -4734,7 +4748,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0339",
+        id: "SC-ADV-0340",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -4748,7 +4762,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0340",
+        id: "SC-ADV-0341",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -4762,7 +4776,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0341",
+        id: "SC-ADV-0342",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -4776,7 +4790,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0342",
+        id: "SC-ADV-0343",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -4790,7 +4804,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0343",
+        id: "SC-ADV-0344",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -4804,7 +4818,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0344",
+        id: "SC-ADV-0345",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -4818,35 +4832,49 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0345",
+        id: "SC-ADV-0346",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
         needle: "tokio-rustls = \"0.0.9\"",
         min_tail: 0,
         level: "error",
-        name: "CVE-2026-31205 (tokio-rustls)",
-        short_description: "Detect vulnerable pin 'tokio-rustls = \"0.0.9\"' for CVE-2026-31205.",
-        message: "CVE-2026-31205 vulnerable Rust dependency/image pin 'tokio-rustls = \"0.0.9\"' detected.",
-        remediation: "Update tokio-rustls (Rust) to >= 5.10.8 and re-verify lockfile integrity. (https://crates.io/crates/tokio-rustls/5.10.8)",
+        name: "CVE-2026-31204 (tokio-rustls)",
+        short_description: "Detect vulnerable pin 'tokio-rustls = \"0.0.9\"' for CVE-2026-31204.",
+        message: "CVE-2026-31204 vulnerable Rust dependency/image pin 'tokio-rustls = \"0.0.9\"' detected.",
+        remediation: "Update tokio-rustls (Rust) to >= 5.9.7 and re-verify lockfile integrity. (https://crates.io/crates/tokio-rustls/5.9.7)",
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0346",
+        id: "SC-ADV-0347",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
         needle: "tokio-rustls = \"0.0.10\"",
         min_tail: 0,
         level: "error",
+        name: "CVE-2026-31205 (tokio-rustls)",
+        short_description: "Detect vulnerable pin 'tokio-rustls = \"0.0.10\"' for CVE-2026-31205.",
+        message: "CVE-2026-31205 vulnerable Rust dependency/image pin 'tokio-rustls = \"0.0.10\"' detected.",
+        remediation: "Update tokio-rustls (Rust) to >= 5.10.8 and re-verify lockfile integrity. (https://crates.io/crates/tokio-rustls/5.10.8)",
+        monthly_savings_usd: 0,
+    },
+    CompiledRule {
+        id: "SC-ADV-0348",
+        category: "advisories",
+        scope: "manifest",
+        match_kind: "contains_ci",
+        needle: "tokio-rustls = \"0.0.11\"",
+        min_tail: 0,
+        level: "error",
         name: "CVE-2026-31207 (tokio-rustls)",
-        short_description: "Detect vulnerable pin 'tokio-rustls = \"0.0.10\"' for CVE-2026-31207.",
-        message: "CVE-2026-31207 vulnerable Rust dependency/image pin 'tokio-rustls = \"0.0.10\"' detected.",
+        short_description: "Detect vulnerable pin 'tokio-rustls = \"0.0.11\"' for CVE-2026-31207.",
+        message: "CVE-2026-31207 vulnerable Rust dependency/image pin 'tokio-rustls = \"0.0.11\"' detected.",
         remediation: "Update tokio-rustls (Rust) to >= 5.12.1 and re-verify lockfile integrity. (https://crates.io/crates/tokio-rustls/5.12.1)",
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0347",
+        id: "SC-ADV-0349",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -4860,7 +4888,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0348",
+        id: "SC-ADV-0350",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -4874,7 +4902,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0349",
+        id: "SC-ADV-0351",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -4888,7 +4916,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0350",
+        id: "SC-ADV-0352",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -4902,7 +4930,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0351",
+        id: "SC-ADV-0353",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -4916,7 +4944,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0352",
+        id: "SC-ADV-0354",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -4930,7 +4958,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0353",
+        id: "SC-ADV-0355",
         category: "advisories",
         scope: "dockerfile",
         match_kind: "contains_ci",
@@ -4944,7 +4972,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0354",
+        id: "SC-ADV-0356",
         category: "advisories",
         scope: "dockerfile",
         match_kind: "contains_ci",
@@ -4958,7 +4986,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0355",
+        id: "SC-ADV-0357",
         category: "advisories",
         scope: "dockerfile",
         match_kind: "contains_ci",
@@ -4972,7 +5000,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0356",
+        id: "SC-ADV-0358",
         category: "advisories",
         scope: "dockerfile",
         match_kind: "contains_ci",
@@ -4986,7 +5014,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0357",
+        id: "SC-ADV-0359",
         category: "advisories",
         scope: "dockerfile",
         match_kind: "contains_ci",
@@ -5000,7 +5028,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0358",
+        id: "SC-ADV-0360",
         category: "advisories",
         scope: "dockerfile",
         match_kind: "contains_ci",
@@ -5014,7 +5042,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0359",
+        id: "SC-ADV-0361",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -5028,7 +5056,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0360",
+        id: "SC-ADV-0362",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -5042,7 +5070,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0361",
+        id: "SC-ADV-0363",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -5056,7 +5084,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0362",
+        id: "SC-ADV-0364",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -5070,7 +5098,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0363",
+        id: "SC-ADV-0365",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -5084,7 +5112,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0364",
+        id: "SC-ADV-0366",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -5098,7 +5126,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0365",
+        id: "SC-ADV-0367",
         category: "advisories",
         scope: "iac",
         match_kind: "contains_ci",
@@ -5112,7 +5140,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0366",
+        id: "SC-ADV-0368",
         category: "advisories",
         scope: "iac",
         match_kind: "contains_ci",
@@ -5126,7 +5154,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0367",
+        id: "SC-ADV-0369",
         category: "advisories",
         scope: "iac",
         match_kind: "contains_ci",
@@ -5140,7 +5168,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0368",
+        id: "SC-ADV-0370",
         category: "advisories",
         scope: "iac",
         match_kind: "contains_ci",
@@ -5154,7 +5182,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0369",
+        id: "SC-ADV-0371",
         category: "advisories",
         scope: "iac",
         match_kind: "contains_ci",
@@ -5168,7 +5196,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0370",
+        id: "SC-ADV-0372",
         category: "advisories",
         scope: "iac",
         match_kind: "contains_ci",
@@ -5182,7 +5210,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0371",
+        id: "SC-ADV-0373",
         category: "advisories",
         scope: "dockerfile",
         match_kind: "contains_ci",
@@ -5196,7 +5224,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0372",
+        id: "SC-ADV-0374",
         category: "advisories",
         scope: "dockerfile",
         match_kind: "contains_ci",
@@ -5210,7 +5238,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0373",
+        id: "SC-ADV-0375",
         category: "advisories",
         scope: "dockerfile",
         match_kind: "contains_ci",
@@ -5224,7 +5252,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0374",
+        id: "SC-ADV-0376",
         category: "advisories",
         scope: "dockerfile",
         match_kind: "contains_ci",
@@ -5238,7 +5266,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0375",
+        id: "SC-ADV-0377",
         category: "advisories",
         scope: "dockerfile",
         match_kind: "contains_ci",
@@ -5252,7 +5280,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0376",
+        id: "SC-ADV-0378",
         category: "advisories",
         scope: "dockerfile",
         match_kind: "contains_ci",
@@ -5266,7 +5294,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0377",
+        id: "SC-ADV-0379",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -5280,7 +5308,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0378",
+        id: "SC-ADV-0380",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -5294,7 +5322,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0379",
+        id: "SC-ADV-0381",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -5308,7 +5336,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0380",
+        id: "SC-ADV-0382",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -5322,7 +5350,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0381",
+        id: "SC-ADV-0383",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -5336,7 +5364,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0382",
+        id: "SC-ADV-0384",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -5350,7 +5378,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0383",
+        id: "SC-ADV-0385",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -5364,7 +5392,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0384",
+        id: "SC-ADV-0386",
         category: "advisories",
         scope: "workflow",
         match_kind: "contains_ci",
@@ -5378,7 +5406,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0385",
+        id: "SC-ADV-0387",
         category: "advisories",
         scope: "workflow",
         match_kind: "contains_ci",
@@ -5392,7 +5420,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0386",
+        id: "SC-ADV-0388",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -5406,7 +5434,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0387",
+        id: "SC-ADV-0389",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -5420,7 +5448,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0388",
+        id: "SC-ADV-0390",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -5434,7 +5462,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0389",
+        id: "SC-ADV-0391",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -5448,7 +5476,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0390",
+        id: "SC-ADV-0392",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -5462,7 +5490,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0391",
+        id: "SC-ADV-0393",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -5476,7 +5504,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0392",
+        id: "SC-ADV-0394",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -5490,7 +5518,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0393",
+        id: "SC-ADV-0395",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -5504,7 +5532,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0394",
+        id: "SC-ADV-0396",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -5518,7 +5546,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0395",
+        id: "SC-ADV-0397",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -5532,7 +5560,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0396",
+        id: "SC-ADV-0398",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -5546,7 +5574,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0397",
+        id: "SC-ADV-0399",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -5560,7 +5588,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0398",
+        id: "SC-ADV-0400",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -5574,7 +5602,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0399",
+        id: "SC-ADV-0401",
         category: "advisories",
         scope: "iac",
         match_kind: "contains_ci",
@@ -5588,7 +5616,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0400",
+        id: "SC-ADV-0402",
         category: "advisories",
         scope: "iac",
         match_kind: "contains_ci",
@@ -5602,7 +5630,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0401",
+        id: "SC-ADV-0403",
         category: "advisories",
         scope: "iac",
         match_kind: "contains_ci",
@@ -5616,7 +5644,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0402",
+        id: "SC-ADV-0404",
         category: "advisories",
         scope: "dockerfile",
         match_kind: "contains_ci",
@@ -5630,7 +5658,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0403",
+        id: "SC-ADV-0405",
         category: "advisories",
         scope: "dockerfile",
         match_kind: "contains_ci",
@@ -5644,7 +5672,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0404",
+        id: "SC-ADV-0406",
         category: "advisories",
         scope: "dockerfile",
         match_kind: "contains_ci",
@@ -5658,7 +5686,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0405",
+        id: "SC-ADV-0407",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -5672,7 +5700,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0406",
+        id: "SC-ADV-0408",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -5686,7 +5714,21 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0407",
+        id: "SC-ADV-0409",
+        category: "advisories",
+        scope: "iac",
+        match_kind: "contains_ci",
+        needle: "azure-identity-azure-managed-identity-sdk:0.0.0",
+        min_tail: 0,
+        level: "error",
+        name: "CVE-2026-26118 (azure-identity-azure-managed-identity-sdk)",
+        short_description: "Detect vulnerable pin 'azure-identity-azure-managed-identity-sdk:0.0.0' for CVE-2026-26118.",
+        message: "CVE-2026-26118 vulnerable Cloud dependency/image pin 'azure-identity-azure-managed-identity-sdk:0.0.0' detected.",
+        remediation: "Upgrade azure-identity / Azure.Identity packages and enforce IMDS hop limit + header validation. (https://nvd.nist.gov/vuln/detail/CVE-2026-26118)",
+        monthly_savings_usd: 0,
+    },
+    CompiledRule {
+        id: "SC-ADV-0410",
         category: "advisories",
         scope: "iac",
         match_kind: "contains_ci",
@@ -5700,7 +5742,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0408",
+        id: "SC-ADV-0411",
         category: "advisories",
         scope: "iac",
         match_kind: "contains_ci",
@@ -5714,7 +5756,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0409",
+        id: "SC-ADV-0412",
         category: "advisories",
         scope: "iac",
         match_kind: "contains_ci",
@@ -5728,7 +5770,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0410",
+        id: "SC-ADV-0413",
         category: "advisories",
         scope: "iac",
         match_kind: "contains_ci",
@@ -5742,7 +5784,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0411",
+        id: "SC-ADV-0414",
         category: "advisories",
         scope: "iac",
         match_kind: "contains_ci",
@@ -5756,7 +5798,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0412",
+        id: "SC-ADV-0415",
         category: "advisories",
         scope: "iac",
         match_kind: "contains_ci",
@@ -5770,7 +5812,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0413",
+        id: "SC-ADV-0416",
         category: "advisories",
         scope: "iac",
         match_kind: "contains_ci",
@@ -5784,7 +5826,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0414",
+        id: "SC-ADV-0417",
         category: "advisories",
         scope: "iac",
         match_kind: "contains_ci",
@@ -5798,7 +5840,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0415",
+        id: "SC-ADV-0418",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -5812,7 +5854,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0416",
+        id: "SC-ADV-0419",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -5826,7 +5868,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-ADV-0417",
+        id: "SC-ADV-0420",
         category: "advisories",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -5837,48 +5879,6 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         short_description: "Detect vulnerable pin '\"cross-spawn\": \"0.0.0\"' for CVE-2024-21538-S14.",
         message: "CVE-2024-21538-S14 vulnerable npm dependency/image pin '\"cross-spawn\": \"0.0.0\"' detected.",
         remediation: "Update cross-spawn (npm) to >= 7.0.5 immediately and re-run StackCaliper PR Guard. (https://www.npmjs.com/package/cross-spawn)",
-        monthly_savings_usd: 0,
-    },
-    CompiledRule {
-        id: "SC-ADV-0418",
-        category: "advisories",
-        scope: "manifest",
-        match_kind: "contains_ci",
-        needle: "\"ws\": \"7.5.9\"",
-        min_tail: 0,
-        level: "error",
-        name: "CVE-2024-37890 (ws)",
-        short_description: "Detect vulnerable pin '\"ws\": \"7.5.9\"' for CVE-2024-37890.",
-        message: "CVE-2024-37890 vulnerable npm dependency/image pin '\"ws\": \"7.5.9\"' detected.",
-        remediation: "Update ws (npm) to >= 8.17.1 immediately and re-run StackCaliper PR Guard. (https://www.npmjs.com/package/ws/v/8.17.1)",
-        monthly_savings_usd: 0,
-    },
-    CompiledRule {
-        id: "SC-ADV-0419",
-        category: "advisories",
-        scope: "manifest",
-        match_kind: "contains_ci",
-        needle: "\"path-to-regexp\": \"0.0.0\"",
-        min_tail: 0,
-        level: "error",
-        name: "CVE-2024-45296-S19 (path-to-regexp)",
-        short_description: "Detect vulnerable pin '\"path-to-regexp\": \"0.0.0\"' for CVE-2024-45296-S19.",
-        message: "CVE-2024-45296-S19 vulnerable npm dependency/image pin '\"path-to-regexp\": \"0.0.0\"' detected.",
-        remediation: "Update path-to-regexp (npm) to >= 8.0.0 immediately and re-run StackCaliper PR Guard. (https://www.npmjs.com/package/path-to-regexp)",
-        monthly_savings_usd: 0,
-    },
-    CompiledRule {
-        id: "SC-ADV-0420",
-        category: "advisories",
-        scope: "manifest",
-        match_kind: "contains_ci",
-        needle: "\"undici\": \"0.0.11\"",
-        min_tail: 0,
-        level: "error",
-        name: "CVE-2025-22150-S12 (undici)",
-        short_description: "Detect vulnerable pin '\"undici\": \"0.0.11\"' for CVE-2025-22150-S12.",
-        message: "CVE-2025-22150-S12 vulnerable npm dependency/image pin '\"undici\": \"0.0.11\"' detected.",
-        remediation: "Update undici (npm) to >= 7.2.0 immediately and re-run StackCaliper PR Guard. (https://www.npmjs.com/package/undici)",
         monthly_savings_usd: 0,
     },
     CompiledRule {
@@ -7426,6 +7426,20 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         category: "eol_sunsets",
         scope: "iac",
         match_kind: "contains_ci",
+        needle: "azure-functions:3",
+        min_tail: 0,
+        level: "warning",
+        name: "EOL azure-functions 3",
+        short_description: "Flag sunsetting runtime/service pin 'azure-functions:3' (sunset 2026-11-10).",
+        message: "End-of-life or sunsetting dependency 'azure-functions:3' (sunset 2026-11-10).",
+        remediation: "Migrate Azure Functions apps to runtime v4 isolated worker (.NET 8/9 LTS, Python 3.11+, Node 22). (https://learn.microsoft.com/en-us/azure/azure-functions/functions-versions#v3)",
+        monthly_savings_usd: 0,
+    },
+    CompiledRule {
+        id: "SC-EOL-0112",
+        category: "eol_sunsets",
+        scope: "iac",
+        match_kind: "contains_ci",
         needle: "dotnet:8.0",
         min_tail: 0,
         level: "warning",
@@ -7436,7 +7450,21 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-EOL-0112",
+        id: "SC-EOL-0113",
+        category: "eol_sunsets",
+        scope: "iac",
+        match_kind: "contains_ci",
+        needle: "microsoft-dotnet:8",
+        min_tail: 0,
+        level: "warning",
+        name: "EOL microsoft-dotnet 8",
+        short_description: "Flag sunsetting runtime/service pin 'microsoft-dotnet:8' (sunset 2026-11-10).",
+        message: "End-of-life or sunsetting dependency 'microsoft-dotnet:8' (sunset 2026-11-10).",
+        remediation: "Target net10.0 LTS across Azure Functions isolated workers, App Service, and AKS containers. (https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core#8.0)",
+        monthly_savings_usd: 0,
+    },
+    CompiledRule {
+        id: "SC-EOL-0114",
         category: "eol_sunsets",
         scope: "dockerfile",
         match_kind: "contains_ci",
@@ -7450,7 +7478,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-EOL-0113",
+        id: "SC-EOL-0115",
         category: "eol_sunsets",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -7464,13 +7492,13 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-EOL-0114",
+        id: "SC-EOL-0116",
         category: "eol_sunsets",
         scope: "iac",
         match_kind: "contains_ci",
         needle: "aws-eks:1",
         min_tail: 0,
-        level: "error",
+        level: "warning",
         name: "EOL aws-eks 1",
         short_description: "Flag sunsetting runtime/service pin 'aws-eks:1' (sunset 2026-12-23).",
         message: "End-of-life or sunsetting dependency 'aws-eks:1' (sunset 2026-12-23).",
@@ -7478,13 +7506,13 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-EOL-0115",
+        id: "SC-EOL-0117",
         category: "eol_sunsets",
         scope: "iac",
         match_kind: "contains_ci",
         needle: "proxmox-ve:7",
         min_tail: 0,
-        level: "error",
+        level: "warning",
         name: "EOL proxmox-ve 7",
         short_description: "Flag sunsetting runtime/service pin 'proxmox-ve:7' (sunset 2026-12-24).",
         message: "End-of-life or sunsetting dependency 'proxmox-ve:7' (sunset 2026-12-24).",
@@ -7492,13 +7520,13 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-EOL-0116",
+        id: "SC-EOL-0118",
         category: "eol_sunsets",
         scope: "dockerfile",
         match_kind: "contains_ci",
         needle: "redis:7",
         min_tail: 0,
-        level: "error",
+        level: "warning",
         name: "EOL redis 7",
         short_description: "Flag sunsetting runtime/service pin 'redis:7' (sunset 2026-12-27).",
         message: "End-of-life or sunsetting dependency 'redis:7' (sunset 2026-12-27).",
@@ -7506,13 +7534,13 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-EOL-0117",
+        id: "SC-EOL-0119",
         category: "eol_sunsets",
         scope: "iac",
         match_kind: "contains_ci",
         needle: "langchain:0",
         min_tail: 0,
-        level: "error",
+        level: "warning",
         name: "EOL langchain 0",
         short_description: "Flag sunsetting runtime/service pin 'langchain:0' (sunset 2026-12-28).",
         message: "End-of-life or sunsetting dependency 'langchain:0' (sunset 2026-12-28).",
@@ -7520,13 +7548,13 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-EOL-0118",
+        id: "SC-EOL-0120",
         category: "eol_sunsets",
         scope: "dockerfile",
         match_kind: "contains_ci",
         needle: "alpine:3",
         min_tail: 0,
-        level: "error",
+        level: "warning",
         name: "EOL alpine 3",
         short_description: "Flag sunsetting runtime/service pin 'alpine:3' (sunset 2026-12-29).",
         message: "End-of-life or sunsetting dependency 'alpine:3' (sunset 2026-12-29).",
@@ -7534,13 +7562,13 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-EOL-0119",
+        id: "SC-EOL-0121",
         category: "eol_sunsets",
         scope: "iac",
         match_kind: "contains_ci",
         needle: "wireguard-kernel:5",
         min_tail: 0,
-        level: "error",
+        level: "warning",
         name: "EOL wireguard-kernel 5",
         short_description: "Flag sunsetting runtime/service pin 'wireguard-kernel:5' (sunset 2026-12-30).",
         message: "End-of-life or sunsetting dependency 'wireguard-kernel:5' (sunset 2026-12-30).",
@@ -7548,7 +7576,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-EOL-0120",
+        id: "SC-EOL-0122",
         category: "eol_sunsets",
         scope: "dockerfile",
         match_kind: "contains_ci",
@@ -7562,7 +7590,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-EOL-0121",
+        id: "SC-EOL-0123",
         category: "eol_sunsets",
         scope: "iac",
         match_kind: "contains_ci",
@@ -7576,13 +7604,13 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-EOL-0122",
+        id: "SC-EOL-0124",
         category: "eol_sunsets",
         scope: "iac",
         match_kind: "contains_ci",
         needle: "solr:8",
         min_tail: 0,
-        level: "error",
+        level: "warning",
         name: "EOL solr 8",
         short_description: "Flag sunsetting runtime/service pin 'solr:8' (sunset 2026-12-31).",
         message: "End-of-life or sunsetting dependency 'solr:8' (sunset 2026-12-31).",
@@ -7590,13 +7618,13 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-EOL-0123",
+        id: "SC-EOL-0125",
         category: "eol_sunsets",
         scope: "iac",
         match_kind: "contains_ci",
         needle: "terraform:1.7",
         min_tail: 0,
-        level: "error",
+        level: "warning",
         name: "EOL terraform 1.7",
         short_description: "Flag sunsetting runtime/service pin 'terraform:1.7' (sunset 2026-12-31).",
         message: "End-of-life or sunsetting dependency 'terraform:1.7' (sunset 2026-12-31).",
@@ -7604,13 +7632,13 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-EOL-0124",
+        id: "SC-EOL-0126",
         category: "eol_sunsets",
         scope: "iac",
         match_kind: "contains_ci",
         needle: "vyos:1",
         min_tail: 0,
-        level: "error",
+        level: "warning",
         name: "EOL vyos 1",
         short_description: "Flag sunsetting runtime/service pin 'vyos:1' (sunset 2027-01-01).",
         message: "End-of-life or sunsetting dependency 'vyos:1' (sunset 2027-01-01).",
@@ -7618,13 +7646,13 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-EOL-0125",
+        id: "SC-EOL-0127",
         category: "eol_sunsets",
         scope: "iac",
         match_kind: "contains_ci",
         needle: "netlify-focal-build:20",
         min_tail: 0,
-        level: "error",
+        level: "warning",
         name: "EOL netlify-focal-build 20",
         short_description: "Flag sunsetting runtime/service pin 'netlify-focal-build:20' (sunset 2027-01-02).",
         message: "End-of-life or sunsetting dependency 'netlify-focal-build:20' (sunset 2027-01-02).",
@@ -7632,13 +7660,13 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-EOL-0126",
+        id: "SC-EOL-0128",
         category: "eol_sunsets",
         scope: "iac",
         match_kind: "contains_ci",
         needle: "authentik:2024",
         min_tail: 0,
-        level: "error",
+        level: "warning",
         name: "EOL authentik 2024",
         short_description: "Flag sunsetting runtime/service pin 'authentik:2024' (sunset 2027-01-03).",
         message: "End-of-life or sunsetting dependency 'authentik:2024' (sunset 2027-01-03).",
@@ -7646,13 +7674,13 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-EOL-0127",
+        id: "SC-EOL-0129",
         category: "eol_sunsets",
         scope: "iac",
         match_kind: "contains_ci",
         needle: "vllm:0",
         min_tail: 0,
-        level: "error",
+        level: "warning",
         name: "EOL vllm 0",
         short_description: "Flag sunsetting runtime/service pin 'vllm:0' (sunset 2027-01-04).",
         message: "End-of-life or sunsetting dependency 'vllm:0' (sunset 2027-01-04).",
@@ -7660,27 +7688,27 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-EOL-0128",
+        id: "SC-EOL-0130",
         category: "eol_sunsets",
         scope: "iac",
         match_kind: "contains_ci",
         needle: "aks:1",
         min_tail: 0,
-        level: "error",
+        level: "warning",
         name: "EOL aks 1",
         short_description: "Flag sunsetting runtime/service pin 'aks:1' (sunset 2027-01-05).",
         message: "End-of-life or sunsetting dependency 'aks:1' (sunset 2027-01-05).",
-        remediation: "Plan upgrade of aks-1-29-lts-sunset (1.29) to aks-1-32 ahead of 2027-01-05. (https://endoflife.date/azure#1.29)",
+        remediation: "Plan upgrade of aks-1-29-lts-sunset (1.29) to aks-1-32 ahead of 2027-01-05. (https://learn.microsoft.com/en-us/azure/aks/supported-kubernetes-versions#1.29)",
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-EOL-0129",
+        id: "SC-EOL-0131",
         category: "eol_sunsets",
         scope: "dockerfile",
         match_kind: "contains_ci",
         needle: "nginx:1",
         min_tail: 0,
-        level: "error",
+        level: "warning",
         name: "EOL nginx 1",
         short_description: "Flag sunsetting runtime/service pin 'nginx:1' (sunset 2027-01-06).",
         message: "End-of-life or sunsetting dependency 'nginx:1' (sunset 2027-01-06).",
@@ -7688,7 +7716,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-EOL-0130",
+        id: "SC-EOL-0132",
         category: "eol_sunsets",
         scope: "iac",
         match_kind: "contains_ci",
@@ -7702,7 +7730,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-EOL-0131",
+        id: "SC-EOL-0133",
         category: "eol_sunsets",
         scope: "iac",
         match_kind: "contains_ci",
@@ -7716,7 +7744,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-EOL-0132",
+        id: "SC-EOL-0134",
         category: "eol_sunsets",
         scope: "iac",
         match_kind: "contains_ci",
@@ -7730,7 +7758,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-EOL-0133",
+        id: "SC-EOL-0135",
         category: "eol_sunsets",
         scope: "iac",
         match_kind: "contains_ci",
@@ -7744,7 +7772,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-EOL-0134",
+        id: "SC-EOL-0136",
         category: "eol_sunsets",
         scope: "iac",
         match_kind: "contains_ci",
@@ -7758,7 +7786,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-EOL-0135",
+        id: "SC-EOL-0137",
         category: "eol_sunsets",
         scope: "iac",
         match_kind: "contains_ci",
@@ -7772,7 +7800,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-EOL-0136",
+        id: "SC-EOL-0138",
         category: "eol_sunsets",
         scope: "iac",
         match_kind: "contains_ci",
@@ -7786,7 +7814,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-EOL-0137",
+        id: "SC-EOL-0139",
         category: "eol_sunsets",
         scope: "iac",
         match_kind: "contains_ci",
@@ -7800,7 +7828,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-EOL-0138",
+        id: "SC-EOL-0140",
         category: "eol_sunsets",
         scope: "iac",
         match_kind: "contains_ci",
@@ -7814,7 +7842,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-EOL-0139",
+        id: "SC-EOL-0141",
         category: "eol_sunsets",
         scope: "iac",
         match_kind: "contains_ci",
@@ -7828,7 +7856,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-EOL-0140",
+        id: "SC-EOL-0142",
         category: "eol_sunsets",
         scope: "iac",
         match_kind: "contains_ci",
@@ -7842,7 +7870,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-EOL-0141",
+        id: "SC-EOL-0143",
         category: "eol_sunsets",
         scope: "iac",
         match_kind: "contains_ci",
@@ -7856,7 +7884,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-EOL-0142",
+        id: "SC-EOL-0144",
         category: "eol_sunsets",
         scope: "iac",
         match_kind: "contains_ci",
@@ -7870,7 +7898,21 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-EOL-0143",
+        id: "SC-EOL-0145",
+        category: "eol_sunsets",
+        scope: "iac",
+        match_kind: "contains_ci",
+        needle: "azure-openai:2024",
+        min_tail: 0,
+        level: "warning",
+        name: "EOL azure-openai 2024",
+        short_description: "Flag sunsetting runtime/service pin 'azure-openai:2024' (sunset 2027-02-15).",
+        message: "End-of-life or sunsetting dependency 'azure-openai:2024' (sunset 2027-02-15).",
+        remediation: "Bump AZURE_OPENAI_API_VERSION to 2025-04-01-preview or Azure AI Foundry v1 API endpoint. (https://learn.microsoft.com/en-us/azure/ai-foundry/openai/concepts/model-retirements#2024-02-15-preview)",
+        monthly_savings_usd: 0,
+    },
+    CompiledRule {
+        id: "SC-EOL-0146",
         category: "eol_sunsets",
         scope: "dockerfile",
         match_kind: "contains_ci",
@@ -7884,7 +7926,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-EOL-0144",
+        id: "SC-EOL-0147",
         category: "eol_sunsets",
         scope: "iac",
         match_kind: "contains_ci",
@@ -7898,7 +7940,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-EOL-0145",
+        id: "SC-EOL-0148",
         category: "eol_sunsets",
         scope: "iac",
         match_kind: "contains_ci",
@@ -7912,7 +7954,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-EOL-0146",
+        id: "SC-EOL-0149",
         category: "eol_sunsets",
         scope: "iac",
         match_kind: "contains_ci",
@@ -7926,7 +7968,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-EOL-0147",
+        id: "SC-EOL-0150",
         category: "eol_sunsets",
         scope: "iac",
         match_kind: "contains_ci",
@@ -7940,7 +7982,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-EOL-0148",
+        id: "SC-EOL-0151",
         category: "eol_sunsets",
         scope: "iac",
         match_kind: "contains_ci",
@@ -7954,7 +7996,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-EOL-0149",
+        id: "SC-EOL-0152",
         category: "eol_sunsets",
         scope: "iac",
         match_kind: "contains_ci",
@@ -7968,7 +8010,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-EOL-0150",
+        id: "SC-EOL-0153",
         category: "eol_sunsets",
         scope: "iac",
         match_kind: "contains_ci",
@@ -7982,7 +8024,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-EOL-0151",
+        id: "SC-EOL-0154",
         category: "eol_sunsets",
         scope: "iac",
         match_kind: "contains_ci",
@@ -7996,7 +8038,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-EOL-0152",
+        id: "SC-EOL-0155",
         category: "eol_sunsets",
         scope: "iac",
         match_kind: "contains_ci",
@@ -8010,7 +8052,21 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-EOL-0153",
+        id: "SC-EOL-0156",
+        category: "eol_sunsets",
+        scope: "iac",
+        match_kind: "contains_ci",
+        needle: "azure-openai-gpt:4",
+        min_tail: 0,
+        level: "warning",
+        name: "EOL azure-openai-gpt 4",
+        short_description: "Flag sunsetting runtime/service pin 'azure-openai-gpt:4' (sunset 2027-03-01).",
+        message: "End-of-life or sunsetting dependency 'azure-openai-gpt:4' (sunset 2027-03-01).",
+        remediation: "Update Azure OpenAI deployment model version to gpt-4.1 or gpt-4o-2024-11-20 in Bicep/Terraform. (https://learn.microsoft.com/en-us/azure/ai-foundry/openai/concepts/model-retirements#gpt-4o-2024-05-13)",
+        monthly_savings_usd: 0,
+    },
+    CompiledRule {
+        id: "SC-EOL-0157",
         category: "eol_sunsets",
         scope: "iac",
         match_kind: "contains_ci",
@@ -8024,7 +8080,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-EOL-0154",
+        id: "SC-EOL-0158",
         category: "eol_sunsets",
         scope: "iac",
         match_kind: "contains_ci",
@@ -8038,7 +8094,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-EOL-0155",
+        id: "SC-EOL-0159",
         category: "eol_sunsets",
         scope: "iac",
         match_kind: "contains_ci",
@@ -8052,7 +8108,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-EOL-0156",
+        id: "SC-EOL-0160",
         category: "eol_sunsets",
         scope: "iac",
         match_kind: "contains_ci",
@@ -8066,7 +8122,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-EOL-0157",
+        id: "SC-EOL-0161",
         category: "eol_sunsets",
         scope: "iac",
         match_kind: "contains_ci",
@@ -8080,7 +8136,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-EOL-0158",
+        id: "SC-EOL-0162",
         category: "eol_sunsets",
         scope: "iac",
         match_kind: "contains_ci",
@@ -8094,7 +8150,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-EOL-0159",
+        id: "SC-EOL-0163",
         category: "eol_sunsets",
         scope: "iac",
         match_kind: "contains_ci",
@@ -8108,7 +8164,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-EOL-0160",
+        id: "SC-EOL-0164",
         category: "eol_sunsets",
         scope: "dockerfile",
         match_kind: "contains_ci",
@@ -8122,7 +8178,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-EOL-0161",
+        id: "SC-EOL-0165",
         category: "eol_sunsets",
         scope: "iac",
         match_kind: "contains_ci",
@@ -8136,7 +8192,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-EOL-0162",
+        id: "SC-EOL-0166",
         category: "eol_sunsets",
         scope: "iac",
         match_kind: "contains_ci",
@@ -8150,7 +8206,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-EOL-0163",
+        id: "SC-EOL-0167",
         category: "eol_sunsets",
         scope: "dockerfile",
         match_kind: "contains_ci",
@@ -8164,7 +8220,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-EOL-0164",
+        id: "SC-EOL-0168",
         category: "eol_sunsets",
         scope: "iac",
         match_kind: "contains_ci",
@@ -8178,7 +8234,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-EOL-0165",
+        id: "SC-EOL-0169",
         category: "eol_sunsets",
         scope: "iac",
         match_kind: "contains_ci",
@@ -8192,7 +8248,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-EOL-0166",
+        id: "SC-EOL-0170",
         category: "eol_sunsets",
         scope: "iac",
         match_kind: "contains_ci",
@@ -8206,7 +8262,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-EOL-0167",
+        id: "SC-EOL-0171",
         category: "eol_sunsets",
         scope: "iac",
         match_kind: "contains_ci",
@@ -8220,7 +8276,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-EOL-0168",
+        id: "SC-EOL-0172",
         category: "eol_sunsets",
         scope: "iac",
         match_kind: "contains_ci",
@@ -8234,7 +8290,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-EOL-0169",
+        id: "SC-EOL-0173",
         category: "eol_sunsets",
         scope: "iac",
         match_kind: "contains_ci",
@@ -8248,7 +8304,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-EOL-0170",
+        id: "SC-EOL-0174",
         category: "eol_sunsets",
         scope: "iac",
         match_kind: "contains_ci",
@@ -8262,7 +8318,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-EOL-0171",
+        id: "SC-EOL-0175",
         category: "eol_sunsets",
         scope: "dockerfile",
         match_kind: "contains_ci",
@@ -8276,7 +8332,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-EOL-0172",
+        id: "SC-EOL-0176",
         category: "eol_sunsets",
         scope: "iac",
         match_kind: "contains_ci",
@@ -8290,7 +8346,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-EOL-0173",
+        id: "SC-EOL-0177",
         category: "eol_sunsets",
         scope: "dockerfile",
         match_kind: "contains_ci",
@@ -8304,7 +8360,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-EOL-0174",
+        id: "SC-EOL-0178",
         category: "eol_sunsets",
         scope: "iac",
         match_kind: "contains_ci",
@@ -8318,7 +8374,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-EOL-0175",
+        id: "SC-EOL-0179",
         category: "eol_sunsets",
         scope: "iac",
         match_kind: "contains_ci",
@@ -8332,7 +8388,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-EOL-0176",
+        id: "SC-EOL-0180",
         category: "eol_sunsets",
         scope: "iac",
         match_kind: "contains_ci",
@@ -8346,7 +8402,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-EOL-0177",
+        id: "SC-EOL-0181",
         category: "eol_sunsets",
         scope: "iac",
         match_kind: "contains_ci",
@@ -8360,7 +8416,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-EOL-0178",
+        id: "SC-EOL-0182",
         category: "eol_sunsets",
         scope: "iac",
         match_kind: "contains_ci",
@@ -8374,7 +8430,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-EOL-0179",
+        id: "SC-EOL-0183",
         category: "eol_sunsets",
         scope: "iac",
         match_kind: "contains_ci",
@@ -8388,7 +8444,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-EOL-0180",
+        id: "SC-EOL-0184",
         category: "eol_sunsets",
         scope: "iac",
         match_kind: "contains_ci",
@@ -8402,7 +8458,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-EOL-0181",
+        id: "SC-EOL-0185",
         category: "eol_sunsets",
         scope: "iac",
         match_kind: "contains_ci",
@@ -8416,7 +8472,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-EOL-0182",
+        id: "SC-EOL-0186",
         category: "eol_sunsets",
         scope: "iac",
         match_kind: "contains_ci",
@@ -8430,7 +8486,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-EOL-0183",
+        id: "SC-EOL-0187",
         category: "eol_sunsets",
         scope: "iac",
         match_kind: "contains_ci",
@@ -8444,7 +8500,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-EOL-0184",
+        id: "SC-EOL-0188",
         category: "eol_sunsets",
         scope: "iac",
         match_kind: "contains_ci",
@@ -8458,7 +8514,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-EOL-0185",
+        id: "SC-EOL-0189",
         category: "eol_sunsets",
         scope: "iac",
         match_kind: "contains_ci",
@@ -8472,7 +8528,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-EOL-0186",
+        id: "SC-EOL-0190",
         category: "eol_sunsets",
         scope: "iac",
         match_kind: "contains_ci",
@@ -8486,7 +8542,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-EOL-0187",
+        id: "SC-EOL-0191",
         category: "eol_sunsets",
         scope: "iac",
         match_kind: "contains_ci",
@@ -8500,7 +8556,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-EOL-0188",
+        id: "SC-EOL-0192",
         category: "eol_sunsets",
         scope: "iac",
         match_kind: "contains_ci",
@@ -8514,7 +8570,21 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-EOL-0189",
+        id: "SC-EOL-0193",
+        category: "eol_sunsets",
+        scope: "iac",
+        match_kind: "contains_ci",
+        needle: "azure-aks:1",
+        min_tail: 0,
+        level: "warning",
+        name: "EOL azure-aks 1",
+        short_description: "Flag sunsetting runtime/service pin 'azure-aks:1' (sunset 2027-07-31).",
+        message: "End-of-life or sunsetting dependency 'azure-aks:1' (sunset 2027-07-31).",
+        remediation: "Run az aks upgrade across dev/stg AKS node pools onto Kubernetes 1.32+ ahead of 2027-07 cutoff. (https://learn.microsoft.com/en-us/azure/aks/supported-kubernetes-versions#1.30)",
+        monthly_savings_usd: 0,
+    },
+    CompiledRule {
+        id: "SC-EOL-0194",
         category: "eol_sunsets",
         scope: "dockerfile",
         match_kind: "contains_ci",
@@ -8528,7 +8598,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-EOL-0190",
+        id: "SC-EOL-0195",
         category: "eol_sunsets",
         scope: "iac",
         match_kind: "contains_ci",
@@ -8542,7 +8612,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-EOL-0191",
+        id: "SC-EOL-0196",
         category: "eol_sunsets",
         scope: "iac",
         match_kind: "contains_ci",
@@ -8556,7 +8626,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-EOL-0192",
+        id: "SC-EOL-0197",
         category: "eol_sunsets",
         scope: "dockerfile",
         match_kind: "contains_ci",
@@ -8570,7 +8640,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-EOL-0193",
+        id: "SC-EOL-0198",
         category: "eol_sunsets",
         scope: "iac",
         match_kind: "contains_ci",
@@ -8584,7 +8654,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-EOL-0194",
+        id: "SC-EOL-0199",
         category: "eol_sunsets",
         scope: "iac",
         match_kind: "contains_ci",
@@ -8598,7 +8668,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-EOL-0195",
+        id: "SC-EOL-0200",
         category: "eol_sunsets",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -8612,7 +8682,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-EOL-0196",
+        id: "SC-EOL-0201",
         category: "eol_sunsets",
         scope: "dockerfile",
         match_kind: "contains_ci",
@@ -8626,7 +8696,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-EOL-0197",
+        id: "SC-EOL-0202",
         category: "eol_sunsets",
         scope: "iac",
         match_kind: "contains_ci",
@@ -8640,7 +8710,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-EOL-0198",
+        id: "SC-EOL-0203",
         category: "eol_sunsets",
         scope: "iac",
         match_kind: "contains_ci",
@@ -8654,7 +8724,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-EOL-0199",
+        id: "SC-EOL-0204",
         category: "eol_sunsets",
         scope: "iac",
         match_kind: "contains_ci",
@@ -8668,7 +8738,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-EOL-0200",
+        id: "SC-EOL-0205",
         category: "eol_sunsets",
         scope: "iac",
         match_kind: "contains_ci",
@@ -8682,7 +8752,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-EOL-0201",
+        id: "SC-EOL-0206",
         category: "eol_sunsets",
         scope: "dockerfile",
         match_kind: "contains_ci",
@@ -8696,7 +8766,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-EOL-0202",
+        id: "SC-EOL-0207",
         category: "eol_sunsets",
         scope: "iac",
         match_kind: "contains_ci",
@@ -8710,7 +8780,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-EOL-0203",
+        id: "SC-EOL-0208",
         category: "eol_sunsets",
         scope: "dockerfile",
         match_kind: "contains_ci",
@@ -8724,7 +8794,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-EOL-0204",
+        id: "SC-EOL-0209",
         category: "eol_sunsets",
         scope: "iac",
         match_kind: "contains_ci",
@@ -8738,7 +8808,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-EOL-0205",
+        id: "SC-EOL-0210",
         category: "eol_sunsets",
         scope: "iac",
         match_kind: "contains_ci",
@@ -8752,7 +8822,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-EOL-0206",
+        id: "SC-EOL-0211",
         category: "eol_sunsets",
         scope: "iac",
         match_kind: "contains_ci",
@@ -8766,7 +8836,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-EOL-0207",
+        id: "SC-EOL-0212",
         category: "eol_sunsets",
         scope: "iac",
         match_kind: "contains_ci",
@@ -8780,7 +8850,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-EOL-0208",
+        id: "SC-EOL-0213",
         category: "eol_sunsets",
         scope: "dockerfile",
         match_kind: "contains_ci",
@@ -8794,7 +8864,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-EOL-0209",
+        id: "SC-EOL-0214",
         category: "eol_sunsets",
         scope: "manifest",
         match_kind: "contains_ci",
@@ -8808,7 +8878,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-EOL-0210",
+        id: "SC-EOL-0215",
         category: "eol_sunsets",
         scope: "dockerfile",
         match_kind: "contains_ci",
@@ -8822,7 +8892,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-EOL-0211",
+        id: "SC-EOL-0216",
         category: "eol_sunsets",
         scope: "dockerfile",
         match_kind: "contains_ci",
@@ -8836,7 +8906,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-EOL-0212",
+        id: "SC-EOL-0217",
         category: "eol_sunsets",
         scope: "iac",
         match_kind: "contains_ci",
@@ -8850,7 +8920,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-EOL-0213",
+        id: "SC-EOL-0218",
         category: "eol_sunsets",
         scope: "iac",
         match_kind: "contains_ci",
@@ -8864,7 +8934,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-EOL-0214",
+        id: "SC-EOL-0219",
         category: "eol_sunsets",
         scope: "dockerfile",
         match_kind: "contains_ci",
@@ -8878,7 +8948,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-EOL-0215",
+        id: "SC-EOL-0220",
         category: "eol_sunsets",
         scope: "dockerfile",
         match_kind: "contains_ci",
@@ -8892,7 +8962,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-EOL-0216",
+        id: "SC-EOL-0221",
         category: "eol_sunsets",
         scope: "dockerfile",
         match_kind: "contains_ci",
@@ -8906,7 +8976,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-EOL-0217",
+        id: "SC-EOL-0222",
         category: "eol_sunsets",
         scope: "dockerfile",
         match_kind: "contains_ci",
@@ -8920,7 +8990,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-EOL-0218",
+        id: "SC-EOL-0223",
         category: "eol_sunsets",
         scope: "iac",
         match_kind: "contains_ci",
@@ -8934,7 +9004,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-EOL-0219",
+        id: "SC-EOL-0224",
         category: "eol_sunsets",
         scope: "dockerfile",
         match_kind: "contains_ci",
@@ -8948,7 +9018,7 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         monthly_savings_usd: 0,
     },
     CompiledRule {
-        id: "SC-EOL-0220",
+        id: "SC-EOL-0225",
         category: "eol_sunsets",
         scope: "iac",
         match_kind: "contains_ci",
@@ -8959,76 +9029,6 @@ pub const GENERATED_RULES: &[CompiledRule] = &[
         short_description: "Flag sunsetting runtime/service pin 'mariadb:11.4' (sunset 2029-05-29).",
         message: "End-of-life or sunsetting dependency 'mariadb:11.4' (sunset 2029-05-29).",
         remediation: "Upgrade MariaDB mariadb to mariadb-11.4 LTS ahead of 2029-05-29 to retain security updates. (https://mariadb.org/about/#maintenance-policy)",
-        monthly_savings_usd: 0,
-    },
-    CompiledRule {
-        id: "SC-EOL-0221",
-        category: "eol_sunsets",
-        scope: "iac",
-        match_kind: "contains_ci",
-        needle: "rhel:8",
-        min_tail: 0,
-        level: "warning",
-        name: "EOL rhel 8",
-        short_description: "Flag sunsetting runtime/service pin 'rhel:8' (sunset 2029-05-31).",
-        message: "End-of-life or sunsetting dependency 'rhel:8' (sunset 2029-05-31).",
-        remediation: "Upgrade Red Hat rhel-8-ubi to rhel-9-ubi ahead of 2029-05-31 to retain security updates. (https://access.redhat.com/support/policy/updates/errata#8)",
-        monthly_savings_usd: 0,
-    },
-    CompiledRule {
-        id: "SC-EOL-0222",
-        category: "eol_sunsets",
-        scope: "iac",
-        match_kind: "contains_ci",
-        needle: "rocky-linux:8",
-        min_tail: 0,
-        level: "warning",
-        name: "EOL rocky-linux 8",
-        short_description: "Flag sunsetting runtime/service pin 'rocky-linux:8' (sunset 2029-05-31).",
-        message: "End-of-life or sunsetting dependency 'rocky-linux:8' (sunset 2029-05-31).",
-        remediation: "Upgrade Rocky Linux rocky-linux-8 to rocky-linux-9 ahead of 2029-05-31 to retain security updates. (https://rockylinux.org/download#8)",
-        monthly_savings_usd: 0,
-    },
-    CompiledRule {
-        id: "SC-EOL-0223",
-        category: "eol_sunsets",
-        scope: "dockerfile",
-        match_kind: "contains_ci",
-        needle: "ubuntu:24.04",
-        min_tail: 0,
-        level: "warning",
-        name: "EOL ubuntu 24.04",
-        short_description: "Flag sunsetting runtime/service pin 'ubuntu:24.04' (sunset 2029-05-31).",
-        message: "End-of-life or sunsetting dependency 'ubuntu:24.04' (sunset 2029-05-31).",
-        remediation: "Upgrade ubuntu 24.04 deployments to ubuntu-24.04 LTS before 2029-05-31 to retain security patches. (https://ubuntu.com/about/release-cycle#24.04)",
-        monthly_savings_usd: 0,
-    },
-    CompiledRule {
-        id: "SC-EOL-0224",
-        category: "eol_sunsets",
-        scope: "iac",
-        match_kind: "contains_ci",
-        needle: "zabbix:7",
-        min_tail: 0,
-        level: "warning",
-        name: "EOL zabbix 7",
-        short_description: "Flag sunsetting runtime/service pin 'zabbix:7' (sunset 2029-06-30).",
-        message: "End-of-life or sunsetting dependency 'zabbix:7' (sunset 2029-06-30).",
-        remediation: "Plan upgrade of zabbix-7-0-lts (7.0) to zabbix-7.4-lts ahead of 2029-06-30. (https://endoflife.date/zabbix#7.0)",
-        monthly_savings_usd: 0,
-    },
-    CompiledRule {
-        id: "SC-EOL-0225",
-        category: "eol_sunsets",
-        scope: "iac",
-        match_kind: "contains_ci",
-        needle: "temurin:21",
-        min_tail: 0,
-        level: "warning",
-        name: "EOL temurin 21",
-        short_description: "Flag sunsetting runtime/service pin 'temurin:21' (sunset 2029-09-30).",
-        message: "End-of-life or sunsetting dependency 'temurin:21' (sunset 2029-09-30).",
-        remediation: "Active enterprise JVM LTS release and verify dependency compatibility before 2029-09-30. (https://adoptium.net/support/#lts)",
         monthly_savings_usd: 0,
     },
     CompiledRule {

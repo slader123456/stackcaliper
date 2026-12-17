@@ -1,4 +1,4 @@
-# StackCaliper CLI, GitHub Action, API & Remote MCP (v1.11.0)
+# StackCaliper CLI, GitHub Action, API & Remote MCP (v1.12.0)
 
 [![Best Coding Model](https://stackcaliper.ca/api/v1/badges/best-coding.svg)](https://stackcaliper.ca/pricing-radar/)
 [![Best Reasoning Model](https://stackcaliper.ca/api/v1/badges/best-reasoning.svg)](https://stackcaliper.ca/pricing-radar/)
@@ -11,7 +11,7 @@
 [![Best Value Model](https://stackcaliper.ca/api/v1/badges/best-value-model.svg)](https://stackcaliper.ca/pricing-radar/)
 [![Dedup Feed Coverage](https://stackcaliper.ca/api/v1/badges/dedup-feed-coverage.svg)](https://stackcaliper.ca/)
 
-**StackCaliper** tracks 2,000+ deduplicated AI model benchmarks (Coding, Writing, Reasoning), cloud compute/GPU/storage SKUs, software End-of-Life dates, and actively exploited CVEs across 273 curated official feeds (CISA KEV, OSV, NVD, FIRST EPSS, 25+ cloud & AI vendors) with 1520 A3 SVG/JSON technical charts, Shared Team Workspaces, and PR Risk Score gates in CI across 800+ rules via `stackcaliper-guard`.
+**StackCaliper** tracks 2,100+ deduplicated AI model benchmarks (Coding, Writing, Reasoning), cloud compute/GPU/storage SKUs, software End-of-Life dates, and actively exploited CVEs across 277 curated official feeds (CISA KEV, OSV, NVD, FIRST EPSS, 25+ cloud & AI vendors) with 1600 A3 SVG/JSON technical charts, Shared Team Workspaces, and PR Risk Score gates in CI across 800+ rules via `stackcaliper-guard`.
 
 > **Start with the Full Documentation Wiki:** [Read all 12 Step-by-Step Guides on GitHub Wiki](https://github.com/slader123456/stackcaliper/wiki)
 
