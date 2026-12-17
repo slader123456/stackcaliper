@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# StackCaliper REST & MCP curl cookbook (all examples default to CAD unless overridden)
+set -euo pipefail
+
+BASE_URL="${STACKCALIPER_URL:-https://stackcaliper.ca}"
+AUTH_HDR=()
+if [ -n "${STACKCALIPER_API_KEY:-}" ]; then
+  AUTH_HDR=(-H "Authorization: Bearer ${STACKCALIPER_API_KEY}")
+fi
+
+echo "1) Health check"
+curl -s "${BASE_URL}/api/v1/health" | python3 -m json.tool
+
+echo "2) Coding model recommender in CAD comparing against gpt-4o"
+curl -s "${AUTH_HDR[@]}" "${BASE_URL}/api/v1/benchmarks/recommend?task=coding&input_millions=25&output_millions=5&currency=CAD&lang=en&current_sku=gpt-4o" | python3 -m json.tool
+
+echo "3) Filter actively exploited NetScaler advisories in French"
+curl -s "${AUTH_HDR[@]}" "${BASE_URL}/api/v1/advisories?q=netscaler&only_kev=true&severity=critical&lang=fr" | python3 -m json.tool
+
+echo "4) MCP tools/list check"
+curl -s "${AUTH_HDR[@]}" -X POST "${BASE_URL}/mcp" \
+  -H "Content-Type: application/json" \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' | python3 -m json.tool
+
+echo "5) Download light + dark A3 SVG plate and live JSON workflow payload"
+curl -s "${BASE_URL}/api/v1/foundry/render?preset=ai-coding-pareto-frontier&theme=instrument&currency=CAD" > pareto.svg
+echo "Saved pareto.svg ($(wc -c < pareto.svg) bytes)"
+curl -s "${AUTH_HDR[@]}" "${BASE_URL}/api/v1/foundry/render?preset=ai-coding-pareto-frontier&format=json&currency=CAD" | python3 -m json.tool

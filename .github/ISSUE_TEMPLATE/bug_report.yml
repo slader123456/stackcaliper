@@ -7,7 +7,7 @@ body:
     id: component
     attributes:
       label: Area
-      placeholder: "rust-guard / benchmark recommender / CVE feed / MCP server"
+      placeholder: "stackcaliper-guard / benchmark recommender / CVE feed / MCP server"
     validations:
       required: true
   - type: textarea

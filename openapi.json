@@ -1,11 +1,41 @@
 {
   "info": {
-    "description": "Priority-ordered AI coding/writing/reasoning benchmarks, pricing diffs, NVD/CISA CVEs, runtime EOL dates, live ISO currency conversion, 12-language localization, Remote MCP tools, Account/Alert webhooks, and A3 SVG technical plates.",
+    "description": "Priority-ordered AI coding/writing/reasoning benchmarks, pricing diffs, NVD/CISA CVEs, runtime EOL dates, live ISO currency conversion (CAD default), 12-language localization, Remote MCP tools, Shared Team Workspaces, multi-key vaults, filtered alert webhooks, universal attribute queries, and 1520 A3 SVG & JSON technical charts.",
     "title": "StackCaliper AI Benchmarks, Pricing Diff, CVE & Vector Plate API",
-    "version": "1.2.0"
+    "version": "1.8.0"
   },
   "openapi": "3.1.0",
   "paths": {
+    "/api/v1/account/2fa/disable": {
+      "post": {
+        "responses": {
+          "200": {
+            "description": "2FA disabled"
+          }
+        },
+        "summary": "Disable 2FA using current password and authenticator or recovery code"
+      }
+    },
+    "/api/v1/account/2fa/enable": {
+      "post": {
+        "responses": {
+          "200": {
+            "description": "2FA enabled"
+          }
+        },
+        "summary": "Verify 6-digit authenticator code to activate 2FA and mint 8 recovery codes"
+      }
+    },
+    "/api/v1/account/2fa/setup": {
+      "post": {
+        "responses": {
+          "200": {
+            "description": "Pending TOTP setup QR"
+          }
+        },
+        "summary": "Generate pending TOTP 2FA shared secret and QR code SVG"
+      }
+    },
     "/api/v1/account/alerts": {
       "post": {
         "responses": {
@@ -13,7 +43,7 @@
             "description": "Saved"
           }
         },
-        "summary": "Configure Email, Slack, Discord, and signed JSON alert webhooks"
+        "summary": "Configure Email, Slack, Discord, and signed HTTPS webhooks with category/severity/KEV/keyword filters"
       }
     },
     "/api/v1/account/alerts/test": {
@@ -26,6 +56,36 @@
         "summary": "Send verified live test notification across configured channels"
       }
     },
+    "/api/v1/account/custom-plan": {
+      "post": {
+        "responses": {
+          "201": {
+            "description": "Inquiry logged"
+          }
+        },
+        "summary": "Submit Custom / Enterprise plan requirements"
+      }
+    },
+    "/api/v1/account/keys/create": {
+      "post": {
+        "responses": {
+          "201": {
+            "description": "New integration key issued"
+          }
+        },
+        "summary": "Generate an extra labeled sc_live_* integration key (paid tiers, up to 10 active)"
+      }
+    },
+    "/api/v1/account/keys/revoke": {
+      "post": {
+        "responses": {
+          "200": {
+            "description": "Revoked"
+          }
+        },
+        "summary": "Revoke an individual labeled integration key immediately"
+      }
+    },
     "/api/v1/account/keys/rotate": {
       "post": {
         "responses": {
@@ -33,7 +93,7 @@
             "description": "New key issued"
           }
         },
-        "summary": "Rotate compromised sc_live_* key immediately"
+        "summary": "Rotate compromised primary sc_live_* key immediately"
       }
     },
     "/api/v1/account/me": {
@@ -43,17 +103,287 @@
             "description": "Account profile"
           }
         },
-        "summary": "Inspect signed-in user tier, stored key, and alert webhooks"
+        "summary": "Inspect signed-in user tier, multi-key vault, and alert filters"
+      }
+    },
+    "/api/v1/account/password": {
+      "post": {
+        "responses": {
+          "200": {
+            "description": "Updated"
+          }
+        },
+        "summary": "Change account password while authenticated (blocks reuse of last 5 passwords)"
+      }
+    },
+    "/api/v1/account/team/accept": {
+      "post": {
+        "responses": {
+          "200": {
+            "description": "Joined team"
+          }
+        },
+        "summary": "Accept single-use Shared Team Workspace invite token while signed in"
+      }
+    },
+    "/api/v1/account/team/invite": {
+      "post": {
+        "responses": {
+          "201": {
+            "description": "Invite created"
+          }
+        },
+        "summary": "Invite teammate to Shared Team Workspace (Standard 3, Pro 5, Enterprise 15, Custom seats)"
+      }
+    },
+    "/api/v1/account/team/leave": {
+      "post": {
+        "responses": {
+          "200": {
+            "description": "Left workspace"
+          }
+        },
+        "summary": "Leave Shared Team Workspace and revert to individual plan"
+      }
+    },
+    "/api/v1/account/team/remove": {
+      "post": {
+        "responses": {
+          "200": {
+            "description": "Removed"
+          }
+        },
+        "summary": "Remove teammate or revoke pending invite immediately"
       }
     },
     "/api/v1/advisories": {
       "get": {
+        "parameters": [
+          {
+            "in": "query",
+            "name": "q",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "vertical",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "category",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "provider",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "severity",
+            "schema": {
+              "enum": [
+                "critical",
+                "high",
+                "medium",
+                "low",
+                "info"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "status",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "ecosystem",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "only_kev",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "in": "query",
+            "name": "field",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Match any catalog or nested attribute dynamically",
+            "in": "query",
+            "name": "attr.<key>",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "min_score",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "min_coding",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "min_writing",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "min_reasoning",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "min_value",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "min_cvss",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "min_epss",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "min_context",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "max_price",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "max_output_price",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "sort",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "order",
+            "schema": {
+              "enum": [
+                "asc",
+                "desc"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "offset",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "currency",
+            "schema": {
+              "default": "CAD",
+              "enum": [
+                "USD",
+                "CAD",
+                "EUR",
+                "GBP",
+                "AUD",
+                "JPY"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "lang",
+            "schema": {
+              "default": "en",
+              "enum": [
+                "en",
+                "fr",
+                "es",
+                "de",
+                "pt",
+                "it",
+                "nl",
+                "ja",
+                "ko",
+                "zh",
+                "hi",
+                "ar"
+              ],
+              "type": "string"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": "Advisories"
           }
         },
-        "summary": "Runtime EOL sunsets and NVD/OSV/KEV CVEs with EPSS probabilities"
+        "summary": "Runtime EOL sunsets and NVD/OSV/KEV CVEs with EPSS probabilities and ecosystem/severity filters"
       }
     },
     "/api/v1/auth/forgot-password": {
@@ -83,7 +413,7 @@
             "description": "Created"
           }
         },
-        "summary": "Create StackCaliper account and generate initial sc_live_* API key"
+        "summary": "Create StackCaliper account and issue initial sc_live_* API key"
       }
     },
     "/api/v1/auth/reset-password": {
@@ -93,7 +423,20 @@
             "description": "Password updated"
           }
         },
-        "summary": "Complete single-use token password reset"
+        "summary": "Complete single-use token password reset (blocks reuse of last 5 passwords)"
+      }
+    },
+    "/api/v1/auth/verify": {
+      "get": {
+        "responses": {
+          "200": {
+            "description": "Verified tier & rate limit status"
+          },
+          "401": {
+            "description": "Invalid or revoked API key"
+          }
+        },
+        "summary": "Verify Bearer sc_live_* API key or active session and inspect tier, RPM limits, and unlocked capabilities"
       }
     },
     "/api/v1/badges/{badge}.svg": {
@@ -103,7 +446,7 @@
             "description": "SVG badge"
           }
         },
-        "summary": "Live embeddable SVG README badges"
+        "summary": "14 live embeddable SVG README badges & telemetry cards"
       }
     },
     "/api/v1/benchmarks/recommend": {
@@ -148,6 +491,7 @@
             "in": "query",
             "name": "currency",
             "schema": {
+              "default": "CAD",
               "enum": [
                 "USD",
                 "CAD",
@@ -186,7 +530,7 @@
             "description": "Ranked recommendations"
           }
         },
-        "summary": "Rank best AI models by task (coding, writing, reasoning, value, cheap) in any supported currency & language"
+        "summary": "Rank best AI models by task (coding, writing, reasoning, value, cheap) against baseline SKU in CAD or any supported currency"
       }
     },
     "/api/v1/catalog": {
@@ -194,7 +538,21 @@
         "parameters": [
           {
             "in": "query",
+            "name": "q",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
             "name": "vertical",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "category",
             "schema": {
               "type": "string"
             }
@@ -208,8 +566,161 @@
           },
           {
             "in": "query",
+            "name": "severity",
+            "schema": {
+              "enum": [
+                "critical",
+                "high",
+                "medium",
+                "low",
+                "info"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "status",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "ecosystem",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "only_kev",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "in": "query",
+            "name": "field",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Match any catalog or nested attribute dynamically",
+            "in": "query",
+            "name": "attr.<key>",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "min_score",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "min_coding",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "min_writing",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "min_reasoning",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "min_value",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "min_cvss",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "min_epss",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "min_context",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "max_price",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "max_output_price",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "sort",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "order",
+            "schema": {
+              "enum": [
+                "asc",
+                "desc"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "offset",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
             "name": "currency",
             "schema": {
+              "default": "CAD",
               "enum": [
                 "USD",
                 "CAD",
@@ -225,6 +736,7 @@
             "in": "query",
             "name": "lang",
             "schema": {
+              "default": "en",
               "enum": [
                 "en",
                 "fr",
@@ -248,7 +760,7 @@
             "description": "Catalog records list"
           }
         },
-        "summary": "Query priority-sorted catalog (15-row preview unauthenticated; 100% + remediation docs authenticated)"
+        "summary": "Flexible multi-field filtered catalog (15-row preview unauthenticated; 100% + remediation docs authenticated)"
       }
     },
     "/api/v1/currencies": {
@@ -258,17 +770,237 @@
             "description": "FX rates table"
           }
         },
-        "summary": "Supported ISO 4217 display currencies and live FX rates from USD"
+        "summary": "Supported ISO 4217 display currencies (CAD default) and live FX rates from USD"
       }
     },
     "/api/v1/diffs": {
       "get": {
+        "parameters": [
+          {
+            "in": "query",
+            "name": "q",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "vertical",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "category",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "provider",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "severity",
+            "schema": {
+              "enum": [
+                "critical",
+                "high",
+                "medium",
+                "low",
+                "info"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "status",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "ecosystem",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "only_kev",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "in": "query",
+            "name": "field",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Match any catalog or nested attribute dynamically",
+            "in": "query",
+            "name": "attr.<key>",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "min_score",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "min_coding",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "min_writing",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "min_reasoning",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "min_value",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "min_cvss",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "min_epss",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "min_context",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "max_price",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "max_output_price",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "sort",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "order",
+            "schema": {
+              "enum": [
+                "asc",
+                "desc"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "offset",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "currency",
+            "schema": {
+              "default": "CAD",
+              "enum": [
+                "USD",
+                "CAD",
+                "EUR",
+                "GBP",
+                "AUD",
+                "JPY"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "lang",
+            "schema": {
+              "default": "en",
+              "enum": [
+                "en",
+                "fr",
+                "es",
+                "de",
+                "pt",
+                "it",
+                "nl",
+                "ja",
+                "ko",
+                "zh",
+                "hi",
+                "ar"
+              ],
+              "type": "string"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": "Diff list"
           }
         },
-        "summary": "Priority-ordered verified pricing, benchmark, EOL, and CVE diffs"
+        "summary": "Priority-ordered verified pricing, benchmark, EOL, and CVE diffs with full multi-field filters"
       }
     },
     "/api/v1/foundry/render": {
@@ -282,11 +1014,1523 @@
                 "ai-coding-pareto-frontier",
                 "task-benchmark-matrix",
                 "compute-cost-contour",
-                "price-change-velocity",
+                "reasoning-pareto-frontier",
+                "writing-pareto-frontier",
+                "frontier-generation-value",
+                "ultra-fast-inference-pareto",
+                "provider-model-coverage-breakdown",
+                "tool-use-json-capability-leaders",
+                "vision-multimodal-benchmark-frontier",
+                "anthropic-claude-generation-cost",
+                "openai-gpt-o-series-contour",
+                "google-gemini-tier-map",
+                "deepseek-qwen-open-weights",
+                "mistral-cohere-enterprise-bars",
+                "perplexity-search-rag-economics",
+                "prompt-caching-tco-bars",
+                "batch-api-savings-matrix",
+                "high-volume-budget-ladder",
+                "sub-dollar-input-token-leaders",
+                "million-token-context-pareto",
+                "context-window-economics",
+                "inference-speed-tps-board",
+                "agentic-loop-token-budget",
+                "serverless-inference-host-diff",
+                "voyage-cohere-reranker-leaderboard",
+                "embedding-rag-index-cost",
+                "speech-to-text-voice-ai-rates",
+                "multimodal-audio-image-rates",
+                "capability-coverage-density-map",
                 "cve-exploit-matrix",
+                "cisa-kev-critical-backlog",
+                "ecosystem-cve-kev-distribution",
+                "network-perimeter-kev-radar",
+                "netscaler-fortinet-ivanti-risk",
+                "python-pypi-vuln-severity",
+                "node-npm-advisory-board",
+                "rust-crates-cargo-advisory-board",
+                "golang-module-cve-quadrant",
+                "dotnet-nuget-enterprise-cves",
+                "ruby-gems-rails-security-board",
+                "php-packagist-laravel-cves",
+                "kubernetes-cloud-cve-map",
+                "proxy-ingress-envoy-nginx-cves",
+                "github-actions-ci-supply-chain",
+                "linux-openssh-kernel-exposure",
+                "java-spring-tomcat-matrix",
+                "zero-day-epss-surge-rank",
+                "pre-kev-high-epss-early-warning",
+                "patch-sla-urgency-quadrant",
+                "authentication-bypass-ledger",
+                "rce-severity-distribution",
+                "database-cve-postgres-redis",
+                "ai-ml-framework-cves",
+                "supply-chain-package-risk",
+                "ci-cd-runner-security-posture",
+                "web-framework-nextjs-react-cves",
+                "unpatched-mitigation-priority-queue",
                 "deprecation-chronicle",
+                "eol-90-day-countdown",
+                "sunset-category-urgency-breakdown",
+                "language-runtime-eol-map",
+                "python-django-ecosystem-lifecycle",
+                "ruby-rails-framework-runways",
+                "java-temurin-spring-boot-sunsets",
+                "dotnet-php-server-runtime-eol",
+                "database-engine-sunset-grid",
+                "mariadb-mongodb-elastic-sunsets",
+                "os-linux-distro-lifecycle",
+                "alpine-rocky-rhel-base-images",
+                "ubuntu-debian-alpine-runways",
+                "github-actions-node24-migration",
+                "aws-lambda-serverless-runtimes",
+                "kubernetes-release-support",
+                "terraform-helm-nginx-infra-eol",
+                "ai-sdk-legacy-model-sunsets",
+                "web-framework-upgrade-ledger",
+                "payment-infra-eol-transition",
+                "container-iac-tooling-eol",
+                "critical-sunset-replacement-bars",
+                "edge-topology-grid",
+                "price-change-velocity",
                 "cloud-storage-egress-bars",
-                "edge-topology-grid"
+                "serverless-postgres-edge-db-tco",
+                "vector-database-storage-index-tco",
+                "serverless-redis-queue-cache-tco",
+                "cloud-gpu-provider-price-spread",
+                "gpu-h100-h200-l40s-hourly",
+                "vps-bare-metal-compute-value",
+                "serverless-edge-vs-vm-tco",
+                "managed-postgres-regional-cost",
+                "zero-egress-object-storage-savings",
+                "cloud-egress-multi-region",
+                "cdn-vs-zero-egress-storage",
+                "ai-price-cut-leaderboard",
+                "vertical-diff-impact-breakdown",
+                "provider-telemetry-coverage-board",
+                "zero-trust-api-governance-flow",
+                "multi-feed-deduplication-topology",
+                "universal-attribute-api-mcp-flow",
+                "ai-openai-coding-pareto",
+                "ai-openai-reasoning-frontier",
+                "ai-openai-writing-frontier",
+                "ai-openai-task-matrix",
+                "ai-openai-value-bars",
+                "ai-openai-speed-bars",
+                "ai-openai-monthly-bars",
+                "ai-openai-agent-bars",
+                "ai-anthropic-coding-pareto",
+                "ai-anthropic-reasoning-frontier",
+                "ai-anthropic-writing-frontier",
+                "ai-anthropic-task-matrix",
+                "ai-anthropic-value-bars",
+                "ai-anthropic-speed-bars",
+                "ai-anthropic-monthly-bars",
+                "ai-anthropic-agent-bars",
+                "ai-google-coding-pareto",
+                "ai-google-reasoning-frontier",
+                "ai-google-writing-frontier",
+                "ai-google-task-matrix",
+                "ai-google-value-bars",
+                "ai-google-speed-bars",
+                "ai-google-monthly-bars",
+                "ai-google-agent-bars",
+                "ai-deepseek-coding-pareto",
+                "ai-deepseek-reasoning-frontier",
+                "ai-deepseek-writing-frontier",
+                "ai-deepseek-task-matrix",
+                "ai-deepseek-token-contour",
+                "ai-deepseek-value-bars",
+                "ai-deepseek-speed-bars",
+                "ai-deepseek-monthly-bars",
+                "ai-deepseek-agent-bars",
+                "ai-mistral-coding-pareto",
+                "ai-mistral-reasoning-frontier",
+                "ai-mistral-writing-frontier",
+                "ai-mistral-task-matrix",
+                "ai-mistral-token-contour",
+                "ai-mistral-value-bars",
+                "ai-mistral-speed-bars",
+                "ai-mistral-monthly-bars",
+                "ai-mistral-agent-bars",
+                "ai-cohere-coding-pareto",
+                "ai-cohere-reasoning-frontier",
+                "ai-cohere-writing-frontier",
+                "ai-cohere-task-matrix",
+                "ai-cohere-token-contour",
+                "ai-cohere-value-bars",
+                "ai-cohere-speed-bars",
+                "ai-cohere-monthly-bars",
+                "ai-cohere-agent-bars",
+                "ai-groq-coding-pareto",
+                "ai-groq-reasoning-frontier",
+                "ai-groq-writing-frontier",
+                "ai-groq-task-matrix",
+                "ai-groq-token-contour",
+                "ai-groq-value-bars",
+                "ai-groq-speed-bars",
+                "ai-groq-monthly-bars",
+                "ai-groq-agent-bars",
+                "ai-fireworks-coding-pareto",
+                "ai-fireworks-reasoning-frontier",
+                "ai-fireworks-writing-frontier",
+                "ai-fireworks-task-matrix",
+                "ai-fireworks-token-contour",
+                "ai-fireworks-value-bars",
+                "ai-fireworks-speed-bars",
+                "ai-fireworks-monthly-bars",
+                "ai-fireworks-agent-bars",
+                "ai-together-coding-pareto",
+                "ai-together-reasoning-frontier",
+                "ai-together-writing-frontier",
+                "ai-together-task-matrix",
+                "ai-together-token-contour",
+                "ai-together-value-bars",
+                "ai-together-speed-bars",
+                "ai-together-monthly-bars",
+                "ai-together-agent-bars",
+                "ai-cerebras-coding-pareto",
+                "ai-cerebras-reasoning-frontier",
+                "ai-cerebras-writing-frontier",
+                "ai-cerebras-task-matrix",
+                "ai-cerebras-token-contour",
+                "ai-cerebras-value-bars",
+                "ai-cerebras-speed-bars",
+                "ai-cerebras-monthly-bars",
+                "ai-cerebras-agent-bars",
+                "ai-sambanova-coding-pareto",
+                "ai-sambanova-reasoning-frontier",
+                "ai-sambanova-writing-frontier",
+                "ai-sambanova-task-matrix",
+                "ai-sambanova-token-contour",
+                "ai-sambanova-value-bars",
+                "ai-sambanova-speed-bars",
+                "ai-sambanova-monthly-bars",
+                "ai-sambanova-agent-bars",
+                "ai-perplexity-coding-pareto",
+                "ai-perplexity-reasoning-frontier",
+                "ai-perplexity-writing-frontier",
+                "ai-perplexity-task-matrix",
+                "ai-perplexity-token-contour",
+                "ai-perplexity-value-bars",
+                "ai-perplexity-speed-bars",
+                "ai-perplexity-monthly-bars",
+                "ai-perplexity-agent-bars",
+                "ai-xai-coding-pareto",
+                "ai-xai-reasoning-frontier",
+                "ai-xai-writing-frontier",
+                "ai-xai-task-matrix",
+                "ai-xai-token-contour",
+                "ai-xai-value-bars",
+                "ai-xai-speed-bars",
+                "ai-xai-monthly-bars",
+                "ai-xai-agent-bars",
+                "ai-meta-coding-pareto",
+                "ai-meta-reasoning-frontier",
+                "ai-meta-writing-frontier",
+                "ai-meta-task-matrix",
+                "ai-meta-token-contour",
+                "ai-meta-value-bars",
+                "ai-meta-speed-bars",
+                "ai-meta-monthly-bars",
+                "ai-meta-agent-bars",
+                "ai-alibaba-qwen-coding-pareto",
+                "ai-alibaba-qwen-reasoning-frontier",
+                "ai-alibaba-qwen-writing-frontier",
+                "ai-alibaba-qwen-task-matrix",
+                "ai-alibaba-qwen-token-contour",
+                "ai-alibaba-qwen-value-bars",
+                "ai-alibaba-qwen-speed-bars",
+                "ai-alibaba-qwen-monthly-bars",
+                "ai-alibaba-qwen-agent-bars",
+                "ai-amazon-coding-pareto",
+                "ai-amazon-reasoning-frontier",
+                "ai-amazon-writing-frontier",
+                "ai-amazon-task-matrix",
+                "ai-amazon-token-contour",
+                "ai-amazon-value-bars",
+                "ai-amazon-speed-bars",
+                "ai-amazon-monthly-bars",
+                "ai-amazon-agent-bars",
+                "ai-aws-bedrock-coding-pareto",
+                "ai-aws-bedrock-reasoning-frontier",
+                "ai-aws-bedrock-writing-frontier",
+                "ai-aws-bedrock-task-matrix",
+                "ai-aws-bedrock-token-contour",
+                "ai-aws-bedrock-value-bars",
+                "ai-aws-bedrock-speed-bars",
+                "ai-aws-bedrock-monthly-bars",
+                "ai-aws-bedrock-agent-bars",
+                "ai-azure-openai-coding-pareto",
+                "ai-azure-openai-reasoning-frontier",
+                "ai-azure-openai-writing-frontier",
+                "ai-azure-openai-task-matrix",
+                "ai-azure-openai-token-contour",
+                "ai-azure-openai-value-bars",
+                "ai-azure-openai-speed-bars",
+                "ai-azure-openai-monthly-bars",
+                "ai-azure-openai-agent-bars",
+                "ai-deepinfra-coding-pareto",
+                "ai-deepinfra-reasoning-frontier",
+                "ai-deepinfra-writing-frontier",
+                "ai-deepinfra-task-matrix",
+                "ai-deepinfra-token-contour",
+                "ai-deepinfra-value-bars",
+                "ai-deepinfra-speed-bars",
+                "ai-deepinfra-monthly-bars",
+                "ai-deepinfra-agent-bars",
+                "ai-voyage-ai-coding-pareto",
+                "ai-voyage-ai-reasoning-frontier",
+                "ai-voyage-ai-writing-frontier",
+                "ai-voyage-ai-task-matrix",
+                "ai-voyage-ai-token-contour",
+                "ai-voyage-ai-value-bars",
+                "ai-voyage-ai-speed-bars",
+                "ai-voyage-ai-monthly-bars",
+                "ai-voyage-ai-agent-bars",
+                "ai-nvidia-coding-pareto",
+                "ai-nvidia-reasoning-frontier",
+                "ai-nvidia-writing-frontier",
+                "ai-nvidia-task-matrix",
+                "ai-nvidia-token-contour",
+                "ai-nvidia-value-bars",
+                "ai-nvidia-speed-bars",
+                "ai-nvidia-monthly-bars",
+                "ai-nvidia-agent-bars",
+                "ai-huggingface-coding-pareto",
+                "ai-huggingface-reasoning-frontier",
+                "ai-huggingface-writing-frontier",
+                "ai-huggingface-task-matrix",
+                "ai-huggingface-token-contour",
+                "ai-huggingface-value-bars",
+                "ai-huggingface-speed-bars",
+                "ai-huggingface-monthly-bars",
+                "ai-huggingface-agent-bars",
+                "ai-baseten-coding-pareto",
+                "ai-baseten-reasoning-frontier",
+                "ai-baseten-writing-frontier",
+                "ai-baseten-task-matrix",
+                "ai-baseten-token-contour",
+                "ai-baseten-value-bars",
+                "ai-baseten-speed-bars",
+                "ai-baseten-monthly-bars",
+                "ai-baseten-agent-bars",
+                "ai-replicate-coding-pareto",
+                "ai-replicate-reasoning-frontier",
+                "ai-replicate-writing-frontier",
+                "ai-replicate-task-matrix",
+                "ai-replicate-token-contour",
+                "ai-replicate-value-bars",
+                "ai-replicate-speed-bars",
+                "ai-replicate-monthly-bars",
+                "ai-replicate-agent-bars",
+                "ai-slice-ctx-1m-coding",
+                "ai-slice-ctx-1m-writing",
+                "ai-slice-ctx-1m-reasoning",
+                "ai-slice-ctx-1m-value",
+                "ai-slice-ctx-1m-throughput",
+                "ai-slice-ctx-1m-monthly",
+                "ai-slice-ctx-1m-agent",
+                "ai-slice-ctx-1m-pareto-coding",
+                "ai-slice-ctx-1m-task-bars",
+                "ai-slice-ctx-200k-coding",
+                "ai-slice-ctx-200k-writing",
+                "ai-slice-ctx-200k-reasoning",
+                "ai-slice-ctx-200k-value",
+                "ai-slice-ctx-200k-throughput",
+                "ai-slice-ctx-200k-monthly",
+                "ai-slice-ctx-200k-agent",
+                "ai-slice-ctx-200k-pareto-coding",
+                "ai-slice-ctx-200k-task-bars",
+                "ai-slice-ctx-128k-coding",
+                "ai-slice-ctx-128k-writing",
+                "ai-slice-ctx-128k-reasoning",
+                "ai-slice-ctx-128k-value",
+                "ai-slice-ctx-128k-throughput",
+                "ai-slice-ctx-128k-monthly",
+                "ai-slice-ctx-128k-agent",
+                "ai-slice-ctx-128k-pareto-coding",
+                "ai-slice-ctx-128k-task-bars",
+                "ai-slice-ctx-32k-coding",
+                "ai-slice-ctx-32k-writing",
+                "ai-slice-ctx-32k-reasoning",
+                "ai-slice-ctx-32k-value",
+                "ai-slice-ctx-32k-throughput",
+                "ai-slice-ctx-32k-monthly",
+                "ai-slice-ctx-32k-agent",
+                "ai-slice-ctx-32k-pareto-coding",
+                "ai-slice-ctx-32k-task-bars",
+                "ai-slice-sub-5mo-coding",
+                "ai-slice-sub-5mo-writing",
+                "ai-slice-sub-5mo-reasoning",
+                "ai-slice-sub-5mo-value",
+                "ai-slice-sub-5mo-throughput",
+                "ai-slice-sub-5mo-monthly",
+                "ai-slice-sub-5mo-agent",
+                "ai-slice-sub-5mo-pareto-coding",
+                "ai-slice-sub-5mo-task-bars",
+                "ai-slice-sub-15mo-coding",
+                "ai-slice-sub-15mo-writing",
+                "ai-slice-sub-15mo-reasoning",
+                "ai-slice-sub-15mo-value",
+                "ai-slice-sub-15mo-throughput",
+                "ai-slice-sub-15mo-monthly",
+                "ai-slice-sub-15mo-agent",
+                "ai-slice-sub-15mo-pareto-coding",
+                "ai-slice-sub-15mo-task-bars",
+                "ai-slice-sub-25mo-coding",
+                "ai-slice-sub-25mo-writing",
+                "ai-slice-sub-25mo-reasoning",
+                "ai-slice-sub-25mo-value",
+                "ai-slice-sub-25mo-throughput",
+                "ai-slice-sub-25mo-monthly",
+                "ai-slice-sub-25mo-agent",
+                "ai-slice-sub-25mo-pareto-coding",
+                "ai-slice-sub-25mo-task-bars",
+                "ai-slice-sub-50mo-coding",
+                "ai-slice-sub-50mo-writing",
+                "ai-slice-sub-50mo-reasoning",
+                "ai-slice-sub-50mo-value",
+                "ai-slice-sub-50mo-throughput",
+                "ai-slice-sub-50mo-monthly",
+                "ai-slice-sub-50mo-agent",
+                "ai-slice-sub-50mo-pareto-coding",
+                "ai-slice-sub-50mo-task-bars",
+                "ai-slice-sub-100mo-coding",
+                "ai-slice-sub-100mo-writing",
+                "ai-slice-sub-100mo-reasoning",
+                "ai-slice-sub-100mo-value",
+                "ai-slice-sub-100mo-throughput",
+                "ai-slice-sub-100mo-monthly",
+                "ai-slice-sub-100mo-agent",
+                "ai-slice-sub-100mo-pareto-coding",
+                "ai-slice-sub-100mo-task-bars",
+                "ai-slice-sub-250mo-coding",
+                "ai-slice-sub-250mo-writing",
+                "ai-slice-sub-250mo-reasoning",
+                "ai-slice-sub-250mo-value",
+                "ai-slice-sub-250mo-throughput",
+                "ai-slice-sub-250mo-monthly",
+                "ai-slice-sub-250mo-agent",
+                "ai-slice-sub-250mo-pareto-coding",
+                "ai-slice-sub-250mo-task-bars",
+                "ai-slice-sub-500mo-coding",
+                "ai-slice-sub-500mo-writing",
+                "ai-slice-sub-500mo-reasoning",
+                "ai-slice-sub-500mo-value",
+                "ai-slice-sub-500mo-throughput",
+                "ai-slice-sub-500mo-monthly",
+                "ai-slice-sub-500mo-agent",
+                "ai-slice-sub-500mo-pareto-coding",
+                "ai-slice-sub-500mo-task-bars",
+                "ai-slice-sub-1in-coding",
+                "ai-slice-sub-1in-writing",
+                "ai-slice-sub-1in-reasoning",
+                "ai-slice-sub-1in-value",
+                "ai-slice-sub-1in-throughput",
+                "ai-slice-sub-1in-monthly",
+                "ai-slice-sub-1in-agent",
+                "ai-slice-sub-1in-pareto-coding",
+                "ai-slice-sub-1in-task-bars",
+                "ai-slice-sub-2in-coding",
+                "ai-slice-sub-2in-writing",
+                "ai-slice-sub-2in-reasoning",
+                "ai-slice-sub-2in-value",
+                "ai-slice-sub-2in-throughput",
+                "ai-slice-sub-2in-monthly",
+                "ai-slice-sub-2in-agent",
+                "ai-slice-sub-2in-pareto-coding",
+                "ai-slice-sub-2in-task-bars",
+                "ai-slice-sub-5in-coding",
+                "ai-slice-sub-5in-writing",
+                "ai-slice-sub-5in-reasoning",
+                "ai-slice-sub-5in-value",
+                "ai-slice-sub-5in-throughput",
+                "ai-slice-sub-5in-monthly",
+                "ai-slice-sub-5in-agent",
+                "ai-slice-sub-5in-pareto-coding",
+                "ai-slice-sub-5in-task-bars",
+                "ai-slice-cap-tools-coding",
+                "ai-slice-cap-tools-writing",
+                "ai-slice-cap-tools-reasoning",
+                "ai-slice-cap-tools-value",
+                "ai-slice-cap-tools-throughput",
+                "ai-slice-cap-tools-monthly",
+                "ai-slice-cap-tools-agent",
+                "ai-slice-cap-tools-pareto-coding",
+                "ai-slice-cap-tools-task-bars",
+                "ai-slice-cap-vision-coding",
+                "ai-slice-cap-vision-writing",
+                "sec-pypi-cvss-epss",
+                "sec-pypi-kev-active",
+                "sec-pypi-epss-odds",
+                "sec-pypi-patch-sla",
+                "sec-pypi-crit-queue",
+                "sec-pypi-high-epss",
+                "sec-pypi-provider-mix",
+                "sec-npm-cvss-epss",
+                "sec-npm-kev-active",
+                "sec-npm-epss-odds",
+                "sec-npm-patch-sla",
+                "sec-npm-crit-queue",
+                "sec-npm-high-epss",
+                "sec-npm-provider-mix",
+                "sec-crates-io-cvss-epss",
+                "sec-crates-io-kev-active",
+                "sec-crates-io-epss-odds",
+                "sec-crates-io-patch-sla",
+                "sec-crates-io-crit-queue",
+                "sec-crates-io-high-epss",
+                "sec-crates-io-provider-mix",
+                "sec-go-cvss-epss",
+                "sec-go-kev-active",
+                "sec-go-epss-odds",
+                "sec-go-patch-sla",
+                "sec-go-crit-queue",
+                "sec-go-high-epss",
+                "sec-go-provider-mix",
+                "sec-maven-cvss-epss",
+                "sec-maven-kev-active",
+                "sec-maven-epss-odds",
+                "sec-maven-patch-sla",
+                "sec-maven-crit-queue",
+                "sec-maven-high-epss",
+                "sec-maven-provider-mix",
+                "sec-nuget-cvss-epss",
+                "sec-nuget-kev-active",
+                "sec-nuget-epss-odds",
+                "sec-nuget-patch-sla",
+                "sec-nuget-crit-queue",
+                "sec-nuget-high-epss",
+                "sec-nuget-provider-mix",
+                "sec-rubygems-cvss-epss",
+                "sec-rubygems-kev-active",
+                "sec-rubygems-epss-odds",
+                "sec-rubygems-patch-sla",
+                "sec-rubygems-crit-queue",
+                "sec-rubygems-high-epss",
+                "sec-rubygems-provider-mix",
+                "sec-packagist-cvss-epss",
+                "sec-packagist-kev-active",
+                "sec-packagist-epss-odds",
+                "sec-packagist-patch-sla",
+                "sec-packagist-crit-queue",
+                "sec-packagist-high-epss",
+                "sec-packagist-provider-mix",
+                "sec-network-cvss-epss",
+                "sec-network-kev-active",
+                "sec-network-epss-odds",
+                "sec-network-patch-sla",
+                "sec-network-crit-queue",
+                "sec-network-high-epss",
+                "sec-network-provider-mix",
+                "sec-kubernetes-cvss-epss",
+                "sec-kubernetes-kev-active",
+                "sec-kubernetes-epss-odds",
+                "sec-kubernetes-patch-sla",
+                "sec-kubernetes-crit-queue",
+                "sec-kubernetes-high-epss",
+                "sec-kubernetes-provider-mix",
+                "sec-docker-cvss-epss",
+                "sec-docker-kev-active",
+                "sec-docker-epss-odds",
+                "sec-docker-patch-sla",
+                "sec-docker-crit-queue",
+                "sec-docker-high-epss",
+                "sec-docker-provider-mix",
+                "sec-linux-cvss-epss",
+                "sec-linux-kev-active",
+                "sec-linux-epss-odds",
+                "sec-linux-patch-sla",
+                "sec-linux-crit-queue",
+                "sec-linux-high-epss",
+                "sec-linux-provider-mix",
+                "sec-github-actions-cvss-epss",
+                "sec-github-actions-kev-active",
+                "sec-github-actions-epss-odds",
+                "sec-github-actions-patch-sla",
+                "sec-github-actions-crit-queue",
+                "sec-github-actions-high-epss",
+                "sec-github-actions-provider-mix",
+                "sec-database-cvss-epss",
+                "sec-database-kev-active",
+                "sec-database-epss-odds",
+                "sec-database-patch-sla",
+                "sec-database-crit-queue",
+                "sec-database-high-epss",
+                "sec-database-provider-mix",
+                "sec-cloud-cvss-epss",
+                "sec-cloud-kev-active",
+                "sec-cloud-epss-odds",
+                "sec-cloud-patch-sla",
+                "sec-cloud-crit-queue",
+                "sec-cloud-high-epss",
+                "sec-cloud-provider-mix",
+                "sec-rust-cvss-epss",
+                "sec-rust-kev-active",
+                "sec-rust-epss-odds",
+                "sec-rust-patch-sla",
+                "sec-rust-crit-queue",
+                "sec-rust-high-epss",
+                "sec-rust-provider-mix",
+                "sec-cisa-kev-cvss-epss",
+                "sec-cisa-kev-kev-active",
+                "sec-cisa-kev-epss-odds",
+                "sec-cisa-kev-patch-sla",
+                "sec-cisa-kev-crit-queue",
+                "sec-cisa-kev-high-epss",
+                "sec-cisa-kev-provider-mix",
+                "sec-class-rce-cvss-rank",
+                "sec-class-rce-epss-rank",
+                "sec-class-rce-quadrant",
+                "sec-class-rce-high-sev",
+                "sec-class-rce-eco-mix",
+                "sec-class-rce-kev-focus",
+                "sec-class-deserialization-cvss-rank",
+                "sec-class-deserialization-epss-rank",
+                "sec-class-deserialization-quadrant",
+                "sec-class-deserialization-high-sev",
+                "sec-class-deserialization-eco-mix",
+                "sec-class-deserialization-kev-focus",
+                "sec-class-bypass-cvss-rank",
+                "sec-class-bypass-epss-rank",
+                "sec-class-bypass-quadrant",
+                "sec-class-bypass-high-sev",
+                "sec-class-bypass-eco-mix",
+                "sec-class-bypass-kev-focus",
+                "sec-class-ssrf-cvss-rank",
+                "sec-class-ssrf-epss-rank",
+                "sec-class-ssrf-quadrant",
+                "sec-class-ssrf-high-sev",
+                "sec-class-ssrf-eco-mix",
+                "sec-class-ssrf-kev-focus",
+                "sec-class-traversal-cvss-rank",
+                "sec-class-traversal-epss-rank",
+                "sec-class-traversal-quadrant",
+                "sec-class-traversal-high-sev",
+                "sec-class-traversal-eco-mix",
+                "sec-class-traversal-kev-focus",
+                "sec-class-injection-cvss-rank",
+                "sec-class-injection-epss-rank",
+                "sec-class-injection-quadrant",
+                "sec-class-injection-high-sev",
+                "sec-class-injection-eco-mix",
+                "sec-class-injection-kev-focus",
+                "sec-class-smuggling-cvss-rank",
+                "sec-class-smuggling-epss-rank",
+                "sec-class-smuggling-quadrant",
+                "sec-class-smuggling-high-sev",
+                "sec-class-smuggling-eco-mix",
+                "sec-class-smuggling-kev-focus",
+                "sec-class-overflow-cvss-rank",
+                "sec-class-overflow-epss-rank",
+                "sec-class-overflow-quadrant",
+                "sec-class-overflow-high-sev",
+                "sec-class-overflow-eco-mix",
+                "sec-class-overflow-kev-focus",
+                "sec-class-dos-cvss-rank",
+                "sec-class-dos-epss-rank",
+                "sec-class-dos-quadrant",
+                "sec-class-dos-high-sev",
+                "sec-class-dos-eco-mix",
+                "sec-class-dos-kev-focus",
+                "sec-class-tls-cvss-rank",
+                "sec-class-tls-epss-rank",
+                "sec-class-tls-quadrant",
+                "sec-class-tls-high-sev",
+                "sec-class-tls-eco-mix",
+                "sec-class-tls-kev-focus",
+                "sec-class-privilege-cvss-rank",
+                "sec-class-privilege-epss-rank",
+                "sec-class-privilege-quadrant",
+                "sec-class-privilege-high-sev",
+                "sec-class-privilege-eco-mix",
+                "sec-class-privilege-kev-focus",
+                "sec-class-memory-cvss-rank",
+                "sec-class-memory-epss-rank",
+                "sec-class-memory-quadrant",
+                "sec-class-memory-high-sev",
+                "sec-class-memory-eco-mix",
+                "sec-class-memory-kev-focus",
+                "sec-class-xss-cvss-rank",
+                "sec-class-xss-epss-rank",
+                "sec-class-xss-quadrant",
+                "sec-class-xss-high-sev",
+                "sec-class-xss-eco-mix",
+                "sec-class-xss-kev-focus",
+                "sec-class-pickle-cvss-rank",
+                "sec-class-pickle-epss-rank",
+                "sec-class-pickle-quadrant",
+                "sec-class-pickle-high-sev",
+                "sec-class-pickle-eco-mix",
+                "sec-class-pickle-kev-focus",
+                "sec-class-middleware-cvss-rank",
+                "sec-class-middleware-epss-rank",
+                "sec-class-middleware-quadrant",
+                "sec-class-middleware-high-sev",
+                "sec-class-middleware-eco-mix",
+                "sec-class-middleware-kev-focus",
+                "sec-class-vpn-cvss-rank",
+                "sec-class-vpn-epss-rank",
+                "sec-class-vpn-quadrant",
+                "sec-class-vpn-high-sev",
+                "sec-class-vpn-eco-mix",
+                "sec-class-vpn-kev-focus",
+                "sec-class-urllib3-cvss-rank",
+                "sec-class-urllib3-epss-rank",
+                "sec-class-urllib3-quadrant",
+                "sec-class-urllib3-high-sev",
+                "sec-class-urllib3-eco-mix",
+                "sec-class-urllib3-kev-focus",
+                "sec-class-next-cvss-rank",
+                "sec-class-next-epss-rank",
+                "sec-class-next-quadrant",
+                "sec-class-next-high-sev",
+                "sec-class-next-eco-mix",
+                "sec-class-next-kev-focus",
+                "sec-class-openssl-cvss-rank",
+                "sec-class-openssl-epss-rank",
+                "sec-class-openssl-quadrant",
+                "sec-class-openssl-high-sev",
+                "sec-class-openssl-eco-mix",
+                "sec-class-openssl-kev-focus",
+                "sec-class-rustls-cvss-rank",
+                "sec-class-rustls-epss-rank",
+                "sec-class-rustls-quadrant",
+                "sec-class-rustls-high-sev",
+                "sec-class-rustls-eco-mix",
+                "sec-class-rustls-kev-focus",
+                "sec-class-django-cvss-rank",
+                "sec-class-django-epss-rank",
+                "sec-class-django-quadrant",
+                "sec-class-django-high-sev",
+                "sec-class-django-eco-mix",
+                "sec-class-django-kev-focus",
+                "sec-class-spring-cvss-rank",
+                "sec-class-spring-epss-rank",
+                "sec-class-spring-quadrant",
+                "sec-class-spring-high-sev",
+                "sec-class-spring-eco-mix",
+                "sec-class-spring-kev-focus",
+                "sec-class-grpc-cvss-rank",
+                "sec-class-grpc-epss-rank",
+                "sec-class-grpc-quadrant",
+                "sec-class-grpc-high-sev",
+                "sec-class-grpc-eco-mix",
+                "sec-class-grpc-kev-focus",
+                "sec-class-ingress-cvss-rank",
+                "sec-class-ingress-epss-rank",
+                "sec-class-ingress-quadrant",
+                "sec-class-ingress-high-sev",
+                "sec-class-ingress-eco-mix",
+                "sec-class-ingress-kev-focus",
+                "sec-class-openssh-cvss-rank",
+                "sec-class-openssh-epss-rank",
+                "sec-class-openssh-quadrant",
+                "sec-class-openssh-high-sev",
+                "sec-class-openssh-eco-mix",
+                "sec-class-openssh-kev-focus",
+                "sec-class-netscaler-cvss-rank",
+                "sec-class-netscaler-epss-rank",
+                "sec-class-netscaler-quadrant",
+                "sec-class-netscaler-high-sev",
+                "sec-class-netscaler-eco-mix",
+                "sec-class-netscaler-kev-focus",
+                "sec-class-forti-cvss-rank",
+                "sec-class-forti-epss-rank",
+                "sec-class-forti-quadrant",
+                "sec-class-forti-high-sev",
+                "sec-class-forti-eco-mix",
+                "sec-class-forti-kev-focus",
+                "sec-class-mcp-cvss-rank",
+                "sec-class-mcp-epss-rank",
+                "sec-class-mcp-quadrant",
+                "sec-class-mcp-high-sev",
+                "sec-class-mcp-eco-mix",
+                "sec-class-mcp-kev-focus",
+                "sec-cohort-cve-2026-quad",
+                "sec-cohort-cve-2026-cvss",
+                "sec-cohort-cve-2026-epss",
+                "sec-cohort-cve-2026-eco",
+                "sec-cohort-cve-2026-src",
+                "sec-cohort-cve-2025-quad",
+                "sec-cohort-cve-2025-cvss",
+                "sec-cohort-cve-2025-epss",
+                "sec-cohort-cve-2025-eco",
+                "sec-cohort-cve-2025-src",
+                "sec-cohort-cve-2024-quad",
+                "sec-cohort-cve-2024-cvss",
+                "sec-cohort-cve-2024-epss",
+                "sec-cohort-cve-2024-eco",
+                "sec-cohort-cve-2024-src",
+                "sec-cohort-cvss-9plus-quad",
+                "sec-cohort-cvss-9plus-cvss",
+                "sec-cohort-cvss-9plus-epss",
+                "sec-cohort-cvss-9plus-eco",
+                "sec-cohort-cvss-9plus-src",
+                "sec-cohort-cvss-8plus-quad",
+                "sec-cohort-cvss-8plus-cvss",
+                "sec-cohort-cvss-8plus-epss",
+                "sec-cohort-cvss-8plus-eco",
+                "sec-cohort-cvss-8plus-src",
+                "sec-cohort-epss-75plus-quad",
+                "sec-cohort-epss-75plus-cvss",
+                "sec-cohort-epss-75plus-epss",
+                "sec-cohort-epss-75plus-eco",
+                "sec-cohort-epss-75plus-src",
+                "sec-cohort-epss-50plus-quad",
+                "sec-cohort-epss-50plus-cvss",
+                "sec-cohort-epss-50plus-epss",
+                "sec-cohort-epss-50plus-eco",
+                "sec-cohort-epss-50plus-src",
+                "sec-cohort-epss-25plus-quad",
+                "sec-cohort-epss-25plus-cvss",
+                "sec-cohort-epss-25plus-epss",
+                "sec-cohort-epss-25plus-eco",
+                "sec-cohort-epss-25plus-src",
+                "sec-cohort-kev-network-quad",
+                "sec-cohort-kev-network-cvss",
+                "sec-cohort-kev-network-epss",
+                "sec-cohort-kev-network-eco",
+                "sec-cohort-kev-network-src",
+                "sec-cohort-kev-cloud-quad",
+                "sec-cohort-kev-cloud-cvss",
+                "sec-cohort-kev-cloud-epss",
+                "sec-cohort-kev-cloud-eco",
+                "sec-cohort-kev-cloud-src",
+                "sec-cohort-kev-oss-quad",
+                "sec-cohort-kev-oss-cvss",
+                "sec-cohort-kev-oss-epss",
+                "sec-cohort-kev-oss-eco",
+                "sec-cohort-kev-oss-src",
+                "sec-cohort-nonkev-crit-quad",
+                "sec-cohort-nonkev-crit-cvss",
+                "sec-cohort-nonkev-crit-epss",
+                "sec-cohort-nonkev-crit-eco",
+                "sec-cohort-nonkev-crit-src",
+                "sec-cohort-ai-packages-quad",
+                "sec-cohort-ai-packages-cvss",
+                "sec-cohort-ai-packages-epss",
+                "sec-cohort-ai-packages-eco",
+                "sec-cohort-ai-packages-src",
+                "eol-python-horizon",
+                "eol-python-sev-mix",
+                "eol-python-velocity",
+                "eol-python-urgency-bars",
+                "eol-python-breakdown",
+                "eol-node-js-horizon",
+                "eol-node-js-sev-mix",
+                "eol-node-js-velocity",
+                "eol-node-js-urgency-bars",
+                "eol-node-js-breakdown",
+                "eol-go-horizon",
+                "eol-go-sev-mix",
+                "eol-go-velocity",
+                "eol-go-urgency-bars",
+                "eol-go-breakdown",
+                "eol-rust-horizon",
+                "eol-rust-sev-mix",
+                "eol-rust-velocity",
+                "eol-rust-urgency-bars",
+                "eol-rust-breakdown",
+                "eol-php-horizon",
+                "eol-php-sev-mix",
+                "eol-php-velocity",
+                "eol-php-urgency-bars",
+                "eol-php-breakdown",
+                "eol-microsoft-net-horizon",
+                "eol-microsoft-net-sev-mix",
+                "eol-microsoft-net-velocity",
+                "eol-microsoft-net-urgency-bars",
+                "eol-microsoft-net-breakdown",
+                "eol-ruby-horizon",
+                "eol-ruby-sev-mix",
+                "eol-ruby-velocity",
+                "eol-ruby-urgency-bars",
+                "eol-ruby-breakdown",
+                "eol-eclipse-temurin-horizon",
+                "eol-eclipse-temurin-sev-mix",
+                "eol-eclipse-temurin-velocity",
+                "eol-eclipse-temurin-urgency-bars",
+                "eol-eclipse-temurin-breakdown",
+                "eol-ubuntu-horizon",
+                "eol-ubuntu-sev-mix",
+                "eol-ubuntu-velocity",
+                "eol-ubuntu-urgency-bars",
+                "eol-ubuntu-breakdown",
+                "eol-debian-horizon",
+                "eol-debian-sev-mix",
+                "eol-debian-velocity",
+                "eol-debian-urgency-bars",
+                "eol-debian-breakdown",
+                "eol-alpine-linux-horizon",
+                "eol-alpine-linux-sev-mix",
+                "eol-alpine-linux-velocity",
+                "eol-alpine-linux-urgency-bars",
+                "eol-alpine-linux-breakdown",
+                "eol-rocky-linux-horizon",
+                "eol-rocky-linux-sev-mix",
+                "eol-rocky-linux-velocity",
+                "eol-rocky-linux-urgency-bars",
+                "eol-rocky-linux-breakdown",
+                "eol-red-hat-horizon",
+                "eol-red-hat-sev-mix",
+                "eol-red-hat-velocity",
+                "eol-red-hat-urgency-bars",
+                "eol-red-hat-breakdown",
+                "eol-postgresql-horizon",
+                "eol-postgresql-sev-mix",
+                "eol-postgresql-velocity",
+                "eol-postgresql-urgency-bars",
+                "eol-postgresql-breakdown",
+                "eol-mysql-horizon",
+                "eol-mysql-sev-mix",
+                "eol-mysql-velocity",
+                "eol-mysql-urgency-bars",
+                "eol-mysql-breakdown",
+                "eol-mariadb-horizon",
+                "eol-mariadb-sev-mix",
+                "eol-mariadb-velocity",
+                "eol-mariadb-urgency-bars",
+                "eol-mariadb-breakdown",
+                "eol-redis-horizon",
+                "eol-redis-sev-mix",
+                "eol-redis-velocity",
+                "eol-redis-urgency-bars",
+                "eol-redis-breakdown",
+                "eol-mongodb-horizon",
+                "eol-mongodb-sev-mix",
+                "eol-mongodb-velocity",
+                "eol-mongodb-urgency-bars",
+                "eol-mongodb-breakdown",
+                "eol-elasticsearch-horizon",
+                "eol-elasticsearch-sev-mix",
+                "eol-elasticsearch-velocity",
+                "eol-elasticsearch-urgency-bars",
+                "eol-elasticsearch-breakdown",
+                "eol-kubernetes-horizon",
+                "eol-kubernetes-sev-mix",
+                "eol-kubernetes-velocity",
+                "eol-kubernetes-urgency-bars",
+                "eol-kubernetes-breakdown",
+                "eol-docker-engine-horizon",
+                "eol-docker-engine-sev-mix",
+                "eol-docker-engine-velocity",
+                "eol-docker-engine-urgency-bars",
+                "eol-docker-engine-breakdown",
+                "eol-hashicorp-terraform-horizon",
+                "eol-hashicorp-terraform-sev-mix",
+                "eol-hashicorp-terraform-velocity",
+                "eol-hashicorp-terraform-urgency-bars",
+                "eol-hashicorp-terraform-breakdown",
+                "eol-nginx-horizon",
+                "eol-nginx-sev-mix",
+                "eol-nginx-velocity",
+                "eol-nginx-urgency-bars",
+                "eol-nginx-breakdown",
+                "eol-vercel-next-js-horizon",
+                "eol-vercel-next-js-sev-mix",
+                "eol-vercel-next-js-velocity",
+                "eol-vercel-next-js-urgency-bars",
+                "eol-vercel-next-js-breakdown",
+                "eol-django-horizon",
+                "eol-django-sev-mix",
+                "eol-django-velocity",
+                "eol-django-urgency-bars",
+                "eol-django-breakdown",
+                "eol-ruby-on-rails-horizon",
+                "eol-ruby-on-rails-sev-mix",
+                "eol-ruby-on-rails-velocity",
+                "eol-ruby-on-rails-urgency-bars",
+                "eol-ruby-on-rails-breakdown",
+                "eol-spring-horizon",
+                "eol-spring-sev-mix",
+                "eol-spring-velocity",
+                "eol-spring-urgency-bars",
+                "eol-spring-breakdown",
+                "eol-openai-horizon",
+                "eol-openai-sev-mix",
+                "eol-openai-velocity",
+                "eol-openai-urgency-bars",
+                "eol-openai-breakdown",
+                "eol-anthropic-horizon",
+                "eol-anthropic-sev-mix",
+                "eol-anthropic-velocity",
+                "eol-anthropic-urgency-bars",
+                "eol-anthropic-breakdown",
+                "eol-google-horizon",
+                "eol-google-sev-mix",
+                "eol-google-velocity",
+                "eol-google-urgency-bars",
+                "eol-google-breakdown",
+                "eol-aws-horizon",
+                "eol-aws-sev-mix",
+                "eol-aws-velocity",
+                "eol-aws-urgency-bars",
+                "eol-aws-breakdown",
+                "eol-laravel-horizon",
+                "eol-laravel-sev-mix",
+                "eol-laravel-velocity",
+                "eol-laravel-urgency-bars",
+                "eol-laravel-breakdown",
+                "eol-cat-language-runtime-urgency",
+                "eol-cat-language-runtime-breakdown",
+                "eol-cat-language-runtime-urgent-only",
+                "eol-cat-language-runtime-year-2027",
+                "eol-cat-language-runtime-sev-mix",
+                "eol-cat-database-engine-urgency",
+                "eol-cat-database-engine-breakdown",
+                "eol-cat-database-engine-urgent-only",
+                "eol-cat-database-engine-year-2027",
+                "eol-cat-database-engine-sev-mix",
+                "eol-cat-os-runner-urgency",
+                "eol-cat-os-runner-breakdown",
+                "eol-cat-os-runner-urgent-only",
+                "eol-cat-os-runner-year-2027",
+                "eol-cat-os-runner-sev-mix",
+                "eol-cat-ci-runner-urgency",
+                "eol-cat-ci-runner-breakdown",
+                "eol-cat-ci-runner-urgent-only",
+                "eol-cat-ci-runner-year-2027",
+                "eol-cat-ci-runner-sev-mix",
+                "eol-cat-serverless-runtime-urgency",
+                "eol-cat-serverless-runtime-breakdown",
+                "eol-cat-serverless-runtime-urgent-only",
+                "eol-cat-serverless-runtime-year-2027",
+                "eol-cat-serverless-runtime-sev-mix",
+                "eol-cat-container-orchestrator-urgency",
+                "eol-cat-container-orchestrator-breakdown",
+                "eol-cat-container-orchestrator-urgent-only",
+                "eol-cat-container-orchestrator-year-2027",
+                "eol-cat-container-orchestrator-sev-mix",
+                "eol-cat-container-runtime-timeline",
+                "eol-cat-container-runtime-urgency",
+                "eol-cat-container-runtime-breakdown",
+                "eol-cat-container-runtime-urgent-only",
+                "eol-cat-container-runtime-year-2027",
+                "eol-cat-container-runtime-sev-mix",
+                "eol-cat-iac-tooling-timeline",
+                "eol-cat-iac-tooling-urgency",
+                "eol-cat-iac-tooling-breakdown",
+                "eol-cat-iac-tooling-urgent-only",
+                "eol-cat-iac-tooling-year-2027",
+                "eol-cat-iac-tooling-sev-mix",
+                "eol-cat-web-framework-urgency",
+                "eol-cat-web-framework-breakdown",
+                "eol-cat-web-framework-urgent-only",
+                "eol-cat-web-framework-year-2027",
+                "eol-cat-web-framework-sev-mix",
+                "eol-cat-runtime-timeline",
+                "eol-cat-runtime-urgency",
+                "eol-cat-runtime-breakdown",
+                "eol-cat-runtime-urgent-only",
+                "eol-cat-runtime-year-2027",
+                "eol-cat-runtime-sev-mix",
+                "eol-cat-ai-sdk-sunset-urgency",
+                "eol-cat-ai-sdk-sunset-breakdown",
+                "eol-cat-ai-sdk-sunset-urgent-only",
+                "eol-cat-ai-sdk-sunset-year-2027",
+                "eol-cat-ai-sdk-sunset-sev-mix",
+                "eol-cat-messaging-streaming-timeline",
+                "eol-cat-messaging-streaming-urgency",
+                "eol-cat-messaging-streaming-breakdown",
+                "eol-cat-messaging-streaming-urgent-only",
+                "eol-cat-messaging-streaming-year-2027",
+                "eol-cat-messaging-streaming-sev-mix",
+                "eol-cat-observability-timeline",
+                "eol-cat-observability-urgency",
+                "eol-cat-observability-breakdown",
+                "eol-cat-observability-urgent-only",
+                "eol-cat-observability-year-2027",
+                "eol-cat-observability-sev-mix",
+                "eol-cat-ai-framework-timeline",
+                "eol-cat-ai-framework-urgency",
+                "eol-cat-ai-framework-breakdown",
+                "eol-cat-ai-framework-urgent-only",
+                "eol-cat-ai-framework-year-2027",
+                "eol-cat-ai-framework-sev-mix",
+                "eol-cat-data-platform-timeline",
+                "eol-cat-data-platform-urgency",
+                "eol-cat-data-platform-breakdown",
+                "eol-cat-data-platform-urgent-only",
+                "eol-cat-data-platform-year-2027",
+                "eol-cat-data-platform-sev-mix",
+                "eol-cat-networking-timeline",
+                "eol-cat-networking-urgency",
+                "eol-cat-networking-breakdown",
+                "eol-cat-networking-urgent-only",
+                "eol-cat-networking-year-2027",
+                "eol-cat-networking-sev-mix",
+                "eol-cat-virtualization-timeline",
+                "eol-cat-virtualization-urgency",
+                "eol-cat-virtualization-breakdown",
+                "eol-cat-virtualization-urgent-only",
+                "eol-cat-virtualization-year-2027",
+                "eol-cat-virtualization-sev-mix",
+                "eol-cat-storage-timeline",
+                "eol-cat-storage-urgency",
+                "eol-cat-storage-breakdown",
+                "eol-cat-storage-urgent-only",
+                "eol-cat-storage-year-2027",
+                "eol-cat-storage-sev-mix",
+                "eol-win-win-2026-tl",
+                "eol-win-win-2026-bars",
+                "eol-win-win-2026-prov",
+                "eol-win-win-2026-layer",
+                "eol-win-win-2026-velocity",
+                "eol-win-win-2026-flow",
+                "eol-win-win-2027-tl",
+                "eol-win-win-2027-bars",
+                "eol-win-win-2027-prov",
+                "eol-win-win-2027-layer",
+                "eol-win-win-2027-velocity",
+                "eol-win-win-2027-flow",
+                "eol-win-win-2028-tl",
+                "eol-win-win-2028-bars",
+                "eol-win-win-2028-prov",
+                "eol-win-win-2028-layer",
+                "eol-win-win-2028-velocity",
+                "eol-win-win-2028-flow",
+                "eol-win-win-2029-tl",
+                "eol-win-win-2029-bars",
+                "eol-win-win-2029-prov",
+                "eol-win-win-2029-layer",
+                "eol-win-win-2029-velocity",
+                "eol-win-win-2029-flow",
+                "eol-win-win-2030plus-tl",
+                "eol-win-win-2030plus-bars",
+                "eol-win-win-2030plus-prov",
+                "eol-win-win-2030plus-layer",
+                "eol-win-win-2030plus-velocity",
+                "eol-win-win-2030plus-flow",
+                "eol-win-sev-critical-tl",
+                "eol-win-sev-critical-bars",
+                "eol-win-sev-critical-prov",
+                "eol-win-sev-critical-layer",
+                "eol-win-sev-critical-velocity",
+                "eol-win-sev-critical-flow",
+                "eol-win-sev-high-tl",
+                "eol-win-sev-high-bars",
+                "eol-win-sev-high-prov",
+                "eol-win-sev-high-layer",
+                "eol-win-sev-high-velocity",
+                "eol-win-sev-high-flow",
+                "eol-win-sev-medium-tl",
+                "eol-win-sev-medium-bars",
+                "eol-win-sev-medium-prov",
+                "eol-win-sev-medium-layer",
+                "eol-win-sev-medium-velocity",
+                "eol-win-sev-medium-flow",
+                "eol-win-sev-low-tl",
+                "eol-win-sev-low-bars",
+                "eol-win-sev-low-prov",
+                "eol-win-sev-low-layer",
+                "eol-win-sev-low-velocity",
+                "eol-win-sev-low-flow",
+                "eol-win-tag-lts-tl",
+                "eol-win-tag-lts-bars",
+                "eol-win-tag-lts-prov",
+                "eol-win-tag-lts-layer",
+                "eol-win-tag-lts-velocity",
+                "eol-win-tag-lts-flow",
+                "eol-win-tag-k8s-tl",
+                "eol-win-tag-k8s-bars",
+                "eol-win-tag-k8s-prov",
+                "eol-win-tag-k8s-layer",
+                "eol-win-tag-k8s-velocity",
+                "eol-win-tag-k8s-flow",
+                "eol-win-tag-pg-tl",
+                "eol-win-tag-pg-bars",
+                "eol-win-tag-pg-prov",
+                "eol-win-tag-pg-layer",
+                "eol-win-tag-pg-velocity",
+                "eol-win-tag-pg-flow",
+                "eol-win-tag-cloud-sdk-tl",
+                "eol-win-tag-cloud-sdk-bars",
+                "eol-win-tag-cloud-sdk-prov",
+                "eol-win-tag-cloud-sdk-layer",
+                "eol-win-tag-cloud-sdk-velocity",
+                "eol-win-tag-cloud-sdk-flow",
+                "eol-win-tag-action-ci-tl",
+                "eol-win-tag-action-ci-bars",
+                "eol-win-tag-action-ci-prov",
+                "eol-win-tag-action-ci-layer",
+                "eol-win-tag-action-ci-velocity",
+                "eol-win-tag-action-ci-flow",
+                "eol-win-tag-edge-proxy-tl",
+                "eol-win-tag-edge-proxy-bars",
+                "eol-win-tag-edge-proxy-prov",
+                "eol-win-tag-edge-proxy-layer",
+                "eol-win-tag-edge-proxy-velocity",
+                "eol-win-tag-edge-proxy-flow",
+                "eol-win-tag-python-tl",
+                "eol-win-tag-python-bars",
+                "eol-win-tag-python-prov",
+                "eol-win-tag-python-layer",
+                "eol-win-tag-python-velocity",
+                "eol-win-tag-python-flow",
+                "eol-win-tag-node-tl",
+                "eol-win-tag-node-bars",
+                "cloud-aws-sku-spread",
+                "cloud-aws-tco-monthly",
+                "cloud-aws-category-mix",
+                "cloud-aws-peak-tier",
+                "cloud-google-sku-spread",
+                "cloud-google-tco-monthly",
+                "cloud-google-category-mix",
+                "cloud-google-peak-tier",
+                "cloud-azure-sku-spread",
+                "cloud-azure-tco-monthly",
+                "cloud-azure-category-mix",
+                "cloud-azure-peak-tier",
+                "cloud-oracle-sku-spread",
+                "cloud-oracle-tco-monthly",
+                "cloud-oracle-category-mix",
+                "cloud-oracle-peak-tier",
+                "cloud-coreweave-sku-spread",
+                "cloud-coreweave-tco-monthly",
+                "cloud-coreweave-category-mix",
+                "cloud-coreweave-peak-tier",
+                "cloud-lambda-sku-spread",
+                "cloud-lambda-tco-monthly",
+                "cloud-lambda-category-mix",
+                "cloud-lambda-peak-tier",
+                "cloud-runpod-sku-spread",
+                "cloud-runpod-tco-monthly",
+                "cloud-runpod-category-mix",
+                "cloud-runpod-peak-tier",
+                "cloud-vast-ai-sku-spread",
+                "cloud-vast-ai-tco-monthly",
+                "cloud-vast-ai-category-mix",
+                "cloud-vast-ai-peak-tier",
+                "cloud-modal-sku-spread",
+                "cloud-modal-tco-monthly",
+                "cloud-modal-category-mix",
+                "cloud-modal-peak-tier",
+                "cloud-nebius-sku-spread",
+                "cloud-nebius-tco-monthly",
+                "cloud-nebius-category-mix",
+                "cloud-nebius-peak-tier",
+                "cloud-crusoe-sku-spread",
+                "cloud-crusoe-tco-monthly",
+                "cloud-crusoe-category-mix",
+                "cloud-crusoe-peak-tier",
+                "cloud-digitalocean-sku-spread",
+                "cloud-digitalocean-tco-monthly",
+                "cloud-digitalocean-category-mix",
+                "cloud-digitalocean-peak-tier",
+                "cloud-vultr-sku-spread",
+                "cloud-vultr-tco-monthly",
+                "cloud-vultr-category-mix",
+                "cloud-vultr-peak-tier",
+                "cloud-akamai-sku-spread",
+                "cloud-akamai-tco-monthly",
+                "cloud-akamai-category-mix",
+                "cloud-akamai-peak-tier",
+                "cloud-hetzner-sku-spread",
+                "cloud-hetzner-tco-monthly",
+                "cloud-hetzner-category-mix",
+                "cloud-hetzner-peak-tier",
+                "cloud-ovhcloud-sku-spread",
+                "cloud-ovhcloud-tco-monthly",
+                "cloud-ovhcloud-category-mix",
+                "cloud-ovhcloud-peak-tier",
+                "cloud-scaleway-sku-spread",
+                "cloud-scaleway-tco-monthly",
+                "cloud-scaleway-category-mix",
+                "cloud-scaleway-peak-tier",
+                "cloud-exoscale-sku-spread",
+                "cloud-exoscale-tco-monthly",
+                "cloud-exoscale-category-mix",
+                "cloud-exoscale-peak-tier",
+                "cloud-fly-io-sku-spread",
+                "cloud-fly-io-tco-monthly",
+                "cloud-fly-io-category-mix",
+                "cloud-fly-io-peak-tier",
+                "cloud-render-sku-spread",
+                "cloud-render-tco-monthly",
+                "cloud-render-category-mix",
+                "cloud-render-peak-tier",
+                "cloud-railway-sku-spread",
+                "cloud-railway-tco-monthly",
+                "cloud-railway-category-mix",
+                "cloud-railway-peak-tier",
+                "cloud-neon-sku-spread",
+                "cloud-neon-tco-monthly",
+                "cloud-neon-category-mix",
+                "cloud-neon-peak-tier",
+                "cloud-supabase-sku-spread",
+                "cloud-supabase-tco-monthly",
+                "cloud-supabase-category-mix",
+                "cloud-supabase-peak-tier",
+                "cloud-turso-sku-spread",
+                "cloud-turso-tco-monthly",
+                "cloud-turso-category-mix",
+                "cloud-turso-peak-tier",
+                "cloud-planetscale-sku-spread",
+                "cloud-planetscale-tco-monthly",
+                "cloud-planetscale-category-mix",
+                "cloud-planetscale-peak-tier",
+                "cloud-upstash-sku-spread",
+                "cloud-upstash-tco-monthly",
+                "cloud-upstash-category-mix",
+                "cloud-upstash-peak-tier",
+                "cloud-pinecone-sku-spread",
+                "cloud-pinecone-tco-monthly",
+                "cloud-pinecone-category-mix",
+                "cloud-pinecone-peak-tier",
+                "cloud-qdrant-sku-spread",
+                "cloud-qdrant-tco-monthly",
+                "cloud-qdrant-category-mix",
+                "cloud-qdrant-peak-tier",
+                "cloud-weaviate-sku-spread",
+                "cloud-weaviate-tco-monthly",
+                "cloud-weaviate-category-mix",
+                "cloud-weaviate-peak-tier",
+                "cloud-clickhouse-sku-spread",
+                "cloud-clickhouse-tco-monthly",
+                "cloud-clickhouse-category-mix",
+                "cloud-clickhouse-peak-tier",
+                "cloud-snowflake-sku-spread",
+                "cloud-snowflake-tco-monthly",
+                "cloud-snowflake-category-mix",
+                "cloud-snowflake-peak-tier",
+                "cloud-databricks-sku-spread",
+                "cloud-databricks-tco-monthly",
+                "cloud-databricks-category-mix",
+                "cloud-databricks-peak-tier",
+                "cloud-backblaze-sku-spread",
+                "cloud-backblaze-tco-monthly",
+                "cloud-backblaze-category-mix",
+                "cloud-backblaze-peak-tier",
+                "cloud-wasabi-sku-spread",
+                "cloud-wasabi-tco-monthly",
+                "cloud-wasabi-category-mix",
+                "cloud-wasabi-peak-tier",
+                "cloud-tigris-sku-spread",
+                "cloud-tigris-tco-monthly",
+                "cloud-tigris-category-mix",
+                "cloud-tigris-peak-tier",
+                "cloud-fastly-sku-spread",
+                "cloud-fastly-tco-monthly",
+                "cloud-fastly-category-mix",
+                "cloud-fastly-peak-tier",
+                "cloud-bunny-sku-spread",
+                "cloud-bunny-tco-monthly",
+                "cloud-bunny-category-mix",
+                "cloud-bunny-peak-tier",
+                "cloud-deno-sku-spread",
+                "cloud-deno-tco-monthly",
+                "cloud-deno-category-mix",
+                "cloud-deno-peak-tier",
+                "finops-gpu-compute-entry-rates",
+                "finops-gpu-compute-monthly-tco",
+                "finops-gpu-compute-peak-rates",
+                "finops-gpu-compute-rate-velocity",
+                "finops-gpu-compute-vendor-share",
+                "finops-gpu-compute-cat-mix",
+                "finops-gpu-compute-arch-flow",
+                "finops-cloud-compute-entry-rates",
+                "finops-cloud-compute-monthly-tco",
+                "finops-cloud-compute-peak-rates",
+                "finops-cloud-compute-rate-velocity",
+                "finops-cloud-compute-vendor-share",
+                "finops-cloud-compute-cat-mix",
+                "finops-cloud-compute-arch-flow",
+                "finops-object-storage-entry-rates",
+                "finops-object-storage-monthly-tco",
+                "finops-object-storage-peak-rates",
+                "finops-object-storage-egress-10tb",
+                "finops-object-storage-egress-50tb",
+                "finops-object-storage-egress-250tb",
+                "finops-object-storage-rate-velocity",
+                "finops-object-storage-vendor-share",
+                "finops-object-storage-cat-mix",
+                "finops-object-storage-arch-flow",
+                "finops-cloud-storage-entry-rates",
+                "finops-cloud-storage-monthly-tco",
+                "finops-cloud-storage-peak-rates",
+                "finops-cloud-storage-egress-10tb",
+                "finops-cloud-storage-egress-50tb",
+                "finops-cloud-storage-egress-250tb",
+                "finops-cloud-storage-rate-velocity",
+                "finops-cloud-storage-vendor-share",
+                "finops-cloud-storage-cat-mix",
+                "finops-cloud-storage-arch-flow",
+                "finops-managed-db-entry-rates",
+                "finops-managed-db-monthly-tco",
+                "finops-managed-db-peak-rates",
+                "finops-managed-db-rate-velocity",
+                "finops-managed-db-vendor-share",
+                "finops-managed-db-cat-mix",
+                "finops-managed-db-arch-flow",
+                "finops-managed-cache-entry-rates",
+                "finops-managed-cache-monthly-tco",
+                "finops-managed-cache-peak-rates",
+                "finops-managed-cache-rate-velocity",
+                "finops-managed-cache-vendor-share",
+                "finops-managed-cache-cat-mix",
+                "finops-managed-cache-arch-flow",
+                "finops-serverless-edge-entry-rates",
+                "finops-serverless-edge-monthly-tco",
+                "finops-serverless-edge-peak-rates",
+                "finops-serverless-edge-rate-velocity",
+                "finops-serverless-edge-vendor-share",
+                "finops-serverless-edge-cat-mix",
+                "finops-serverless-edge-arch-flow",
+                "finops-network-egress-entry-rates",
+                "finops-network-egress-monthly-tco",
+                "finops-network-egress-peak-rates",
+                "finops-network-egress-rate-velocity",
+                "finops-network-egress-vendor-share",
+                "finops-network-egress-cat-mix",
+                "finops-network-egress-arch-flow",
+                "finops-audio-ai-entry-rates",
+                "finops-audio-ai-monthly-tco",
+                "finops-audio-ai-peak-rates",
+                "finops-audio-ai-rate-velocity",
+                "finops-audio-ai-vendor-share",
+                "finops-audio-ai-cat-mix",
+                "finops-audio-ai-arch-flow",
+                "finops-image-gen-entry-rates",
+                "finops-image-gen-monthly-tco",
+                "finops-image-gen-peak-rates",
+                "finops-image-gen-rate-velocity",
+                "finops-image-gen-vendor-share",
+                "finops-image-gen-cat-mix",
+                "finops-image-gen-arch-flow",
+                "finops-k8s-cluster-entry-rates",
+                "finops-k8s-cluster-monthly-tco",
+                "finops-k8s-cluster-peak-rates",
+                "finops-k8s-cluster-rate-velocity",
+                "finops-k8s-cluster-vendor-share",
+                "finops-k8s-cluster-cat-mix",
+                "finops-k8s-cluster-arch-flow",
+                "finops-us-east-region-entry-rates",
+                "finops-us-east-region-monthly-tco",
+                "finops-us-east-region-peak-rates",
+                "finops-us-east-region-egress-10tb",
+                "finops-us-east-region-egress-50tb",
+                "finops-us-east-region-egress-250tb",
+                "finops-us-east-region-rate-velocity",
+                "finops-us-east-region-vendor-share",
+                "finops-us-east-region-cat-mix",
+                "finops-us-east-region-arch-flow",
+                "finops-s3-compatible-entry-rates",
+                "finops-s3-compatible-monthly-tco",
+                "finops-s3-compatible-peak-rates",
+                "finops-s3-compatible-egress-10tb",
+                "finops-s3-compatible-egress-50tb",
+                "finops-s3-compatible-egress-250tb",
+                "finops-s3-compatible-rate-velocity",
+                "finops-s3-compatible-vendor-share",
+                "finops-s3-compatible-cat-mix",
+                "finops-s3-compatible-arch-flow",
+                "finops-ca-central-region-entry-rates",
+                "finops-ca-central-region-monthly-tco",
+                "finops-ca-central-region-peak-rates",
+                "finops-ca-central-region-egress-10tb",
+                "finops-ca-central-region-egress-50tb",
+                "finops-ca-central-region-egress-250tb",
+                "finops-ca-central-region-rate-velocity",
+                "finops-ca-central-region-vendor-share",
+                "finops-ca-central-region-cat-mix",
+                "finops-ca-central-region-arch-flow",
+                "finops-eu-central-region-entry-rates",
+                "finops-eu-central-region-monthly-tco",
+                "finops-eu-central-region-peak-rates",
+                "finops-eu-central-region-egress-10tb",
+                "finops-eu-central-region-egress-50tb",
+                "finops-eu-central-region-egress-250tb",
+                "finops-eu-central-region-rate-velocity",
+                "finops-eu-central-region-vendor-share",
+                "finops-eu-central-region-cat-mix",
+                "finops-eu-central-region-arch-flow",
+                "finops-eu-west-region-entry-rates",
+                "finops-eu-west-region-monthly-tco",
+                "finops-eu-west-region-peak-rates",
+                "finops-eu-west-region-rate-velocity",
+                "finops-eu-west-region-vendor-share",
+                "finops-eu-west-region-cat-mix",
+                "finops-eu-west-region-arch-flow",
+                "finops-ap-southeast-region-entry-rates",
+                "finops-ap-southeast-region-monthly-tco",
+                "finops-ap-southeast-region-peak-rates",
+                "finops-ap-southeast-region-egress-10tb",
+                "finops-ap-southeast-region-egress-50tb",
+                "finops-ap-southeast-region-egress-250tb",
+                "finops-ap-southeast-region-rate-velocity",
+                "finops-ap-southeast-region-vendor-share",
+                "finops-ap-southeast-region-cat-mix",
+                "finops-ap-southeast-region-arch-flow",
+                "finops-ap-northeast-region-entry-rates",
+                "finops-ap-northeast-region-monthly-tco",
+                "finops-ap-northeast-region-peak-rates",
+                "finops-ap-northeast-region-rate-velocity",
+                "finops-ap-northeast-region-vendor-share",
+                "finops-ap-northeast-region-cat-mix",
+                "finops-ap-northeast-region-arch-flow",
+                "finops-h100-gpu-entry-rates",
+                "finops-h100-gpu-monthly-tco",
+                "finops-h100-gpu-peak-rates",
+                "finops-h100-gpu-rate-velocity",
+                "finops-h100-gpu-vendor-share",
+                "finops-h100-gpu-cat-mix",
+                "finops-h100-gpu-arch-flow",
+                "finops-h200-gpu-entry-rates",
+                "finops-h200-gpu-monthly-tco",
+                "finops-h200-gpu-peak-rates",
+                "finops-h200-gpu-rate-velocity",
+                "finops-h200-gpu-vendor-share",
+                "finops-h200-gpu-cat-mix",
+                "finops-h200-gpu-arch-flow",
+                "finops-b200-gpu-entry-rates",
+                "finops-b200-gpu-monthly-tco",
+                "finops-b200-gpu-peak-rates",
+                "finops-b200-gpu-rate-velocity",
+                "finops-b200-gpu-vendor-share",
+                "finops-b200-gpu-cat-mix",
+                "finops-b200-gpu-arch-flow",
+                "finops-l40s-gpu-entry-rates",
+                "finops-l40s-gpu-monthly-tco",
+                "finops-l40s-gpu-peak-rates",
+                "finops-l40s-gpu-rate-velocity",
+                "finops-l40s-gpu-vendor-share",
+                "finops-l40s-gpu-cat-mix",
+                "finops-l40s-gpu-arch-flow",
+                "finops-redis-cache-entry-rates",
+                "finops-redis-cache-monthly-tco",
+                "finops-redis-cache-peak-rates",
+                "finops-redis-cache-rate-velocity",
+                "finops-redis-cache-vendor-share",
+                "finops-redis-cache-cat-mix",
+                "finops-redis-cache-arch-flow",
+                "finops-kafka-stream-entry-rates",
+                "finops-kafka-stream-monthly-tco",
+                "finops-kafka-stream-peak-rates",
+                "finops-kafka-stream-rate-velocity",
+                "finops-kafka-stream-vendor-share",
+                "finops-kafka-stream-cat-mix",
+                "finops-kafka-stream-arch-flow",
+                "finops-cdn-delivery-entry-rates",
+                "finops-cdn-delivery-monthly-tco",
+                "finops-cdn-delivery-peak-rates",
+                "finops-cdn-delivery-egress-10tb",
+                "finops-cdn-delivery-egress-50tb",
+                "finops-cdn-delivery-egress-250tb",
+                "finops-cdn-delivery-rate-velocity",
+                "finops-cdn-delivery-vendor-share",
+                "finops-cdn-delivery-cat-mix",
+                "finops-cdn-delivery-arch-flow",
+                "finops-postgres-db-entry-rates",
+                "finops-postgres-db-monthly-tco",
+                "finops-postgres-db-peak-rates",
+                "finops-postgres-db-rate-velocity",
+                "finops-postgres-db-vendor-share",
+                "finops-postgres-db-cat-mix",
+                "finops-postgres-db-arch-flow",
+                "finops-vector-db-entry-rates",
+                "finops-vector-db-monthly-tco"
               ],
               "type": "string"
             }
@@ -301,14 +2545,59 @@
               ],
               "type": "string"
             }
+          },
+          {
+            "in": "query",
+            "name": "format",
+            "schema": {
+              "default": "svg",
+              "enum": [
+                "svg",
+                "json"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "provider",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "currency",
+            "schema": {
+              "default": "CAD",
+              "enum": [
+                "USD",
+                "CAD",
+                "EUR",
+                "GBP",
+                "AUD",
+                "JPY"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "title",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
           "200": {
-            "description": "SVG 1.1 plate"
+            "description": "SVG 1.1 plate or JSON series"
+          },
+          "403": {
+            "description": "Pro subscription required for non-sample preset"
           }
         },
-        "summary": "Render one of 8 A3 SVG technical plates"
+        "summary": "Render A3 SVG technical plates or live JSON workflow payloads (8 free samples public; all 1520 presets / 3040 SVGs require Pro, Enterprise, or Custom API credentials)"
       }
     },
     "/api/v1/health": {
@@ -338,7 +2627,7 @@
             "description": "Sorted SKU estimates"
           }
         },
-        "summary": "Compare monthly spend across AI token SKUs in chosen currency"
+        "summary": "Compare monthly spend across AI token SKUs in chosen currency (CAD default)"
       }
     },
     "/api/v1/site-config": {

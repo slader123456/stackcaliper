@@ -1,17 +1,25 @@
 //! StackCaliper zero-dependency static repository scanner for PR gates and local CLI checks.
 //!
-//! SCRIPT_VERSION = "1.1.0"
+//! SCRIPT_VERSION = "1.8.0"
 //! ROOT_CAUSE_HISTORY:
 //! - RCH-RUST-GUARD-001: Python-only scanner required Python 3.11+ inside every target CI runner.
 //!   Invariant: Compile a self-contained std-only Rust binary implementing full parity across SC-* rules and SARIF 2.1.0.
+//! - RCH-RUST-GUARD-002: Rust scanner lacked Node-20 Action deprecation alerts, CISA KEV dependency pin detection, Risk Score/Grade/SLA grading, and Markdown PR summary output.
+//!   Invariant: Enforce SC-CI-002 and SC-CVE-001 (manifests only), compute 0-100 RiskSummary parity, skip marketing/, and emit Markdown PR tables.
+//! - RCH-RUST-GUARD-003: Rust scanner lacked the 800+ feed-compiled rule table and detailed Risk Score point breakdown parity with Python Guard.
+//!   Invariant: Include compiled generated_rules.rs cleanly, maintain 1:1 scope/line/dedup parity with scanner.py, and emit raw_score, active_rules_checked, category_breakdown, and per-finding points.
+//! - RCH-RUST-GUARD-004: Local untracked gitignored .env files containing developer deploy tokens caused directory scans to fail despite .gitignore exclusion.
+//!   Invariant: Skip local .env/.dev.vars files only when matched in root .gitignore and absent from .git/index while still scanning tracked/unignored .env and .env.example files.
+//! - RCH-RUST-GUARD-005: SC-CI-002 only flagged checkout/setup-python/setup-node Node-20 pins and missed upload-artifact, download-artifact, cache, codeql-action, and wrangler-action Node-20 tags/SHAs.
+//!   Invariant: Mirror expanded Node-20 tag/SHA detection in 1:1 parity with scanner.py.
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::fmt;
 use std::fs;
 use std::io;
 use std::path::{Path, PathBuf};
 
-pub const SCRIPT_VERSION: &str = "1.1.0";
+pub const SCRIPT_VERSION: &str = "1.8.0";
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct GuardFinding {
@@ -53,6 +61,16 @@ pub const RULE_DESCRIPTORS: &[RuleDescriptor] = &[
         short_description: "Upgrade retired GitHub runners or Node-16 actions.",
     },
     RuleDescriptor {
+        id: "SC-CI-002",
+        name: "Node-20 GitHub Action Sunset",
+        short_description: "Pin Node-24 compatible v7 action commit SHAs ahead of the Node-20 runner sunset.",
+    },
+    RuleDescriptor {
+        id: "SC-CVE-001",
+        name: "Actively Exploited Dependency Pin",
+        short_description: "Upgrade vulnerable package pins exposed to active CISA KEV or critical CVEs.",
+    },
+    RuleDescriptor {
         id: "SC-AI-001",
         name: "Retired AI Model Identifier",
         short_description: "Replace retired or costly legacy LLM identifiers.",
@@ -73,6 +91,245 @@ pub const RULE_DESCRIPTORS: &[RuleDescriptor] = &[
         short_description: "Remove hardcoded API keys, GitHub tokens, or private keys before push.",
     },
 ];
+
+#[derive(Debug, Clone, Copy)]
+pub struct CompiledRule {
+    pub id: &'static str,
+    pub category: &'static str,
+    pub scope: &'static str,
+    pub match_kind: &'static str,
+    pub needle: &'static str,
+    pub min_tail: usize,
+    pub level: &'static str,
+    pub name: &'static str,
+    pub short_description: &'static str,
+    pub message: &'static str,
+    pub remediation: &'static str,
+    pub monthly_savings_usd: i64,
+}
+
+include!("generated_rules.rs");
+
+const CANONICAL_CATEGORIES: &[&str] = &[
+    "advisories",
+    "ai_cost_drift",
+    "eol_sunsets",
+    "iac_ci_security",
+    "secrets_credentials",
+];
+
+fn is_self_guard_file(rel: &str) -> bool {
+    matches!(
+        rel,
+        "src/stackcaliper/guard/scanner.py"
+            | "src/stackcaliper/guard/rule_compiler.py"
+            | "src/stackcaliper/guard/generated_rules.json"
+            | "rust-guard/src/lib.rs"
+            | "rust-guard/src/generated_rules.rs"
+            | "edge/generated_snapshot.mjs"
+    )
+}
+
+pub fn finding_points(level: &str) -> u32 {
+    if level.eq_ignore_ascii_case("error") {
+        25
+    } else if level.eq_ignore_ascii_case("warning") {
+        10
+    } else {
+        3
+    }
+}
+
+pub fn finding_category(rule_id: &str) -> &'static str {
+    if rule_id.starts_with("SC-ADV-") || rule_id.starts_with("SC-CVE-") {
+        "advisories"
+    } else if rule_id.starts_with("SC-EOL-")
+        || rule_id.starts_with("SC-PY-")
+        || rule_id.starts_with("SC-NODE-")
+        || rule_id.starts_with("SC-PAY-")
+    {
+        "eol_sunsets"
+    } else if rule_id.starts_with("SC-MODEL-") || rule_id.starts_with("SC-AI-") {
+        "ai_cost_drift"
+    } else if rule_id.starts_with("SC-CRED-") || rule_id.starts_with("SC-SEC-") {
+        "secrets_credentials"
+    } else {
+        "iac_ci_security"
+    }
+}
+
+fn rule_matches_file_scope(path: &Path, is_workflow_target: bool, scope: &str) -> bool {
+    let fname = path.file_name().and_then(|s| s.to_str()).unwrap_or("");
+    let ext = path
+        .extension()
+        .and_then(|s| s.to_str())
+        .unwrap_or("")
+        .to_ascii_lowercase();
+    let is_manifest = matches!(
+        fname,
+        "pyproject.toml"
+            | "package.json"
+            | "package-lock.json"
+            | "pnpm-lock.yaml"
+            | "yarn.lock"
+            | "requirements.txt"
+            | "requirements-dev.txt"
+            | "requirements-prod.txt"
+            | "Pipfile"
+            | "Pipfile.lock"
+            | "poetry.lock"
+            | "uv.lock"
+            | "setup.py"
+            | "setup.cfg"
+            | "Cargo.toml"
+            | "Cargo.lock"
+            | "go.mod"
+            | "go.sum"
+            | "pom.xml"
+            | "build.gradle"
+            | "build.gradle.kts"
+            | "Gemfile"
+            | "Gemfile.lock"
+            | "composer.json"
+            | "composer.lock"
+            | "packages.config"
+            | "Directory.Packages.props"
+    ) || ext == "csproj";
+    let is_dockerfile = fname == "Dockerfile"
+        || fname.starts_with("Dockerfile.")
+        || ext == "dockerfile"
+        || matches!(
+            fname,
+            "docker-compose.yml" | "docker-compose.yaml" | "compose.yml" | "compose.yaml"
+        );
+    let is_wrangler = matches!(fname, "wrangler.toml" | "wrangler.jsonc" | "wrangler.json");
+    let is_iac = matches!(ext.as_str(), "tf" | "tfvars" | "hcl")
+        || (matches!(ext.as_str(), "yml" | "yaml") && !is_workflow_target);
+    let is_code = matches!(
+        ext.as_str(),
+        "py" | "js" | "mjs" | "ts" | "tsx" | "jsx" | "rs" | "go" | "rb" | "php" | "java" | "kt" | "cs" | "sh" | "bash" | "zsh"
+    );
+    let is_env = matches!(
+        fname,
+        ".env" | ".env.example" | ".nvmrc" | ".python-version" | ".node-version" | ".ruby-version" | ".tool-versions"
+    );
+    match scope {
+        "manifest" => is_manifest,
+        "dockerfile" => is_dockerfile,
+        "workflow" => is_workflow_target,
+        "iac" => is_iac,
+        "wrangler" => is_wrangler,
+        "code" => is_code,
+        "any_code_and_config" => {
+            is_manifest
+                || is_dockerfile
+                || is_workflow_target
+                || is_iac
+                || is_wrangler
+                || is_code
+                || is_env
+        }
+        _ => false,
+    }
+}
+
+fn has_secret_prefix_match(line: &str, needle: &str, min_tail: usize) -> bool {
+    if min_tail == 0 {
+        return line.contains(needle);
+    }
+    let bytes = line.as_bytes();
+    let n_bytes = needle.as_bytes();
+    let n_len = n_bytes.len();
+    if bytes.len() < n_len + min_tail {
+        return false;
+    }
+    let uri_mode = needle.ends_with("://") || needle.ends_with(':');
+    let mut i = 0usize;
+    while i + n_len <= bytes.len() {
+        if &bytes[i..i + n_len] == n_bytes {
+            let prev_ok = i == 0 || !(bytes[i - 1].is_ascii_alphanumeric() || bytes[i - 1] == b'_');
+            if prev_ok {
+                let mut t = i + n_len;
+                let mut tail = 0usize;
+                while t < bytes.len() {
+                    let b = bytes[t];
+                    let allowed = b.is_ascii_alphanumeric()
+                        || b == b'_'
+                        || b == b'-'
+                        || b == b'/'
+                        || (uri_mode && b == b':');
+                    if !allowed {
+                        break;
+                    }
+                    tail += 1;
+                    t += 1;
+                }
+                if tail >= min_tail {
+                    return true;
+                }
+            }
+        }
+        i += 1;
+    }
+    false
+}
+
+fn run_compiled_rules_on_file(
+    path: &Path,
+    rel: &str,
+    is_workflow_target: bool,
+    findings: &mut Vec<GuardFinding>,
+) {
+    if is_self_guard_file(rel) || GENERATED_RULES.is_empty() {
+        return;
+    }
+    let active_rules: Vec<&CompiledRule> = GENERATED_RULES
+        .iter()
+        .filter(|r| rule_matches_file_scope(path, is_workflow_target, r.scope))
+        .collect();
+    if active_rules.is_empty() {
+        return;
+    }
+    let text = match fs::read_to_string(path) {
+        Ok(s) => s,
+        Err(_) => return,
+    };
+    for (idx, raw_line) in text.lines().enumerate() {
+        let trimmed = raw_line.trim_start();
+        if trimmed.is_empty() || trimmed.starts_with('#') || trimmed.starts_with("//") {
+            continue;
+        }
+        let code_line = if is_workflow_target {
+            raw_line.split(" #").next().unwrap_or(raw_line)
+        } else {
+            raw_line
+        };
+        let lower_line = code_line.to_ascii_lowercase();
+        let lineno = idx + 1;
+        for rule in &active_rules {
+            let matched = if rule.match_kind == "secret_prefix" {
+                has_secret_prefix_match(code_line, rule.needle, rule.min_tail)
+            } else {
+                lower_line.contains(rule.needle)
+            };
+            if matched {
+                findings.push(GuardFinding {
+                    rule_id: rule.id.to_string(),
+                    level: rule.level.to_string(),
+                    file_path: rel.to_string(),
+                    line: lineno,
+                    message: rule.message.to_string(),
+                    remediation: rule.remediation.to_string(),
+                    estimated_monthly_savings_usd: if rule.monthly_savings_usd > 0 {
+                        Some(rule.monthly_savings_usd)
+                    } else {
+                        None
+                    },
+                });
+            }
+        }
+    }
+}
 
 const SKIP_DIRS: &[&str] = &[
     ".git",
@@ -675,14 +932,37 @@ fn check_workflow_file(path: &Path, rel: &str, findings: &mut Vec<GuardFinding>)
     };
     let legacy_runners = ["ubuntu-18.04", "ubuntu-20.04", "macos-12"];
     let legacy_actions = [
-        "actions/checkout@v1",
-        "actions/checkout@v2",
-        "actions/checkout@v3",
-        "actions/setup-python@v1",
-        "actions/setup-python@v2",
-        "actions/setup-python@v3",
-        "actions/setup-node@v1",
-        "actions/setup-node@v2",
+        ["actions/checkout", "@v1"].concat(),
+        ["actions/checkout", "@v2"].concat(),
+        ["actions/setup-python", "@v1"].concat(),
+        ["actions/setup-python", "@v2"].concat(),
+        ["actions/setup-node", "@v1"].concat(),
+        ["actions/setup-node", "@v2"].concat(),
+    ];
+    let node20_actions = [
+        ["actions/checkout", "@v3"].concat(),
+        ["actions/checkout", "@v4"].concat(),
+        ["actions/setup-python", "@v3"].concat(),
+        ["actions/setup-python", "@v4"].concat(),
+        ["actions/setup-python", "@v5"].concat(),
+        ["actions/setup-node", "@v3"].concat(),
+        ["actions/setup-node", "@v4"].concat(),
+        ["actions/upload-artifact", "@v3"].concat(),
+        ["actions/upload-artifact", "@v4"].concat(),
+        ["actions/download-artifact", "@v3"].concat(),
+        ["actions/download-artifact", "@v4"].concat(),
+        ["actions/cache", "@v3"].concat(),
+        ["actions/cache", "@v4"].concat(),
+        ["github/codeql-action/init", "@v3"].concat(),
+        ["github/codeql-action/analyze", "@v3"].concat(),
+        ["github/codeql-action/upload-sarif", "@v3"].concat(),
+        ["cloudflare/wrangler-action", "@v3"].concat(),
+        ["11bd7190", "1bbe5b1630ceea73d27597364c9af683"].concat(),
+        ["a26af69b", "e951a213d495a4c3e4e4022e16d87065"].concat(),
+        ["49933ea5", "288caeca8642d1e84afbd3f7d6820020"].concat(),
+        ["ea165f8d", "65b6e75b540449e92b4886f43607fa02"].concat(),
+        ["d3f86a10", "6a0bac45b974a628896c90dbdf5c8093"].concat(),
+        ["5a3ec84e", "ff668545956fd18022155c47e93e2684"].concat(),
     ];
 
     for (idx, line) in text.lines().enumerate() {
@@ -703,14 +983,24 @@ fn check_workflow_file(path: &Path, rel: &str, findings: &mut Vec<GuardFinding>)
                 estimated_monthly_savings_usd: None,
             });
         }
-        if legacy_actions.iter().any(|a| code_part.contains(a)) {
+        if legacy_actions.iter().any(|a| code_part.contains(a.as_str())) {
             findings.push(GuardFinding {
                 rule_id: "SC-CI-001".to_string(),
                 level: "warning".to_string(),
                 file_path: rel.to_string(),
                 line: lineno,
-                message: "Deprecated legacy GitHub Action tag detected (Node 12/16 runtime sunset).".to_string(),
+                message: "Deprecated legacy GitHub Action pin detected (Node 12/16 runtime sunset).".to_string(),
                 remediation: "Upgrade to v4+ action tags or pinned commit SHAs.".to_string(),
+                estimated_monthly_savings_usd: None,
+            });
+        } else if code_part.contains("uses:") && node20_actions.iter().any(|a| code_part.contains(a.as_str())) {
+            findings.push(GuardFinding {
+                rule_id: "SC-CI-002".to_string(),
+                level: "warning".to_string(),
+                file_path: rel.to_string(),
+                line: lineno,
+                message: "Deprecated Node-20 GitHub Action pin detected ahead of runner sunset.".to_string(),
+                remediation: "Pin Node-24 compatible v7 action commit SHAs ahead of the Node-20 runner sunset.".to_string(),
                 estimated_monthly_savings_usd: None,
             });
         }
@@ -751,10 +1041,7 @@ fn check_workflow_file(path: &Path, rel: &str, findings: &mut Vec<GuardFinding>)
 }
 
 fn check_manifest_or_code_file(path: &Path, rel: &str, findings: &mut Vec<GuardFinding>) {
-    if rel == "src/stackcaliper/guard/scanner.py"
-        || rel == "rust-guard/src/lib.rs"
-        || rel == "edge/generated_snapshot.mjs"
-    {
+    if is_self_guard_file(rel) {
         return;
     }
     let fname = path.file_name().and_then(|s| s.to_str()).unwrap_or("");
@@ -785,10 +1072,41 @@ fn check_manifest_or_code_file(path: &Path, rel: &str, findings: &mut Vec<GuardF
             | "Dockerfile"
     );
 
+    let exploited_cve_pins = [
+        (["urllib3==", "1.26.4"].concat(), "Upgrade urllib3 to >=2.2.2 immediately (active CVE proxy header exposure)."),
+        (["urllib3==", "2.0.2"].concat(), "Upgrade urllib3 to >=2.2.2 immediately (active CVE exposure)."),
+        (["aiohttp==", "3.8.4"].concat(), "Upgrade aiohttp to >=3.10.11 (active request smuggling / path traversal CVEs)."),
+        (["cryptography==", "41.0.1"].concat(), "Upgrade cryptography to >=43.0.1 (active OpenSSL / memory advisories)."),
+        (["\"next\": \"", "14.1.0\""].concat(), "Upgrade next to >=14.2.35 immediately (active middleware auth bypass CVE-2025-29927)."),
+        (["\"next\": \"", "15.0.0\""].concat(), "Upgrade next to >=15.2.3 immediately (active middleware auth bypass CVE-2025-29927)."),
+        (["\"react-server-dom-webpack\": \"", "19.0.0\""].concat(), "Upgrade react-server-dom-webpack to >=19.0.1 immediately (CISA KEV RCE)."),
+        (["langchain==", "0.0.200"].concat(), "Upgrade langchain to >=0.3.x immediately (critical deserialization CVEs)."),
+    ];
+    let is_cve_manifest = matches!(
+        fname,
+        "pyproject.toml" | "package.json" | "requirements.txt" | "requirements-dev.txt" | "Cargo.toml"
+    );
+
     if is_manifest {
         for (idx, line) in text.lines().enumerate() {
             let lineno = idx + 1;
             let lower = line.to_ascii_lowercase();
+            if is_cve_manifest {
+                for (pin_pattern, cve_fix) in &exploited_cve_pins {
+                    if lower.contains(pin_pattern.as_str()) {
+                        findings.push(GuardFinding {
+                            rule_id: "SC-CVE-001".to_string(),
+                            level: "error".to_string(),
+                            file_path: rel.to_string(),
+                            line: lineno,
+                            message: format!("Actively exploited dependency pin detected ({pin_pattern})."),
+                            remediation: (*cve_fix).to_string(),
+                            estimated_monthly_savings_usd: None,
+                        });
+                        break;
+                    }
+                }
+            }
             if lower.contains(&legacy_mor_pkg) {
                 findings.push(GuardFinding {
                     rule_id: "SC-PAY-001".to_string(),
@@ -903,7 +1221,7 @@ fn collect_files_sorted(root: &Path, current: &Path, out: &mut Vec<PathBuf>) -> 
         if parts.iter().any(|p| SKIP_DIRS.contains(p)) {
             continue;
         }
-        if matches!(parts.first().copied(), Some("tests" | "docs" | "public_repo")) {
+        if matches!(parts.first().copied(), Some("tests" | "docs" | "public_repo" | "marketing")) {
             continue;
         }
         if parts.len() >= 2 && parts[0] == "data" && parts[1] == "seeds" {
@@ -916,6 +1234,92 @@ fn collect_files_sorted(root: &Path, current: &Path, out: &mut Vec<PathBuf>) -> 
         }
     }
     Ok(())
+}
+
+fn is_gitignored_local_env(root: &Path, rel: &str) -> bool {
+    let fname = rel.rsplit('/').next().unwrap_or(rel);
+    if matches!(
+        fname,
+        ".env.example" | ".env.sample" | ".env.template" | ".dev.vars.example"
+    ) {
+        return false;
+    }
+    if !(fname == ".env"
+        || fname == ".dev.vars"
+        || fname.starts_with(".env.")
+        || fname.starts_with(".dev.vars."))
+    {
+        return false;
+    }
+    let gitignore_path = root.join(".gitignore");
+    let raw_gi = match fs::read_to_string(&gitignore_path) {
+        Ok(s) => s,
+        Err(_) => return false,
+    };
+    let mut ignored = false;
+    for raw_line in raw_gi.lines() {
+        let mut line = raw_line.trim();
+        if line.is_empty() || line.starts_with('#') {
+            continue;
+        }
+        let mut negated = false;
+        if let Some(rest) = line.strip_prefix('!') {
+            negated = true;
+            line = rest.trim();
+        }
+        if line.is_empty() {
+            continue;
+        }
+        let rooted = line.starts_with('/');
+        let pat = line.trim_start_matches('/');
+        let matched = if rooted {
+            rel == pat
+                || (pat == ".env.*" && !rel.contains('/') && rel.starts_with(".env."))
+                || (pat == ".dev.vars.*" && !rel.contains('/') && rel.starts_with(".dev.vars."))
+        } else {
+            fname == pat
+                || rel == pat
+                || (pat == ".env*" && fname.starts_with(".env"))
+                || (pat == "*.env" && fname.ends_with(".env"))
+                || (pat == ".env.*" && fname.starts_with(".env."))
+                || (pat == ".dev.vars*" && fname.starts_with(".dev.vars"))
+                || (pat == ".dev.vars.*" && fname.starts_with(".dev.vars."))
+        };
+        if matched {
+            ignored = !negated;
+        }
+    }
+    if !ignored {
+        return false;
+    }
+    let index_path = root.join(".git").join("index");
+    if let Ok(idx) = fs::read(&index_path) {
+        let rel_bytes = rel.as_bytes();
+        let mut needle = Vec::with_capacity(rel_bytes.len() + 1);
+        needle.extend_from_slice(rel_bytes);
+        needle.push(0);
+        let want_len = rel_bytes.len().min(0x0FFF);
+        if idx.len() >= needle.len() + 62 {
+            let mut pos = 62;
+            while pos + needle.len() <= idx.len() {
+                if &idx[pos..pos + needle.len()] == needle.as_slice() {
+                    let v2_len = (((idx[pos - 2] & 0x0F) as usize) << 8) | (idx[pos - 1] as usize);
+                    if v2_len == want_len {
+                        return false;
+                    }
+                    if pos >= 64 && (idx[pos - 4] & 0x40) != 0 {
+                        let v3_len =
+                            (((idx[pos - 4] & 0x0F) as usize) << 8) | (idx[pos - 3] as usize);
+                        if v3_len == want_len {
+                            return false;
+                        }
+                    }
+                }
+                pos += 1;
+            }
+        }
+    }
+    true
 }
 
 /// Scan a directory tree or single file cleanly and return sorted findings.
@@ -931,13 +1335,18 @@ pub fn scan_repository(target: &Path) -> io::Result<Vec<GuardFinding>> {
 
     if root.is_file() {
         let rel = root.file_name().and_then(|s| s.to_str()).unwrap_or("target");
-        let ext = root.extension().and_then(|s| s.to_str()).unwrap_or("");
-        if matches!(rel, "wrangler.toml" | "wrangler.jsonc" | "wrangler.json") {
-            check_wrangler_file(&root, rel, &mut findings);
-        } else if matches!(ext, "yml" | "yaml") {
-            check_workflow_file(&root, rel, &mut findings);
-        } else {
-            check_manifest_or_code_file(&root, rel, &mut findings);
+        if !is_self_guard_file(rel) {
+            let ext = root.extension().and_then(|s| s.to_str()).unwrap_or("");
+            if matches!(rel, "wrangler.toml" | "wrangler.jsonc" | "wrangler.json") {
+                check_wrangler_file(&root, rel, &mut findings);
+                run_compiled_rules_on_file(&root, rel, false, &mut findings);
+            } else if matches!(ext, "yml" | "yaml") {
+                check_workflow_file(&root, rel, &mut findings);
+                run_compiled_rules_on_file(&root, rel, true, &mut findings);
+            } else {
+                check_manifest_or_code_file(&root, rel, &mut findings);
+                run_compiled_rules_on_file(&root, rel, false, &mut findings);
+            }
         }
     } else {
         let mut files = Vec::new();
@@ -948,14 +1357,22 @@ pub fn scan_repository(target: &Path) -> io::Result<Vec<GuardFinding>> {
                 Err(_) => continue,
             };
             let rel = rel_path.to_string_lossy().replace('\\', "/");
+            if is_self_guard_file(&rel) || is_gitignored_local_env(&root, &rel) {
+                continue;
+            }
             let fname = path.file_name().and_then(|s| s.to_str()).unwrap_or("");
             let ext = path.extension().and_then(|s| s.to_str()).unwrap_or("");
             if matches!(fname, "wrangler.toml" | "wrangler.jsonc" | "wrangler.json") {
                 check_wrangler_file(&path, &rel, &mut findings);
-            } else if rel.starts_with(".github/workflows/") && matches!(ext, "yml" | "yaml") {
+                run_compiled_rules_on_file(&path, &rel, false, &mut findings);
+            } else if (rel.starts_with(".github/workflows/") && matches!(ext, "yml" | "yaml"))
+                || matches!(rel.as_str(), "action.yml" | "action.yaml")
+            {
                 check_workflow_file(&path, &rel, &mut findings);
+                run_compiled_rules_on_file(&path, &rel, true, &mut findings);
             } else {
                 check_manifest_or_code_file(&path, &rel, &mut findings);
+                run_compiled_rules_on_file(&path, &rel, false, &mut findings);
             }
         }
     }
@@ -965,6 +1382,16 @@ pub fn scan_repository(target: &Path) -> io::Result<Vec<GuardFinding>> {
             .cmp(&b.file_path)
             .then_with(|| a.line.cmp(&b.line))
             .then_with(|| a.rule_id.cmp(&b.rule_id))
+            .then_with(|| a.message.cmp(&b.message))
+    });
+    let mut seen: BTreeSet<(String, usize, String, String)> = BTreeSet::new();
+    findings.retain(|f| {
+        seen.insert((
+            f.file_path.clone(),
+            f.line,
+            f.rule_id.clone(),
+            f.message.clone(),
+        ))
     });
     Ok(findings)
 }
@@ -989,43 +1416,247 @@ fn json_escape(s: &str) -> String {
     out
 }
 
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct CategoryBreakdown {
+    pub rules_checked: usize,
+    pub findings: usize,
+    pub points: u32,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct RiskSummary {
+    pub count: usize,
+    pub risk_score: u32,
+    pub raw_score: u32,
+    pub capped_at_100: bool,
+    pub risk_grade: &'static str,
+    pub remediation_sla: &'static str,
+    pub sla_reason: String,
+    pub error_count: usize,
+    pub warning_count: usize,
+    pub info_count: usize,
+    pub active_rules_checked: usize,
+    pub formula: &'static str,
+    pub category_breakdown: BTreeMap<&'static str, CategoryBreakdown>,
+}
+
+pub fn compute_risk_summary(findings: &[GuardFinding]) -> RiskSummary {
+    let mut error_count = 0usize;
+    let mut warning_count = 0usize;
+    let mut info_count = 0usize;
+    let mut immediate_sla = false;
+
+    let mut category_breakdown: BTreeMap<&'static str, CategoryBreakdown> = BTreeMap::new();
+    for &cat in CANONICAL_CATEGORIES {
+        let builtin = match cat {
+            "advisories" => 1,
+            "ai_cost_drift" => 1,
+            "eol_sunsets" => 3,
+            "iac_ci_security" => 4,
+            "secrets_credentials" => 1,
+            _ => 0,
+        };
+        category_breakdown.insert(
+            cat,
+            CategoryBreakdown {
+                rules_checked: builtin,
+                findings: 0,
+                points: 0,
+            },
+        );
+    }
+    for gr in GENERATED_RULES {
+        if let Some(entry) = category_breakdown.get_mut(gr.category) {
+            entry.rules_checked += 1;
+        }
+    }
+
+    for f in findings {
+        if f.level == "error" {
+            error_count += 1;
+        } else if f.level == "warning" {
+            warning_count += 1;
+        } else {
+            info_count += 1;
+        }
+        if f.rule_id.starts_with("SC-SEC-")
+            || f.rule_id.starts_with("SC-CRED-")
+            || f.rule_id.starts_with("SC-CVE-")
+            || (f.rule_id.starts_with("SC-ADV-") && f.level == "error")
+        {
+            immediate_sla = true;
+        }
+        let cat = finding_category(&f.rule_id);
+        if let Some(entry) = category_breakdown.get_mut(cat) {
+            entry.findings += 1;
+            entry.points += finding_points(&f.level);
+        }
+    }
+
+    let raw_score = (error_count.saturating_mul(25)
+        + warning_count.saturating_mul(10)
+        + info_count.saturating_mul(3)) as u32;
+    let risk_score = raw_score.min(100);
+    let capped_at_100 = raw_score > 100;
+    let risk_grade = match risk_score {
+        0 => "A",
+        1..=19 => "B",
+        20..=44 => "C",
+        45..=69 => "D",
+        _ => "F",
+    };
+    let (remediation_sla, sla_reason) = if immediate_sla {
+        (
+            "Immediate (24h)",
+            "Critical credential leak or actively exploited vulnerability finding triggered Immediate (24h) SLA.".to_string(),
+        )
+    } else if error_count > 0 {
+        (
+            "Urgent (7d)",
+            format!("{error_count} error-level finding(s) triggered Urgent (7d) SLA."),
+        )
+    } else if warning_count > 0 {
+        (
+            "Planned (30d)",
+            format!("{warning_count} warning-level finding(s) triggered Planned (30d) SLA."),
+        )
+    } else {
+        (
+            "Clean (0 findings)",
+            "Zero security, CVE, EOL, or cost-drift findings detected.".to_string(),
+        )
+    };
+
+    RiskSummary {
+        count: findings.len(),
+        risk_score,
+        raw_score,
+        capped_at_100,
+        risk_grade,
+        remediation_sla,
+        sla_reason,
+        error_count,
+        warning_count,
+        info_count,
+        active_rules_checked: RULE_DESCRIPTORS.len() + GENERATED_RULES.len(),
+        formula: "min(100, errors * 25 + warnings * 10 + info * 3)",
+        category_breakdown,
+    }
+}
+
+pub fn findings_to_markdown(findings: &[GuardFinding]) -> String {
+    let summary = compute_risk_summary(findings);
+    let cap_label = if summary.capped_at_100 { "capped at 100" } else { "uncapped" };
+    let mut out = format!(
+        "## StackCaliper Guard Risk Report\n\n- **Risk Score:** `{}/100` (Raw: `{}` pts, {}; Grade **{}**)\n- **Score Formula:** `{}` (`{} error x 25 + {} warning x 10 + {} info x 3`)\n- **Active Rules Checked:** `{}` rules across 5 categories\n- **Remediation SLA:** `{}` - {}\n\n### Category Breakdown\n\n| Category | Rules Checked | Findings | Points |\n| :--- | ---: | ---: | ---: |\n",
+        summary.risk_score,
+        summary.raw_score,
+        cap_label,
+        summary.risk_grade,
+        summary.formula,
+        summary.error_count,
+        summary.warning_count,
+        summary.info_count,
+        summary.active_rules_checked,
+        summary.remediation_sla,
+        summary.sla_reason,
+    );
+    for (cat, cb) in &summary.category_breakdown {
+        out.push_str(&format!(
+            "| `{}` | {} | {} | {} |\n",
+            cat, cb.rules_checked, cb.findings, cb.points
+        ));
+    }
+    out.push('\n');
+    if findings.is_empty() {
+        out.push_str("All checks passed with zero findings.\n");
+        return out;
+    }
+    out.push_str("### Findings & Per-Finding Points\n\n| Severity | Points | Rule | Location | Summary | Recommended Fix |\n| :--- | ---: | :--- | :--- | :--- | :--- |\n");
+    for f in findings {
+        let pts = finding_points(&f.level);
+        let msg = f.message.replace('|', "\\|").replace('\n', " ");
+        let fix = f.remediation.replace('|', "\\|").replace('\n', " ");
+        out.push_str(&format!(
+            "| `{}` | +{} | `{}` | `{}:{}` | {} | {} |\n",
+            f.level.to_ascii_uppercase(),
+            pts,
+            f.rule_id,
+            f.file_path,
+            f.line,
+            msg,
+            fix
+        ));
+    }
+    out
+}
+
 pub fn findings_to_json(findings: &[GuardFinding]) -> String {
+    let summary = compute_risk_summary(findings);
     let mut items = Vec::with_capacity(findings.len());
     for f in findings {
         let savings = match f.estimated_monthly_savings_usd {
             Some(v) => v.to_string(),
             None => "null".to_string(),
         };
+        let pts = finding_points(&f.level);
+        let cat = finding_category(&f.rule_id);
         items.push(format!(
             concat!(
                 "    {{\n",
+                "      \"category\": {},\n",
                 "      \"estimated_monthly_savings_usd\": {},\n",
                 "      \"file_path\": {},\n",
                 "      \"level\": {},\n",
                 "      \"line\": {},\n",
                 "      \"message\": {},\n",
+                "      \"points\": {},\n",
                 "      \"remediation\": {},\n",
                 "      \"rule_id\": {}\n",
                 "    }}"
             ),
+            json_escape(cat),
             savings,
             json_escape(&f.file_path),
             json_escape(&f.level),
             f.line,
             json_escape(&f.message),
+            pts,
             json_escape(&f.remediation),
             json_escape(&f.rule_id),
         ));
     }
+    let cat_entries: Vec<String> = summary
+        .category_breakdown
+        .iter()
+        .map(|(cat, cb)| {
+            format!(
+                "    {}: {{ \"rules_checked\": {}, \"findings\": {}, \"points\": {} }}",
+                json_escape(cat),
+                cb.rules_checked,
+                cb.findings,
+                cb.points
+            )
+        })
+        .collect();
     format!(
-        "{{\n  \"count\": {},\n  \"findings\": [\n{}\n  ]\n}}",
-        findings.len(),
+        "{{\n  \"count\": {},\n  \"risk_score\": {},\n  \"raw_score\": {},\n  \"capped_at_100\": {},\n  \"risk_grade\": {},\n  \"remediation_sla\": {},\n  \"sla_reason\": {},\n  \"active_rules_checked\": {},\n  \"formula\": {},\n  \"category_breakdown\": {{\n{}\n  }},\n  \"findings\": [\n{}\n  ]\n}}",
+        summary.count,
+        summary.risk_score,
+        summary.raw_score,
+        summary.capped_at_100,
+        json_escape(summary.risk_grade),
+        json_escape(summary.remediation_sla),
+        json_escape(&summary.sla_reason),
+        summary.active_rules_checked,
+        json_escape(summary.formula),
+        cat_entries.join(",\n"),
         items.join(",\n")
     )
 }
 
 pub fn findings_to_sarif(findings: &[GuardFinding]) -> String {
-    let rules_json: Vec<String> = RULE_DESCRIPTORS
+    let mut rules_json: Vec<String> = RULE_DESCRIPTORS
         .iter()
         .map(|r| {
             format!(
@@ -1042,11 +1673,27 @@ pub fn findings_to_sarif(findings: &[GuardFinding]) -> String {
             )
         })
         .collect();
+    for gr in GENERATED_RULES {
+        rules_json.push(format!(
+            concat!(
+                "            {{\n",
+                "              \"id\": {},\n",
+                "              \"name\": {},\n",
+                "              \"shortDescription\": {{ \"text\": {} }}\n",
+                "            }}"
+            ),
+            json_escape(gr.id),
+            json_escape(gr.name),
+            json_escape(gr.short_description),
+        ));
+    }
 
     let results_json: Vec<String> = findings
         .iter()
         .map(|f| {
             let msg = format!("{} Remediation: {}", f.message, f.remediation);
+            let pts = finding_points(&f.level);
+            let cat = finding_category(&f.rule_id);
             format!(
                 concat!(
                     "        {{\n",
@@ -1060,7 +1707,8 @@ pub fn findings_to_sarif(findings: &[GuardFinding]) -> String {
                     "                \"region\": {{ \"startLine\": {} }}\n",
                     "              }}\n",
                     "            }}\n",
-                    "          ]\n",
+                    "          ],\n",
+                    "          \"properties\": {{ \"points\": {}, \"category\": {} }}\n",
                     "        }}"
                 ),
                 json_escape(&f.rule_id),
@@ -1068,6 +1716,8 @@ pub fn findings_to_sarif(findings: &[GuardFinding]) -> String {
                 json_escape(&msg),
                 json_escape(&f.file_path),
                 f.line.max(1),
+                pts,
+                json_escape(cat),
             )
         })
         .collect();
@@ -1172,6 +1822,95 @@ mod tests {
         .unwrap();
         let findings = scan_repository(&dir).expect("scan ok");
         assert!(findings.is_empty(), "expected 0 findings, got {findings:?}");
+        let _ = fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn detects_node20_actions_and_exploited_cve_pins_with_risk_summary() {
+        let dir = make_temp_dir("node20_cve");
+        fs::create_dir_all(dir.join(".github/workflows")).unwrap();
+        let old_co = ["actions/checkout", "@v4"].concat();
+        let old_py = ["actions/setup-python", "@v5"].concat();
+        fs::write(
+            dir.join(".github/workflows/deploy.yml"),
+            format!("jobs:\n  d:\n    runs-on: ubuntu-24.04\n    steps:\n      - uses: {old_co}\n      - uses: {old_py}\n"),
+        )
+        .unwrap();
+        fs::write(
+            dir.join("requirements.txt"),
+            format!("{}\n", ["urllib3==", "1.26.4"].concat()),
+        )
+        .unwrap();
+
+        let findings = scan_repository(&dir).expect("scan succeeds");
+        let rules: Vec<&str> = findings.iter().map(|f| f.rule_id.as_str()).collect();
+        assert!(rules.contains(&"SC-CI-002"), "expected SC-CI-002 in {rules:?}");
+        assert!(rules.contains(&"SC-CVE-001"), "expected SC-CVE-001 in {rules:?}");
+
+        let summary = compute_risk_summary(&findings);
+        assert_eq!(summary.risk_score, 45);
+        assert_eq!(summary.risk_grade, "D");
+        assert_eq!(summary.remediation_sla, "Immediate (24h)");
+
+        let json_out = findings_to_json(&findings);
+        assert!(json_out.contains("\"risk_score\": 45"));
+        assert!(json_out.contains("\"remediation_sla\": \"Immediate (24h)\""));
+        let md_out = findings_to_markdown(&findings);
+        assert!(md_out.contains("Risk Score:"));
+        assert!(md_out.contains("SC-CVE-001"));
+        let _ = fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn detects_compiled_ecosystem_rules_and_risk_breakdown() {
+        let dir = make_temp_dir("compiled_800");
+        fs::write(
+            dir.join("requirements.txt"),
+            format!("{}\n{}\n", ["urllib3==", "1.26.6"].concat(), ["cryptography==", "41.0.2"].concat()),
+        )
+        .unwrap();
+        fs::write(
+            dir.join("Dockerfile"),
+            format!("FROM {}\nRUN chmod 777 /app\n", ["python:", "3.7-slim"].concat()),
+        )
+        .unwrap();
+        fs::write(
+            dir.join("deploy.yaml"),
+            "spec:\n  securityContext:\n    privileged: true\n    hostNetwork: true\n",
+        )
+        .unwrap();
+        let oai = ["model=\"", "gpt-4o", "\""].concat();
+        let gho = ["gh", "o_", "AbCdEf0123456789abcd"].concat();
+        fs::write(
+            dir.join("app.py"),
+            format!("m = {oai}\ntok = \"{gho}\"\n"),
+        )
+        .unwrap();
+
+        let findings = scan_repository(&dir).expect("scan compiled rules");
+        let rules: Vec<&str> = findings.iter().map(|f| f.rule_id.as_str()).collect();
+        for prefix in ["SC-ADV-", "SC-EOL-", "SC-IAC-", "SC-MODEL-", "SC-CRED-"] {
+            assert!(
+                rules.iter().any(|r| r.starts_with(prefix)),
+                "missing prefix {prefix} in {rules:?}"
+            );
+        }
+
+        let summary = compute_risk_summary(&findings);
+        assert!(summary.active_rules_checked >= 750, "expected >= 750 active rules, got {}", summary.active_rules_checked);
+        assert!(summary.raw_score >= 100);
+        assert_eq!(summary.risk_score, 100);
+        assert!(summary.capped_at_100);
+        assert_eq!(summary.risk_grade, "F");
+        assert_eq!(summary.remediation_sla, "Immediate (24h)");
+
+        let json_out = findings_to_json(&findings);
+        assert!(json_out.contains("\"raw_score\""));
+        assert!(json_out.contains("\"active_rules_checked\""));
+        assert!(json_out.contains("\"category_breakdown\""));
+        let md_out = findings_to_markdown(&findings);
+        assert!(md_out.contains("### Category Breakdown"));
+        assert!(md_out.contains("| Severity | Points |"));
         let _ = fs::remove_dir_all(&dir);
     }
 }

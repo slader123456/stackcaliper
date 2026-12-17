@@ -1,0 +1,33 @@
+name: "StackCaliper PR Security & Cost Gate"
+
+on:
+  pull_request:
+  push:
+    branches: ["main"]
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  stackcaliper-guard:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Run StackCaliper Guard Action
+        id: guard
+        uses: slader123456/stackcaliper@v1
+        with:
+          target-path: "."
+          output-format: "sarif"
+          sarif-file: "stackcaliper.sarif"
+          fail-on-findings: "true"
+
+      - name: Print Risk Score & SLA
+        if: always()
+        run: |
+          echo "Count: ${{ steps.guard.outputs.findings-count }}"
+          echo "Risk Score: ${{ steps.guard.outputs.risk-score }}/100 (${{ steps.guard.outputs.risk-grade }})"
+          echo "Remediation SLA: ${{ steps.guard.outputs.remediation-sla }}"

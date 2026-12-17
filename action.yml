@@ -1,6 +1,9 @@
 name: "StackCaliper PR Cost, CVE & EOL Guard"
-description: "Scans repositories for retiring billing rails, EOL Python/Node runtimes, edge config traps, retired LLMs, and leaked keys."
+description: "Scans repositories for retiring payment rails, EOL runtimes, edge config traps, exploited package pins, retired AI models, and leaked secrets."
 author: "slader123456"
+branding:
+  icon: "shield"
+  color: "red"
 
 inputs:
   target-path:
@@ -11,6 +14,10 @@ inputs:
     description: "Output format: text, json, or sarif"
     required: false
     default: "text"
+  sarif-file:
+    description: "Optional relative file path inside workspace to write SARIF 2.1.0 output (e.g. stackcaliper.sarif)"
+    required: false
+    default: ""
   fail-on-findings:
     description: "Exit non-zero if any findings are detected"
     required: false
@@ -20,20 +27,40 @@ outputs:
   findings-count:
     description: "Total count of findings detected"
     value: ${{ steps.scan.outputs.count }}
+  risk-score:
+    description: "0-100 risk score across detected vulnerabilities, sunsets, and spend drift"
+    value: ${{ steps.scan.outputs.risk_score }}
+  raw-risk-score:
+    description: "Uncapped sum of per-finding risk points before ceiling at 100"
+    value: ${{ steps.scan.outputs.raw_risk_score }}
+  risk-grade:
+    description: "Risk letter grade (A through F)"
+    value: ${{ steps.scan.outputs.risk_grade }}
+  remediation-sla:
+    description: "Recommended remediation SLA window"
+    value: ${{ steps.scan.outputs.remediation_sla }}
+  active-rules-checked:
+    description: "Total built-in and feed-compiled rules evaluated"
+    value: ${{ steps.scan.outputs.active_rules_checked }}
+  sarif-file:
+    description: "Written SARIF output file path when requested"
+    value: ${{ steps.scan.outputs.sarif_file }}
 
 runs:
   using: "composite"
   steps:
-    - name: Run StackCaliper Rust Guard
+    - name: Run StackCaliper Guard
       id: scan
       shell: bash
       env:
         ACTION_DIR: ${{ github.action_path }}
         INPUT_TARGET_PATH: ${{ inputs.target-path }}
         INPUT_OUTPUT_FORMAT: ${{ inputs.output-format }}
+        INPUT_SARIF_FILE: ${{ inputs.sarif-file }}
         INPUT_FAIL_ON_FINDINGS: ${{ inputs.fail-on-findings }}
       run: |
         set -euo pipefail
+        export PATH="${HOME}/.cargo/bin:/usr/share/rust/.cargo/bin:/usr/local/cargo/bin:${PATH}"
         case "${INPUT_OUTPUT_FORMAT}" in
           text|json|sarif) ;;
           *)
@@ -41,6 +68,14 @@ runs:
             exit 2
             ;;
         esac
+        if [ -n "${INPUT_SARIF_FILE}" ]; then
+          case "${INPUT_SARIF_FILE}" in
+            /*|*..*)
+              echo "::error::Invalid sarif-file '${INPUT_SARIF_FILE}'. Must be a relative path inside the workspace."
+              exit 2
+              ;;
+          esac
+        fi
         TARGET="${INPUT_TARGET_PATH:-.}"
         case "${TARGET}" in
           -*) TARGET="./${TARGET}" ;;
@@ -50,13 +85,37 @@ runs:
           EXTRA_FLAGS+=(--strict)
         fi
         cargo build --release --manifest-path "${ACTION_DIR}/rust-guard/Cargo.toml" --quiet
+        BIN="${ACTION_DIR}/rust-guard/target/release/stackcaliper-guard"
+        SUMMARY_TMP="$(mktemp)"
         set +e
-        OUT="$("${ACTION_DIR}/rust-guard/target/release/stackcaliper-guard" "${TARGET}" --format "${INPUT_OUTPUT_FORMAT}" "${EXTRA_FLAGS[@]}")"
+        OUT="$("${BIN}" "${TARGET}" --format "${INPUT_OUTPUT_FORMAT}" --summary-markdown "${SUMMARY_TMP}" "${EXTRA_FLAGS[@]}")"
         RC=$?
         set -e
         printf '%s\n' "${OUT}"
-        COUNT="$(cargo run --quiet --manifest-path "${ACTION_DIR}/rust-guard/Cargo.toml" -- "${TARGET}" --format json | python3 -c 'import json,sys; print(json.load(sys.stdin).get("count", 0))')"
-        if [ -n "${GITHUB_OUTPUT:-}" ]; then
-          printf 'count=%s\n' "${COUNT}" >> "${GITHUB_OUTPUT}"
+        if [ -n "${INPUT_SARIF_FILE}" ]; then
+          mkdir -p "$(dirname "${INPUT_SARIF_FILE}")"
+          "${BIN}" "${TARGET}" --format sarif > "${INPUT_SARIF_FILE}" || true
         fi
+        JSON_REPORT="$("${BIN}" "${TARGET}" --format json)"
+        python3 - "${JSON_REPORT}" "${GITHUB_OUTPUT:-}" "${INPUT_SARIF_FILE}" <<'PY'
+        import json, sys
+        data = json.loads(sys.argv[1])
+        out_path = sys.argv[2]
+        sarif_path = sys.argv[3]
+        if out_path:
+            with open(out_path, "a", encoding="utf-8") as fh:
+                fh.write(
+                    f"count={data.get('count', 0)}\n"
+                    f"risk_score={data.get('risk_score', 0)}\n"
+                    f"raw_risk_score={data.get('raw_score', 0)}\n"
+                    f"risk_grade={data.get('risk_grade', 'A')}\n"
+                    f"remediation_sla={data.get('remediation_sla', 'Clean (0 findings)')}\n"
+                    f"active_rules_checked={data.get('active_rules_checked', 10)}\n"
+                    f"sarif_file={sarif_path}\n"
+                )
+        PY
+        if [ -n "${GITHUB_STEP_SUMMARY:-}" ] && [ -s "${SUMMARY_TMP}" ]; then
+          cat "${SUMMARY_TMP}" >> "${GITHUB_STEP_SUMMARY}"
+        fi
+        rm -f "${SUMMARY_TMP}"
         exit "${RC}"
