@@ -1,6 +1,6 @@
 //! StackCaliper zero-dependency static repository scanner for PR gates and local CLI checks.
 //!
-//! SCRIPT_VERSION = "1.8.0"
+//! SCRIPT_VERSION = "1.9.0"
 //! ROOT_CAUSE_HISTORY:
 //! - RCH-RUST-GUARD-001: Python-only scanner required Python 3.11+ inside every target CI runner.
 //!   Invariant: Compile a self-contained std-only Rust binary implementing full parity across SC-* rules and SARIF 2.1.0.
@@ -12,6 +12,8 @@
 //!   Invariant: Skip local .env/.dev.vars files only when matched in root .gitignore and absent from .git/index while still scanning tracked/unignored .env and .env.example files.
 //! - RCH-RUST-GUARD-005: SC-CI-002 only flagged checkout/setup-python/setup-node Node-20 pins and missed upload-artifact, download-artifact, cache, codeql-action, and wrangler-action Node-20 tags/SHAs.
 //!   Invariant: Mirror expanded Node-20 tag/SHA detection in 1:1 parity with scanner.py.
+//! - RCH-RUST-GUARD-006: PR Job Summary Markdown lacked status SVG badges, GitHub callout alerts, and diff remediation blocks matching Python Guard.
+//!   Invariant: Emit identical status badges, [!TIP]/[!WARNING]/[!CAUTION] callouts, breakdown tables, and diff remediation blocks cleanly.
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::fmt;
@@ -19,7 +21,7 @@ use std::fs;
 use std::io;
 use std::path::{Path, PathBuf};
 
-pub const SCRIPT_VERSION: &str = "1.8.0";
+pub const SCRIPT_VERSION: &str = "1.9.0";
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct GuardFinding {
@@ -1547,8 +1549,42 @@ pub fn compute_risk_summary(findings: &[GuardFinding]) -> RiskSummary {
 pub fn findings_to_markdown(findings: &[GuardFinding]) -> String {
     let summary = compute_risk_summary(findings);
     let cap_label = if summary.capped_at_100 { "capped at 100" } else { "uncapped" };
+    let badge_col = if findings.is_empty() {
+        "1B6B52"
+    } else if summary.error_count > 0 {
+        "C84630"
+    } else {
+        "B07D2B"
+    };
+    let status_lbl = if findings.is_empty() {
+        "PASS".to_string()
+    } else if summary.error_count > 0 {
+        format!("CRITICAL%20{}%2F100", summary.risk_score)
+    } else {
+        format!("WARN%20{}%2F100", summary.risk_score)
+    };
+    let badge_md = format!(
+        "[![StackCaliper Guard](https://stackcaliper.ca/badges/guard-protected.svg)](https://stackcaliper.ca/docs/) ![Risk Score {}/100](https://img.shields.io/badge/StackCaliper_Risk-{}-{})",
+        summary.risk_score, status_lbl, badge_col
+    );
+    let callout = if findings.is_empty() {
+        format!(
+            "> [!TIP]\n> **PASS (Risk Score 0/100 | Grade {}):** Checked {} rules with zero security, CVE, EOL, or cost-drift issues.",
+            summary.risk_grade, summary.active_rules_checked
+        )
+    } else if summary.error_count > 0 {
+        format!(
+            "> [!CAUTION]\n> **ACTION REQUIRED (Risk Score {}/100 | Grade {}):** {} error(s) and {} warning(s) flagged. SLA: **{}**.",
+            summary.risk_score, summary.risk_grade, summary.error_count, summary.warning_count, summary.remediation_sla
+        )
+    } else {
+        format!(
+            "> [!WARNING]\n> **REVIEW ADVISED (Risk Score {}/100 | Grade {}):** {} warning/note finding(s) flagged. SLA: **{}**.",
+            summary.risk_score, summary.risk_grade, summary.count, summary.remediation_sla
+        )
+    };
     let mut out = format!(
-        "## StackCaliper Guard Risk Report\n\n- **Risk Score:** `{}/100` (Raw: `{}` pts, {}; Grade **{}**)\n- **Score Formula:** `{}` (`{} error x 25 + {} warning x 10 + {} info x 3`)\n- **Active Rules Checked:** `{}` rules across 5 categories\n- **Remediation SLA:** `{}` - {}\n\n### Category Breakdown\n\n| Category | Rules Checked | Findings | Points |\n| :--- | ---: | ---: | ---: |\n",
+        "## StackCaliper Guard Risk Report\n\n{badge_md}\n\n{callout}\n\n- **Risk Score:** `{}/100` (Raw: `{}` pts, {}; Grade **{}**)\n- **Score Formula:** `{}` (`{} error x 25 + {} warning x 10 + {} info x 3`)\n- **Active Rules Checked:** `{}` rules across 5 categories ([Docs](https://stackcaliper.ca/docs/))\n- **Remediation SLA:** `{}` - {}\n\n### Category Breakdown\n\n| Category | Rules Checked | Findings | Points |\n| :--- | ---: | ---: | ---: |\n",
         summary.risk_score,
         summary.raw_score,
         cap_label,
@@ -1575,10 +1611,16 @@ pub fn findings_to_markdown(findings: &[GuardFinding]) -> String {
     out.push_str("### Findings & Per-Finding Points\n\n| Severity | Points | Rule | Location | Summary | Recommended Fix |\n| :--- | ---: | :--- | :--- | :--- | :--- |\n");
     for f in findings {
         let pts = finding_points(&f.level);
+        let sev_tag = match f.level.as_str() {
+            "error" => "[CRITICAL]",
+            "warning" => "[WARN]",
+            _ => "[INFO]",
+        };
         let msg = f.message.replace('|', "\\|").replace('\n', " ");
         let fix = f.remediation.replace('|', "\\|").replace('\n', " ");
         out.push_str(&format!(
-            "| `{}` | +{} | `{}` | `{}:{}` | {} | {} |\n",
+            "| `{} {}` | +{} | `{}` | `{}:{}` | {} | {} |\n",
+            sev_tag,
             f.level.to_ascii_uppercase(),
             pts,
             f.rule_id,
@@ -1588,6 +1630,18 @@ pub fn findings_to_markdown(findings: &[GuardFinding]) -> String {
             fix
         ));
     }
+    out.push_str("\n### Remediation Diff Guide\n\n```diff\n");
+    for f in findings.iter().take(8) {
+        out.push_str(&format!(
+            "- [{}] {}:{}: {}\n+ Fix: {}\n",
+            f.rule_id,
+            f.file_path,
+            f.line,
+            f.message.replace('\n', " "),
+            f.remediation.replace('\n', " ")
+        ));
+    }
+    out.push_str("```\n");
     out
 }
 

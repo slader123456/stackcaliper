@@ -22,7 +22,10 @@ curl -s "${AUTH_HDR[@]}" -X POST "${BASE_URL}/mcp" \
   -H "Content-Type: application/json" \
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' | python3 -m json.tool
 
-echo "5) Download light + dark A3 SVG plate and live JSON workflow payload"
-curl -s "${BASE_URL}/api/v1/foundry/render?preset=ai-coding-pareto-frontier&theme=instrument&currency=CAD" > pareto.svg
+echo "5) Download authenticated light + dark A3 SVG plate and live JSON workflow payload"
+curl -s "${AUTH_HDR[@]}" "${BASE_URL}/api/v1/foundry/render?preset=ai-coding-pareto-frontier&theme=instrument&currency=CAD" > pareto.svg
 echo "Saved pareto.svg ($(wc -c < pareto.svg) bytes)"
 curl -s "${AUTH_HDR[@]}" "${BASE_URL}/api/v1/foundry/render?preset=ai-coding-pareto-frontier&format=json&currency=CAD" | python3 -m json.tool
+
+echo "6) Enterprise Cloud Tenant Auditor (read-only Azure/AWS/GCP/OCI SKU manifest; rejects secrets)"
+curl -s "${AUTH_HDR[@]}" -X POST "${BASE_URL}/api/v1/tenant/audit"   -H "Content-Type: application/json"   -d '{"provider":"azure","currency":"CAD","resources":[{"sku":"Azure Cobalt 100 ARM64 D4ps v6","monthly_spend_usd":280}]}' | python3 -m json.tool

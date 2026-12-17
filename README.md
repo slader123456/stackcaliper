@@ -1,4 +1,4 @@
-# StackCaliper CLI, GitHub Action, API & Remote MCP (v1.12.0)
+# StackCaliper CLI, GitHub Action, API & Remote MCP (v1.13.0)
 
 [![Best Coding Model](https://stackcaliper.ca/api/v1/badges/best-coding.svg)](https://stackcaliper.ca/pricing-radar/)
 [![Best Reasoning Model](https://stackcaliper.ca/api/v1/badges/best-reasoning.svg)](https://stackcaliper.ca/pricing-radar/)
@@ -11,7 +11,7 @@
 [![Best Value Model](https://stackcaliper.ca/api/v1/badges/best-value-model.svg)](https://stackcaliper.ca/pricing-radar/)
 [![Dedup Feed Coverage](https://stackcaliper.ca/api/v1/badges/dedup-feed-coverage.svg)](https://stackcaliper.ca/)
 
-**StackCaliper** tracks 2,100+ deduplicated AI model benchmarks (Coding, Writing, Reasoning), cloud compute/GPU/storage SKUs, software End-of-Life dates, and actively exploited CVEs across 277 curated official feeds (CISA KEV, OSV, NVD, FIRST EPSS, 25+ cloud & AI vendors) with 1600 A3 SVG/JSON technical charts, Shared Team Workspaces, and PR Risk Score gates in CI across 800+ rules via `stackcaliper-guard`.
+**StackCaliper** tracks 2,100+ deduplicated AI model benchmarks (Coding, Writing, Reasoning), cloud compute/GPU/storage SKUs, software End-of-Life dates, and actively exploited CVEs across 714 curated official feeds (CISA KEV, OSV, NVD, FIRST EPSS, 25+ cloud & AI vendors) with 1684 A3 SVG/JSON technical charts, Shared Team Workspaces, and PR Risk Score gates in CI across 800+ rules via `stackcaliper-guard`.
 
 > **Start with the Full Documentation Wiki:** [Read all 12 Step-by-Step Guides on GitHub Wiki](https://github.com/slader123456/stackcaliper/wiki)
 
@@ -34,8 +34,8 @@ jobs:
   guard:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: slader123456/stackcaliper@v1
+      - uses: actions/checkout@main
+      - uses: slader123456/stackcaliper@latest
         id: guard
         with:
           target-path: "."
@@ -45,7 +45,7 @@ jobs:
 
 Outputs emitted by the Action: `findings-count`, `risk-score`, `raw-risk-score`, `risk-grade`, `remediation-sla`, `active-rules-checked`, plus an automatic Markdown PR Category Breakdown & per-finding Points table in the GitHub Job Summary.
 
-Pin evergreen floating tags (`@v1` or `@latest`) for automatic rule/scanner updates, `@main` for head builds, or an immutable `vX.Y.Z` tag / commit SHA for locked releases.
+Pin evergreen floating tags (`@latest`, `@main`, or `@v1`) to receive automated rule and scanner updates without changing workflows, or pin an immutable `vX.Y.Z` tag / commit SHA for strict locked builds.
 
 ## 2. Clone & Run Locally (`stackcaliper-guard`)
 

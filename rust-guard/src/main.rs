@@ -1,5 +1,6 @@
 use std::env;
 use std::fs;
+use std::io::IsTerminal;
 use std::path::PathBuf;
 use std::process;
 
@@ -99,9 +100,18 @@ fn main() {
         "sarif" => println!("{}", findings_to_sarif(&findings)),
         "json" => println!("{}", findings_to_json(&findings)),
         _ => {
+            let in_gha = env::var("GITHUB_ACTIONS").ok().as_deref() == Some("true");
+            let use_color = std::io::stdout().is_terminal()
+                || in_gha
+                || env::var("FORCE_COLOR").ok().as_deref() == Some("1");
+            let (c_red, c_yel, c_grn, c_rst) = if use_color {
+                ("\x1b[31;1m", "\x1b[33;1m", "\x1b[32;1m", "\x1b[0m")
+            } else {
+                ("", "", "", "")
+            };
             if findings.is_empty() {
                 println!(
-                    "[PASS] StackCaliper Guard checked {} rules and found 0 issues. Risk Score: {}/100 (Raw: {}, Grade {}) | SLA: {}",
+                    "{c_grn}[PASS]{c_rst} StackCaliper Guard checked {} rules and found 0 issues. Risk Score: {}/100 (Raw: {}, Grade {}) | SLA: {}",
                     summary.active_rules_checked,
                     summary.risk_score,
                     summary.raw_score,
@@ -111,8 +121,9 @@ fn main() {
             } else {
                 for f in &findings {
                     let pts = finding_points(&f.level);
+                    let col = if f.level == "error" { c_red } else { c_yel };
                     println!(
-                        "[{} +{}pts] {}:{} ({}) {} | Fix: {}",
+                        "{col}[{} +{}pts]{c_rst} {}:{} ({}) {} | Fix: {}",
                         f.level.to_ascii_uppercase(),
                         pts,
                         f.file_path,
@@ -121,9 +132,22 @@ fn main() {
                         f.message,
                         f.remediation
                     );
+                    if in_gha {
+                        let kind = if f.level == "error" { "error" } else { "warning" };
+                        println!(
+                            "::{kind} file={},line={},title={} (+{}pts)::{} | Fix: {}",
+                            f.file_path,
+                            f.line.max(1),
+                            f.rule_id,
+                            pts,
+                            f.message.replace('\n', " "),
+                            f.remediation.replace('\n', " ")
+                        );
+                    }
                 }
+                let s_col = if summary.error_count > 0 { c_red } else { c_yel };
                 println!(
-                    "Summary: {} findings across {} rules | Risk Score: {}/100 (Raw: {}, Grade {}) | Formula: {} | Remediation SLA: {}",
+                    "{s_col}Summary:{c_rst} {} findings across {} rules | Risk Score: {}/100 (Raw: {}, Grade {}) | Formula: {} | Remediation SLA: {}",
                     summary.count,
                     summary.active_rules_checked,
                     summary.risk_score,

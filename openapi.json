@@ -1,8 +1,8 @@
 {
   "info": {
-    "description": "Priority-ordered AI coding/writing/reasoning benchmarks, pricing diffs, NVD/CISA CVEs, runtime EOL dates, live ISO currency conversion (CAD default), 12-language localization, Remote MCP tools, Shared Team Workspaces, multi-key vaults, filtered alert webhooks, universal attribute queries, and 1600 A3 SVG & JSON technical charts.",
+    "description": "Priority-ordered AI coding/writing/reasoning benchmarks, pricing diffs, NVD/CISA CVEs, runtime EOL dates, live ISO currency conversion (CAD default), 12-language localization, Remote MCP tools, Shared Team Workspaces, multi-key vaults, filtered alert webhooks, universal attribute queries, and 1684 A3 SVG & JSON technical charts.",
     "title": "StackCaliper AI Benchmarks, Pricing Diff, CVE & Vector Plate API",
-    "version": "1.8.0"
+    "version": "1.9.0"
   },
   "openapi": "3.1.0",
   "paths": {
@@ -2610,7 +2610,91 @@
                 "finops-zero-egress-vendor-share",
                 "finops-zero-egress-cat-mix",
                 "finops-zero-egress-arch-flow",
-                "finops-arm-compute-entry-rates"
+                "finops-arm-compute-entry-rates",
+                "azure-only-coding-pareto",
+                "azure-only-reasoning-frontier",
+                "azure-only-task-bars",
+                "azure-only-monthly-spend",
+                "azure-only-throughput-tps",
+                "azure-only-cve-quadrant",
+                "azure-only-cvss-queue",
+                "azure-only-epss-odds",
+                "azure-only-eco-breakdown",
+                "azure-only-sec-topology",
+                "azure-only-sunset-horizon",
+                "azure-only-urgency-bars",
+                "azure-only-layer-mix",
+                "azure-only-sev-mix",
+                "azure-only-eol-velocity",
+                "azure-only-unit-rates",
+                "azure-only-monthly-tco",
+                "azure-only-sku-category-mix",
+                "azure-only-price-velocity",
+                "azure-only-arch-flow",
+                "aws-only-coding-pareto",
+                "aws-only-reasoning-frontier",
+                "aws-only-task-bars",
+                "aws-only-monthly-spend",
+                "aws-only-throughput-tps",
+                "aws-only-cve-quadrant",
+                "aws-only-cvss-queue",
+                "aws-only-epss-odds",
+                "aws-only-eco-breakdown",
+                "aws-only-sec-topology",
+                "aws-only-sunset-horizon",
+                "aws-only-urgency-bars",
+                "aws-only-layer-mix",
+                "aws-only-sev-mix",
+                "aws-only-eol-velocity",
+                "aws-only-unit-rates",
+                "aws-only-monthly-tco",
+                "aws-only-sku-category-mix",
+                "aws-only-price-velocity",
+                "aws-only-arch-flow",
+                "gcp-only-coding-pareto",
+                "gcp-only-reasoning-frontier",
+                "gcp-only-task-bars",
+                "gcp-only-monthly-spend",
+                "gcp-only-throughput-tps",
+                "gcp-only-cve-quadrant",
+                "gcp-only-cvss-queue",
+                "gcp-only-epss-odds",
+                "gcp-only-eco-breakdown",
+                "gcp-only-sec-topology",
+                "gcp-only-sunset-horizon",
+                "gcp-only-urgency-bars",
+                "gcp-only-layer-mix",
+                "gcp-only-sev-mix",
+                "gcp-only-eol-velocity",
+                "gcp-only-unit-rates",
+                "gcp-only-monthly-tco",
+                "gcp-only-sku-category-mix",
+                "gcp-only-price-velocity",
+                "gcp-only-arch-flow",
+                "oci-only-coding-pareto",
+                "oci-only-reasoning-frontier",
+                "oci-only-task-bars",
+                "oci-only-monthly-spend",
+                "oci-only-throughput-tps",
+                "oci-only-cve-quadrant",
+                "oci-only-cvss-queue",
+                "oci-only-epss-odds",
+                "oci-only-eco-breakdown",
+                "oci-only-sec-topology",
+                "oci-only-sunset-horizon",
+                "oci-only-urgency-bars",
+                "oci-only-layer-mix",
+                "oci-only-sev-mix",
+                "oci-only-eol-velocity",
+                "oci-only-unit-rates",
+                "oci-only-monthly-tco",
+                "oci-only-sku-category-mix",
+                "oci-only-price-velocity",
+                "oci-only-arch-flow",
+                "auto-b1-google-task-value",
+                "auto-b1-pypi-cve-radar",
+                "auto-b1-horizon-2026-2027-sunsets",
+                "auto-b1-aws-unit-rates"
               ],
               "type": "string"
             }
@@ -2677,7 +2761,7 @@
             "description": "Pro subscription required for non-sample preset"
           }
         },
-        "summary": "Render A3 SVG technical plates or live JSON workflow payloads (8 free samples public; all 1600 presets / 3200 SVGs require Pro, Enterprise, or Custom API credentials)"
+        "summary": "Render A3 SVG technical plates or live JSON workflow payloads (8 free samples public; all 1684 presets / 3368 SVGs require Pro, Enterprise, or Custom API credentials)"
       }
     },
     "/api/v1/health": {
@@ -2718,6 +2802,22 @@
           }
         },
         "summary": "Public dynamic banner, pricing, currency, and language defaults"
+      }
+    },
+    "/api/v1/tenant/audit": {
+      "post": {
+        "responses": {
+          "200": {
+            "description": "Cost optimization, EOL, and CVE audit report"
+          },
+          "400": {
+            "description": "Invalid manifest or rejected raw credentials"
+          },
+          "403": {
+            "description": "Enterprise or Custom tier required"
+          }
+        },
+        "summary": "Enterprise Cloud Tenant Cost & Risk Auditor (Azure, AWS, GCP, OCI read-only SKU/runtime/package manifest)"
       }
     },
     "/api/v1/webhooks/billing": {

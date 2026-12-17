@@ -87,6 +87,7 @@ runs:
         cargo build --release --manifest-path "${ACTION_DIR}/rust-guard/Cargo.toml" --quiet
         BIN="${ACTION_DIR}/rust-guard/target/release/stackcaliper-guard"
         SUMMARY_TMP="$(mktemp)"
+        printf '\033[1;36m==> StackCaliper PR Cost, CVE & EOL Guard (Risk Score + Annotations)\033[0m\n'
         set +e
         OUT="$("${BIN}" "${TARGET}" --format "${INPUT_OUTPUT_FORMAT}" --summary-markdown "${SUMMARY_TMP}" "${EXTRA_FLAGS[@]}")"
         RC=$?
