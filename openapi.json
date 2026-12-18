@@ -1,6 +1,16 @@
 {
+  "components": {
+    "securitySchemes": {
+      "BearerAuth": {
+        "bearerFormat": "sc_live_*",
+        "description": "Pass Authorization: Bearer sc_live_... minted in /account/.",
+        "scheme": "bearer",
+        "type": "http"
+      }
+    }
+  },
   "info": {
-    "description": "Priority-ordered AI coding/writing/reasoning benchmarks, pricing diffs, NVD/CISA CVEs, runtime EOL dates, live ISO currency conversion (CAD default), 12-language localization, Remote MCP tools, Shared Team Workspaces, multi-key vaults, filtered alert webhooks, universal attribute queries, and 1684 A3 SVG & JSON technical charts.",
+    "description": "Priority-ordered AI coding/writing/reasoning benchmarks, pricing diffs, NVD/CISA CVEs, runtime EOL dates, live ISO currency conversion (CAD default), 12-language localization, Remote MCP tools, Shared Team Workspaces, multi-key vaults, filtered alert webhooks, universal attribute queries, and 1812 A3 SVG & JSON technical charts.",
     "title": "StackCaliper AI Benchmarks, Pricing Diff, CVE & Vector Plate API",
     "version": "1.9.0"
   },
@@ -136,6 +146,16 @@
         "summary": "Invite teammate to Shared Team Workspace (Standard 3, Pro 5, Enterprise 15, Custom seats)"
       }
     },
+    "/api/v1/account/team/invite-info": {
+      "get": {
+        "responses": {
+          "200": {
+            "description": "Invite metadata"
+          }
+        },
+        "summary": "Inspect workspace invite metadata prior to account sign-in"
+      }
+    },
     "/api/v1/account/team/leave": {
       "post": {
         "responses": {
@@ -144,6 +164,46 @@
           }
         },
         "summary": "Leave Shared Team Workspace and revert to individual plan"
+      }
+    },
+    "/api/v1/account/team/limits": {
+      "post": {
+        "responses": {
+          "200": {
+            "description": "Member limits updated"
+          }
+        },
+        "summary": "Set per-member RPM, key count, daily quota, or charts access cap inside owner plan bounds"
+      }
+    },
+    "/api/v1/account/team/org/claim": {
+      "post": {
+        "responses": {
+          "200": {
+            "description": "Claim initiated"
+          }
+        },
+        "summary": "Claim corporate Organization Name and domain verification challenge"
+      }
+    },
+    "/api/v1/account/team/org/remove": {
+      "post": {
+        "responses": {
+          "200": {
+            "description": "Organization removed"
+          }
+        },
+        "summary": "Remove Organization association and release verified domain claim (owner 2-step confirmation)"
+      }
+    },
+    "/api/v1/account/team/org/verify": {
+      "post": {
+        "responses": {
+          "200": {
+            "description": "Organization verified"
+          }
+        },
+        "summary": "Complete Organization domain ownership verification via email code or DNS TXT"
       }
     },
     "/api/v1/account/team/remove": {
@@ -381,9 +441,17 @@
         "responses": {
           "200": {
             "description": "Advisories"
+          },
+          "401": {
+            "description": "API key or session required"
           }
         },
-        "summary": "Runtime EOL sunsets and NVD/OSV/KEV CVEs with EPSS probabilities and ecosystem/severity filters"
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Runtime EOL sunsets and NVD/OSV/KEV CVEs (Bearer sc_live_* required; Sandbox capped to 15 preview rows)"
       }
     },
     "/api/v1/auth/forgot-password": {
@@ -528,9 +596,17 @@
         "responses": {
           "200": {
             "description": "Ranked recommendations"
+          },
+          "401": {
+            "description": "API key or session required"
           }
         },
-        "summary": "Rank best AI models by task (coding, writing, reasoning, value, cheap) against baseline SKU in CAD or any supported currency"
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Rank best AI models by task against baseline SKU in CAD or any supported currency (Bearer sc_live_* required)"
       }
     },
     "/api/v1/catalog": {
@@ -758,9 +834,17 @@
         "responses": {
           "200": {
             "description": "Catalog records list"
+          },
+          "401": {
+            "description": "API key or session required"
           }
         },
-        "summary": "Flexible multi-field filtered catalog (15-row preview unauthenticated; 100% + remediation docs authenticated)"
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Filtered AI, cloud, CVE, and EOL catalog (Bearer sc_live_* required; Sandbox shows top 15 preview, Standard+ unlocks 100% + remediation links)"
       }
     },
     "/api/v1/currencies": {
@@ -998,9 +1082,17 @@
         "responses": {
           "200": {
             "description": "Diff list"
+          },
+          "401": {
+            "description": "API key or session required"
           }
         },
-        "summary": "Priority-ordered verified pricing, benchmark, EOL, and CVE diffs with full multi-field filters"
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Priority-ordered pricing, benchmark, EOL, and CVE diffs (Bearer sc_live_* required; Sandbox capped to 15 preview rows)"
       }
     },
     "/api/v1/foundry/render": {
@@ -2613,81 +2705,209 @@
                 "finops-arm-compute-entry-rates",
                 "azure-only-coding-pareto",
                 "azure-only-reasoning-frontier",
+                "azure-only-writing-pareto",
+                "azure-only-value-pareto",
                 "azure-only-task-bars",
                 "azure-only-monthly-spend",
+                "azure-only-agent-spend",
                 "azure-only-throughput-tps",
+                "azure-only-coding-bars",
+                "azure-only-writing-bars",
+                "azure-only-reasoning-bars",
+                "azure-only-value-bars",
+                "azure-only-input-rate-contour",
                 "azure-only-cve-quadrant",
+                "azure-only-cloud-cve-quadrant",
+                "azure-only-sec-horizon-2026",
                 "azure-only-cvss-queue",
+                "azure-only-cloud-cvss-queue",
                 "azure-only-epss-odds",
+                "azure-only-cloud-epss-odds",
                 "azure-only-eco-breakdown",
+                "azure-only-sev-breakdown",
+                "azure-only-provider-breakdown",
+                "azure-only-cat-breakdown",
                 "azure-only-sec-topology",
+                "azure-only-sec-dedup-topology",
                 "azure-only-sunset-horizon",
+                "azure-only-k8s-sunset-timeline",
+                "azure-only-horizon-2026-timeline",
                 "azure-only-urgency-bars",
+                "azure-only-k8s-urgency-bars",
+                "azure-only-horizon-2026-bars",
                 "azure-only-layer-mix",
                 "azure-only-sev-mix",
+                "azure-only-status-mix",
+                "azure-only-provider-mix",
                 "azure-only-eol-velocity",
+                "azure-only-eol-ci-topology",
+                "azure-only-eol-api-topology",
                 "azure-only-unit-rates",
                 "azure-only-monthly-tco",
+                "azure-only-vms-hourly",
+                "azure-only-gpus-hourly",
+                "azure-only-object-storage",
+                "azure-only-block-disks",
+                "azure-only-kubernetes-clusters",
+                "azure-only-managed-databases",
+                "azure-only-managed-cache",
+                "azure-only-serverless-functions",
                 "azure-only-sku-category-mix",
                 "azure-only-price-velocity",
                 "azure-only-arch-flow",
                 "aws-only-coding-pareto",
                 "aws-only-reasoning-frontier",
+                "aws-only-writing-pareto",
+                "aws-only-value-pareto",
                 "aws-only-task-bars",
                 "aws-only-monthly-spend",
+                "aws-only-agent-spend",
                 "aws-only-throughput-tps",
+                "aws-only-coding-bars",
+                "aws-only-writing-bars",
+                "aws-only-reasoning-bars",
+                "aws-only-value-bars",
+                "aws-only-input-rate-contour",
                 "aws-only-cve-quadrant",
+                "aws-only-cloud-cve-quadrant",
+                "aws-only-sec-horizon-2026",
                 "aws-only-cvss-queue",
+                "aws-only-cloud-cvss-queue",
                 "aws-only-epss-odds",
+                "aws-only-cloud-epss-odds",
                 "aws-only-eco-breakdown",
+                "aws-only-sev-breakdown",
+                "aws-only-provider-breakdown",
+                "aws-only-cat-breakdown",
                 "aws-only-sec-topology",
+                "aws-only-sec-dedup-topology",
                 "aws-only-sunset-horizon",
+                "aws-only-k8s-sunset-timeline",
+                "aws-only-horizon-2026-timeline",
                 "aws-only-urgency-bars",
+                "aws-only-k8s-urgency-bars",
+                "aws-only-horizon-2026-bars",
                 "aws-only-layer-mix",
                 "aws-only-sev-mix",
+                "aws-only-status-mix",
+                "aws-only-provider-mix",
                 "aws-only-eol-velocity",
+                "aws-only-eol-ci-topology",
+                "aws-only-eol-api-topology",
                 "aws-only-unit-rates",
                 "aws-only-monthly-tco",
+                "aws-only-vms-hourly",
+                "aws-only-gpus-hourly",
+                "aws-only-object-storage",
+                "aws-only-block-disks",
+                "aws-only-kubernetes-clusters",
+                "aws-only-managed-databases",
+                "aws-only-managed-cache",
+                "aws-only-serverless-functions",
                 "aws-only-sku-category-mix",
                 "aws-only-price-velocity",
                 "aws-only-arch-flow",
                 "gcp-only-coding-pareto",
                 "gcp-only-reasoning-frontier",
+                "gcp-only-writing-pareto",
+                "gcp-only-value-pareto",
                 "gcp-only-task-bars",
                 "gcp-only-monthly-spend",
+                "gcp-only-agent-spend",
                 "gcp-only-throughput-tps",
+                "gcp-only-coding-bars",
+                "gcp-only-writing-bars",
+                "gcp-only-reasoning-bars",
+                "gcp-only-value-bars",
+                "gcp-only-input-rate-contour",
                 "gcp-only-cve-quadrant",
+                "gcp-only-cloud-cve-quadrant",
+                "gcp-only-sec-horizon-2026",
                 "gcp-only-cvss-queue",
+                "gcp-only-cloud-cvss-queue",
                 "gcp-only-epss-odds",
+                "gcp-only-cloud-epss-odds",
                 "gcp-only-eco-breakdown",
+                "gcp-only-sev-breakdown",
+                "gcp-only-provider-breakdown",
+                "gcp-only-cat-breakdown",
                 "gcp-only-sec-topology",
+                "gcp-only-sec-dedup-topology",
                 "gcp-only-sunset-horizon",
+                "gcp-only-k8s-sunset-timeline",
+                "gcp-only-horizon-2026-timeline",
                 "gcp-only-urgency-bars",
+                "gcp-only-k8s-urgency-bars",
+                "gcp-only-horizon-2026-bars",
                 "gcp-only-layer-mix",
                 "gcp-only-sev-mix",
+                "gcp-only-status-mix",
+                "gcp-only-provider-mix",
                 "gcp-only-eol-velocity",
+                "gcp-only-eol-ci-topology",
+                "gcp-only-eol-api-topology",
                 "gcp-only-unit-rates",
                 "gcp-only-monthly-tco",
+                "gcp-only-vms-hourly",
+                "gcp-only-gpus-hourly",
+                "gcp-only-object-storage",
+                "gcp-only-block-disks",
+                "gcp-only-kubernetes-clusters",
+                "gcp-only-managed-databases",
+                "gcp-only-managed-cache",
+                "gcp-only-serverless-functions",
                 "gcp-only-sku-category-mix",
                 "gcp-only-price-velocity",
                 "gcp-only-arch-flow",
                 "oci-only-coding-pareto",
                 "oci-only-reasoning-frontier",
+                "oci-only-writing-pareto",
+                "oci-only-value-pareto",
                 "oci-only-task-bars",
                 "oci-only-monthly-spend",
+                "oci-only-agent-spend",
                 "oci-only-throughput-tps",
+                "oci-only-coding-bars",
+                "oci-only-writing-bars",
+                "oci-only-reasoning-bars",
+                "oci-only-value-bars",
+                "oci-only-input-rate-contour",
                 "oci-only-cve-quadrant",
+                "oci-only-cloud-cve-quadrant",
+                "oci-only-sec-horizon-2026",
                 "oci-only-cvss-queue",
+                "oci-only-cloud-cvss-queue",
                 "oci-only-epss-odds",
+                "oci-only-cloud-epss-odds",
                 "oci-only-eco-breakdown",
+                "oci-only-sev-breakdown",
+                "oci-only-provider-breakdown",
+                "oci-only-cat-breakdown",
                 "oci-only-sec-topology",
+                "oci-only-sec-dedup-topology",
                 "oci-only-sunset-horizon",
+                "oci-only-k8s-sunset-timeline",
+                "oci-only-horizon-2026-timeline",
                 "oci-only-urgency-bars",
+                "oci-only-k8s-urgency-bars",
+                "oci-only-horizon-2026-bars",
                 "oci-only-layer-mix",
                 "oci-only-sev-mix",
+                "oci-only-status-mix",
+                "oci-only-provider-mix",
                 "oci-only-eol-velocity",
+                "oci-only-eol-ci-topology",
+                "oci-only-eol-api-topology",
                 "oci-only-unit-rates",
                 "oci-only-monthly-tco",
+                "oci-only-vms-hourly",
+                "oci-only-gpus-hourly",
+                "oci-only-object-storage",
+                "oci-only-block-disks",
+                "oci-only-kubernetes-clusters",
+                "oci-only-managed-databases",
+                "oci-only-managed-cache",
+                "oci-only-serverless-functions",
                 "oci-only-sku-category-mix",
                 "oci-only-price-velocity",
                 "oci-only-arch-flow",
@@ -2747,6 +2967,28 @@
           },
           {
             "in": "query",
+            "name": "lang",
+            "schema": {
+              "default": "en",
+              "enum": [
+                "en",
+                "fr",
+                "es",
+                "de",
+                "pt",
+                "it",
+                "nl",
+                "ja",
+                "ko",
+                "zh",
+                "hi",
+                "ar"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
             "name": "title",
             "schema": {
               "type": "string"
@@ -2757,11 +2999,19 @@
           "200": {
             "description": "SVG 1.1 plate or JSON series"
           },
+          "401": {
+            "description": "API key or session required"
+          },
           "403": {
             "description": "Pro subscription required for non-sample preset"
           }
         },
-        "summary": "Render A3 SVG technical plates or live JSON workflow payloads (8 free samples public; all 1684 presets / 3368 SVGs require Pro, Enterprise, or Custom API credentials)"
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Render A3 SVG technical plates or live JSON workflow payloads (Bearer sc_live_* required; Sandbox includes 8 samples, all 1812 presets / 3624 SVGs require Pro, Enterprise, or Custom API credentials)"
       }
     },
     "/api/v1/health": {
@@ -2789,9 +3039,17 @@
         "responses": {
           "200": {
             "description": "Sorted SKU estimates"
+          },
+          "401": {
+            "description": "API key or session required"
           }
         },
-        "summary": "Compare monthly spend across AI token SKUs in chosen currency (CAD default)"
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Compare monthly spend across AI token SKUs in chosen currency (Bearer sc_live_* required)"
       }
     },
     "/api/v1/site-config": {
@@ -2813,11 +3071,19 @@
           "400": {
             "description": "Invalid manifest or rejected raw credentials"
           },
+          "401": {
+            "description": "API key or session required"
+          },
           "403": {
             "description": "Enterprise or Custom tier required"
           }
         },
-        "summary": "Enterprise Cloud Tenant Cost & Risk Auditor (Azure, AWS, GCP, OCI read-only SKU/runtime/package manifest)"
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Enterprise Cloud Tenant Cost & Risk Auditor (Bearer sc_live_* required; Azure, AWS, GCP, OCI read-only SKU/runtime/package manifest)"
       }
     },
     "/api/v1/webhooks/billing": {
@@ -2847,7 +3113,12 @@
             "description": "JSON-RPC 2.0"
           }
         },
-        "summary": "Remote MCP JSON-RPC 2.0 server with 5 multi-currency and multi-language tools"
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "summary": "Remote MCP JSON-RPC 2.0 server with 5 multi-currency and multi-language tools (Bearer sc_live_* required for tool calls)"
       }
     }
   },

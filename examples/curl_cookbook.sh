@@ -3,13 +3,11 @@
 set -euo pipefail
 
 BASE_URL="${STACKCALIPER_URL:-https://stackcaliper.ca}"
-AUTH_HDR=()
-if [ -n "${STACKCALIPER_API_KEY:-}" ]; then
-  AUTH_HDR=(-H "Authorization: Bearer ${STACKCALIPER_API_KEY}")
-fi
-
-echo "1) Health check"
+echo "1) Health check (public availability)"
 curl -s "${BASE_URL}/api/v1/health" | python3 -m json.tool
+
+: "${STACKCALIPER_API_KEY:?Export STACKCALIPER_API_KEY=sc_live_... from https://stackcaliper.ca/account/}"
+AUTH_HDR=(-H "Authorization: Bearer ${STACKCALIPER_API_KEY}")
 
 echo "2) Coding model recommender in CAD comparing against gpt-4o"
 curl -s "${AUTH_HDR[@]}" "${BASE_URL}/api/v1/benchmarks/recommend?task=coding&input_millions=25&output_millions=5&currency=CAD&lang=en&current_sku=gpt-4o" | python3 -m json.tool

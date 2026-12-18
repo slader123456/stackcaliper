@@ -39,7 +39,7 @@ jobs:
           fi
           python3 -m json.tool openapi.json > /dev/null
           python3 -m py_compile examples/python_client.py
-          bash -n examples/curl_cookbook.sh
+          bash -n examples/curl_cookbook.sh examples/action_test_clean_baseline.sh examples/action_test_full_spectrum_triggers.sh
 
       - name: Run StackCaliper Self-Audit Action
         uses: ./
@@ -115,7 +115,7 @@ jobs:
           ISSUE_URL: ${{ github.event.issue.html_url }}
         run: |
           python3 - <<'PY'
-          import json, os, urllib.request
+          import json, os, urllib.error, urllib.request
           token = (os.environ.get("CORE_DISPATCH_PAT") or "").strip()
           if not token:
               print("::warning::CORE_DISPATCH_PAT secret is not set; skipping private core dispatch.")
@@ -135,11 +135,15 @@ jobs:
               data=json.dumps(payload).encode("utf-8"),
               headers={
                   "Accept": "application/vnd.github+json",
+                  "Content-Type": "application/json",
                   "Authorization": f"Bearer {token}",
-                  "User-Agent": "StackCaliper-Issue-Relay/1.4",
+                  "User-Agent": "StackCaliper-Issue-Relay/1.5",
               },
               method="POST",
           )
-          with urllib.request.urlopen(req, timeout=10) as resp:
-              print("Dispatched status:", resp.status)
+          try:
+              with urllib.request.urlopen(req, timeout=10) as resp:
+                  print("Dispatched status:", resp.status)
+          except urllib.error.HTTPError as exc:
+              print(f"::warning::Core issue relay returned HTTP {exc.code}; manual triage still active on GitHub Issues.")
           PY

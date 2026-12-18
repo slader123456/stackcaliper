@@ -1,0 +1,35 @@
+name: "Verify StackCaliper Action Triggers & Summary"
+
+on:
+  workflow_dispatch: {}
+  pull_request:
+  push:
+    branches: ["main", "dev"]
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  verify-guard-action:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@main
+
+      - name: Run StackCaliper PR Cost, CVE & EOL Guard
+        id: guard
+        uses: slader123456/stackcaliper@latest
+        with:
+          target-path: "."
+          output-format: "sarif"
+          sarif-file: "stackcaliper.sarif"
+          fail-on-findings: "true"
+
+      - name: Show Risk Outputs
+        if: always()
+        run: |
+          echo "Rules Checked: ${{ steps.guard.outputs.active-rules-checked }}"
+          echo "Findings: ${{ steps.guard.outputs.findings-count }}"
+          echo "Risk Score: ${{ steps.guard.outputs.risk-score }}/100 (${{ steps.guard.outputs.risk-grade }})"
+          echo "Raw Points: ${{ steps.guard.outputs.raw-risk-score }}"
+          echo "SLA Window: ${{ steps.guard.outputs.remediation-sla }}"

@@ -1,5 +1,5 @@
 name: "StackCaliper PR Cost, CVE & EOL Guard"
-description: "Scans repositories for retiring payment rails, EOL runtimes, edge config traps, exploited package pins, retired AI models, and leaked secrets."
+description: "Scan PRs for retiring payment rails, EOL runtimes, edge config traps, exploited CVEs, retired AI models, and secrets."
 author: "slader123456"
 branding:
   icon: "shield"
