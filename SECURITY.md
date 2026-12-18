@@ -2,11 +2,11 @@
 
 ## Supported Versions
 
-StackCaliper maintains active security fixes for the current release line (`v1.15.0`) as well as the rolling `@latest` and `@v1` GitHub Action tags.
+StackCaliper maintains active security fixes for the current release line (`v1.16.0`) as well as the rolling `@latest` and `@v1` GitHub Action tags.
 
 | Release / Tag | Supported |
 | :--- | :--- |
-| `v1.15.0` / `@latest` / `@v1` | Yes |
+| `v1.16.0` / `@latest` / `@v1` | Yes |
 | Older pinned minor releases | Upgrade to `@latest` or `@v1` |
 
 ## Reporting a Vulnerability
