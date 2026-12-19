@@ -1,22 +1,26 @@
-# StackCaliper CLI, GitHub Action, API & Remote MCP (v1.16.0)
+# StackCaliper CLI, GitHub Action, API & Remote MCP (v1.20.0)
 
 [![Best Coding Model](https://stackcaliper.ca/api/v1/badges/best-coding.svg)](https://stackcaliper.ca/pricing-radar/)
 [![Best Reasoning Model](https://stackcaliper.ca/api/v1/badges/best-reasoning.svg)](https://stackcaliper.ca/pricing-radar/)
 [![Best Writing Model](https://stackcaliper.ca/api/v1/badges/best-writing.svg)](https://stackcaliper.ca/pricing-radar/)
 [![Active CISA KEV](https://stackcaliper.ca/api/v1/badges/kev-watch.svg)](https://stackcaliper.ca/deprecations/)
-[![EOL Watch](https://stackcaliper.ca/api/v1/badges/eol-alert.svg)](https://stackcaliper.ca/deprecations/)
+[![EOL Runtimes](https://stackcaliper.ca/api/v1/badges/eol-alert.svg)](https://stackcaliper.ca/deprecations/)
 [![Pareto Leader](https://stackcaliper.ca/api/v1/badges/pareto-leader.svg)](https://stackcaliper.ca/pricing-radar/)
 [![Snapshot Freshness](https://stackcaliper.ca/api/v1/badges/snapshot-freshness.svg)](https://stackcaliper.ca/)
 [![Guard Protected](https://stackcaliper.ca/api/v1/badges/guard-protected.svg)](https://stackcaliper.ca/docs/)
 [![Best Value Model](https://stackcaliper.ca/api/v1/badges/best-value-model.svg)](https://stackcaliper.ca/pricing-radar/)
+[![Node 24 CI Ready](https://stackcaliper.ca/api/v1/badges/node24-ci-ready.svg)](https://stackcaliper.ca/docs/)
+[![Runtime EOL Shield](https://stackcaliper.ca/api/v1/badges/runtime-eol-shield.svg)](https://stackcaliper.ca/deprecations/)
+[![AI Budget Caliper](https://stackcaliper.ca/api/v1/badges/ai-budget-caliper.svg)](https://stackcaliper.ca/pricing-radar/)
 [![Dedup Feed Coverage](https://stackcaliper.ca/api/v1/badges/dedup-feed-coverage.svg)](https://stackcaliper.ca/)
+[![Stack Risk Card](https://stackcaliper.ca/api/v1/badges/stack-risk-card.svg)](https://stackcaliper.ca/)
 
 **StackCaliper** tracks 2,100+ deduplicated AI model benchmarks (Coding, Writing, Reasoning), cloud compute/GPU/storage SKUs, software End-of-Life dates, and actively exploited CVEs across 714 curated official feeds (CISA KEV, OSV, NVD, FIRST EPSS, 25+ cloud & AI vendors) with 1812 A3 SVG/JSON technical charts, Shared Team Workspaces, and PR Risk Score gates in CI across 800+ rules via `stackcaliper-guard`.
 
 > **Install on GitHub Marketplace:** [StackCaliper PR Cost, CVE & EOL Guard Action](https://github.com/marketplace/actions/stackcaliper-pr-cost-cve-eol-guard)  
-> **Full 12-Guide Manual:** [Read Step-by-Step Guides on GitHub Wiki](https://github.com/slader123456/stackcaliper/wiki)
+> **Full 12-Guide Manual (Synced 1:1 With Website /docs/):** [Read Step-by-Step Guides on GitHub Wiki](https://github.com/slader123456/stackcaliper/wiki)
 
-## 1. Add to GitHub Actions in 2 Minutes
+## 1. Quickstart: 5-Minute GitHub Action
 
 Create `.github/workflows/stackcaliper-guard.yml` in any repository:
 
@@ -48,7 +52,7 @@ jobs:
           fail-on-findings: "true"
 
       - name: Upload SARIF report to GitHub Code Scanning
-        if: always()
+        if: always() && hashFiles('stackcaliper.sarif') != ''
         uses: github/codeql-action/upload-sarif@v4
         with:
           sarif_file: "stackcaliper.sarif"
@@ -68,7 +72,7 @@ jobs:
 | `raw-risk-score` | `45` | Uncapped sum of per-finding risk points before 100 ceiling |
 | `risk-grade` | `D` | Risk letter grade (A clean through F critical) |
 | `remediation-sla` | `Immediate (24h)` | Recommended remediation SLA window |
-| `active-rules-checked` | `897` | Total built-in and live feed-compiled rules evaluated |
+| `active-rules-checked` | `866` | Total built-in and live feed-compiled rules evaluated |
 | `sarif-file` | `stackcaliper.sarif` | Written SARIF file path when sarif-file input is set |
 
 Every workflow run emits an automatic Markdown PR Category Breakdown & per-finding Points table in the GitHub Job Summary. Pin evergreen floating tags (`@latest`, `@main`, or `@v1`) to receive automated rule and scanner updates without changing workflows, or pin an immutable `vX.Y.Z` tag / commit SHA for strict locked builds.
@@ -81,11 +85,13 @@ Prerequisites: Git and the Cargo toolchain installed locally.
 # Clone and build the standalone local scanner binary (zero source uploads)
 git clone https://github.com/slader123456/stackcaliper.git
 cargo build --release --manifest-path stackcaliper/rust-guard/Cargo.toml
+./stackcaliper/rust-guard/target/release/stackcaliper-guard --version
 ./stackcaliper/rust-guard/target/release/stackcaliper-guard ./your-repo --format text --strict
-./stackcaliper/rust-guard/target/release/stackcaliper-guard ./your-repo --format sarif --output stackcaliper.sarif
+./stackcaliper/rust-guard/target/release/stackcaliper-guard ./your-repo --format json --summary-markdown report.md
+./stackcaliper/rust-guard/target/release/stackcaliper-guard ./your-repo --format sarif > stackcaliper.sarif
 ```
 
-Supported flags: `--format text`, `--format json`, `--format sarif`, `--output`, `--summary-markdown report.md`, `--strict`, `--version`.
+Supported flags: `--format text`, `--format json`, `--format sarif`, `--summary-markdown report.md`, `--strict`, `--version`, `--help`.
 
 Verify Action triggers and clean baselines against the bundled fixtures:
 
@@ -148,7 +154,7 @@ curl -s -X POST -H "Authorization: Bearer sc_live_your_enterprise_key" \
 # 2. Or paste zero-format CSV, TSV, pipe table, or CLI output directly via raw_text
 curl -s -X POST -H "Authorization: Bearer sc_live_your_enterprise_key" \
   -H "Content-Type: application/json" \
-  -d '{"provider": "multi", "currency": "CAD", "raw_text": "provider,sku,monthly_spend_usd,runtime\\nazure,Azure AKS,320,Kubernetes 1.30\\naws,AWS EC2 Graviton4 c8g.2xlarge,340,Amazon Linux 2023"}' \
+  -d '{"provider": "multi", "currency": "CAD", "raw_text": "provider,sku,monthly_spend_usd,runtime\\nazure,Azure AKS,280,Kubernetes 1.30\\naws,AWS EC2 Graviton4 c8g.2xlarge,340,Amazon Linux 2023"}' \
   "https://stackcaliper.ca/api/v1/tenant/audit"
 ```
 

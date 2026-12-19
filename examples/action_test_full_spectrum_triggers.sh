@@ -3,6 +3,7 @@
 set -euo pipefail
 
 ROOT_REPO="${1:-$(cd "$(dirname "$0")/.." && pwd)}"
+export PATH="${HOME}/.cargo/bin:/usr/share/rust/.cargo/bin:/usr/local/cargo/bin:${PATH}"
 WORK_DIR="$(mktemp -d)"
 trap 'rm -rf "${WORK_DIR}"' EXIT
 
@@ -36,7 +37,7 @@ md = open(sys.argv[2], encoding="utf-8").read()
 sarif = json.load(open(sys.argv[3], encoding="utf-8"))
 assert rep.get("count", 0) >= 3, f"Expected >= 3 findings, got {rep}"
 assert rep.get("risk_score", 0) > 0, f"Expected positive risk score, got {rep}"
-assert "Risk Score" in md and "Category Breakdown" in md and "Findings Breakdown" in md, "Summary markdown incomplete"
+assert "Risk Score" in md and "### Category Breakdown" in md and "### Findings & Per-Finding Points" in md, "Summary markdown incomplete"
 assert sarif.get("version") == "2.1.0" and len(sarif.get("runs", [{}])[0].get("results", [])) >= 3
 print(f"[PASS] Full-spectrum triggers verified: {rep['count']} findings, score={rep['risk_score']}/100 ({rep['risk_grade']}), SARIF valid.")
 PY

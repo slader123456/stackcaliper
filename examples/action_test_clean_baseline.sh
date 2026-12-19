@@ -3,6 +3,7 @@
 set -euo pipefail
 
 ROOT_REPO="${1:-$(cd "$(dirname "$0")/.." && pwd)}"
+export PATH="${HOME}/.cargo/bin:/usr/share/rust/.cargo/bin:/usr/local/cargo/bin:${PATH}"
 WORK_DIR="$(mktemp -d)"
 trap 'rm -rf "${WORK_DIR}"' EXIT
 
@@ -27,5 +28,6 @@ import json, sys
 rep = json.load(open(sys.argv[1], encoding="utf-8"))
 assert rep.get("count") == 0, f"Expected 0 findings on clean baseline, got {rep}"
 assert rep.get("risk_score") == 0, f"Expected risk_score 0, got {rep}"
-print(f"[PASS] Clean baseline verified: 0 findings across {rep.get('rules_checked')} active rules.")
+assert int(rep.get("active_rules_checked", 0)) > 500, f"Expected >500 active rules, got {rep.get('active_rules_checked')}"
+print(f"[PASS] Clean baseline verified: 0 findings across {rep.get('active_rules_checked')} active rules.")
 PY

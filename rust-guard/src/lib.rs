@@ -1,6 +1,6 @@
 //! StackCaliper zero-dependency static repository scanner for PR gates and local CLI checks.
 //!
-//! SCRIPT_VERSION = "1.9.0"
+//! SCRIPT_VERSION = "1.18.0"
 //! ROOT_CAUSE_HISTORY:
 //! - RCH-RUST-GUARD-001: Python-only scanner required Python 3.11+ inside every target CI runner.
 //!   Invariant: Compile a self-contained std-only Rust binary implementing full parity across SC-* rules and SARIF 2.1.0.
@@ -14,6 +14,8 @@
 //!   Invariant: Mirror expanded Node-20 tag/SHA detection in 1:1 parity with scanner.py.
 //! - RCH-RUST-GUARD-006: PR Job Summary Markdown lacked status SVG badges, GitHub callout alerts, and diff remediation blocks matching Python Guard.
 //!   Invariant: Emit identical status badges, [!TIP]/[!WARNING]/[!CAUTION] callouts, breakdown tables, and diff remediation blocks cleanly.
+//! - RCH-RUST-GUARD-007: SC-PY-001 false-positived on gitpython==3.1.43 and python:3.12-alpine3.9, single-file non-workflow YAMLs disabled SC-IAC-*, node: checks lacked digit boundaries, and remediation text named an internal vendor.
+//!   Invariant: Mirror Python scanner.py SC-PY-001/SC-NODE-001 anchors, single-file workflow YAML detection, requirements-prod.txt, and Worker secret bindings text in 1:1 parity.
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::fmt;
@@ -21,7 +23,7 @@ use std::fs;
 use std::io;
 use std::path::{Path, PathBuf};
 
-pub const SCRIPT_VERSION: &str = "1.9.0";
+pub const SCRIPT_VERSION: &str = "1.19.0";
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct GuardFinding {
@@ -770,7 +772,7 @@ fn check_wrangler_file(path: &Path, rel: &str, findings: &mut Vec<GuardFinding>)
             level: "warning".to_string(),
             file_path: rel.to_string(),
             line: 1,
-            message: "Legacy wrangler.toml configuration detected; Cloudflare Workers schemas target wrangler.jsonc.".to_string(),
+            message: "Legacy wrangler.toml configuration detected; Worker schemas target wrangler.jsonc.".to_string(),
             remediation: "Migrate wrangler.toml to wrangler.jsonc with observability.traces.enabled=true and limits.cpu_ms.".to_string(),
             estimated_monthly_savings_usd: None,
         });
@@ -866,6 +868,35 @@ fn check_wrangler_file(path: &Path, rel: &str, findings: &mut Vec<GuardFinding>)
     }
 }
 
+fn strip_toml_inline_comment(line: &str) -> &str {
+    let mut in_q: Option<char> = None;
+    for (idx, ch) in line.char_indices() {
+        if let Some(q) = in_q {
+            if ch == q {
+                in_q = None;
+            }
+        } else if ch == '\'' || ch == '"' {
+            in_q = Some(ch);
+        } else if ch == '#' {
+            return &line[..idx];
+        }
+    }
+    line
+}
+
+fn has_workflow_eol_python(code_part: &str) -> bool {
+    if let Some(pos) = code_part.find("python-version") {
+        let prev_ok = pos == 0 || code_part.as_bytes()[pos - 1].is_ascii_whitespace();
+        if prev_ok {
+            let after_key = code_part[pos + "python-version".len()..].trim_start();
+            if let Some(val) = after_key.strip_prefix(':') {
+                return contains_eol_python_ver(val);
+            }
+        }
+    }
+    false
+}
+
 fn contains_eol_python_ver(line: &str) -> bool {
     let bytes = line.as_bytes();
     let needle = b"3.";
@@ -887,19 +918,111 @@ fn contains_eol_python_ver(line: &str) -> bool {
 
 fn contains_eol_node_ver(line: &str) -> bool {
     let lower = line.to_ascii_lowercase();
+    let bytes = lower.as_bytes();
     for ver in ["14", "16", "18", "21"] {
-        for pat in [
-            format!("node:{ver}"),
-            format!("node-version: '{ver}'"),
-            format!("node-version: \"{ver}\""),
-            format!("node-version: {ver}"),
-        ] {
-            if lower.contains(&pat) {
-                return true;
+        let needle = format!("node:{ver}");
+        let nb = needle.as_bytes();
+        let mut i = 0;
+        while i + nb.len() <= bytes.len() {
+            if &bytes[i..i + nb.len()] == nb {
+                let prev_ok = i == 0 || !bytes[i - 1].is_ascii_alphanumeric();
+                let next_ok = i + nb.len() == bytes.len() || !bytes[i + nb.len()].is_ascii_digit();
+                if prev_ok && next_ok {
+                    return true;
+                }
             }
+            i += 1;
+        }
+        let mut pos = 0;
+        while let Some(rel_idx) = lower[pos..].find("node-version") {
+            let start = pos + rel_idx;
+            let prev_ok = start == 0 || !bytes[start - 1].is_ascii_alphanumeric();
+            let mut j = start + "node-version".len();
+            while j < bytes.len() && bytes[j].is_ascii_whitespace() {
+                j += 1;
+            }
+            if prev_ok && j < bytes.len() && bytes[j] == b':' {
+                j += 1;
+                while j < bytes.len() && bytes[j].is_ascii_whitespace() {
+                    j += 1;
+                }
+                if j < bytes.len() && (bytes[j] == b'\'' || bytes[j] == b'"') {
+                    j += 1;
+                }
+                let vb = ver.as_bytes();
+                if j + vb.len() <= bytes.len() && &bytes[j..j + vb.len()] == vb {
+                    let next_ok = j + vb.len() == bytes.len() || !bytes[j + vb.len()].is_ascii_digit();
+                    if next_ok {
+                        return true;
+                    }
+                }
+            }
+            pos = start + "node-version".len();
         }
     }
     false
+}
+
+fn contains_eol_python_prefix(lower: &str, prefix: &str) -> bool {
+    let bytes = lower.as_bytes();
+    let pb = prefix.as_bytes();
+    let mut i = 0;
+    while i + pb.len() + 2 <= bytes.len() {
+        if &bytes[i..i + pb.len()] == pb {
+            let prev_ok = i == 0 || !bytes[i - 1].is_ascii_alphanumeric();
+            let d = bytes[i + pb.len() + 1];
+            let sep = bytes[i + pb.len()];
+            let after = bytes.get(i + pb.len() + 2).copied();
+            if prev_ok && sep == b'.' && d.is_ascii_digit() && !matches!(after, Some(b'0'..=b'9')) {
+                return true;
+            }
+        }
+        i += 1;
+    }
+    false
+}
+
+fn is_eol_python_requirements_line(lower: &str) -> bool {
+    let s = lower.trim_start();
+    let rest = if let Some(r) = s.strip_prefix("python_version") {
+        r
+    } else if let Some(r) = s.strip_prefix("python") {
+        r
+    } else {
+        return false;
+    };
+    let rest = rest.trim_start();
+    let after_op = if let Some(r) = rest.strip_prefix("==") {
+        r
+    } else if let Some(r) = rest.strip_prefix("~=") {
+        r
+    } else if let Some(r) = rest.strip_prefix("<=") {
+        r
+    } else {
+        return false;
+    };
+    let ver = after_op.trim_start();
+    let vb = ver.as_bytes();
+    if vb.len() >= 3 && vb[0] == b'3' && vb[1] == b'.' && vb[2].is_ascii_digit() {
+        let after = vb.get(3).copied();
+        return !matches!(after, Some(b'0'..=b'9'));
+    }
+    false
+}
+
+fn is_eol_python_version_file_line(line: &str) -> bool {
+    let s = line.trim();
+    let sb = s.as_bytes();
+    if sb.len() < 3 || sb[0] != b'3' || sb[1] != b'.' || !sb[2].is_ascii_digit() {
+        return false;
+    }
+    if sb.len() == 3 {
+        return true;
+    }
+    if sb[3] != b'.' || sb.len() == 4 {
+        return false;
+    }
+    sb[4..].iter().all(|b| b.is_ascii_digit())
 }
 
 fn has_live_secret_pattern(line: &str) -> bool {
@@ -1006,7 +1129,7 @@ fn check_workflow_file(path: &Path, rel: &str, findings: &mut Vec<GuardFinding>)
                 estimated_monthly_savings_usd: None,
             });
         }
-        if code_part.contains("python-version") && contains_eol_python_ver(code_part) {
+        if has_workflow_eol_python(code_part) {
             findings.push(GuardFinding {
                 rule_id: "SC-PY-001".to_string(),
                 level: "warning".to_string(),
@@ -1068,6 +1191,7 @@ fn check_manifest_or_code_file(path: &Path, rel: &str, findings: &mut Vec<GuardF
             | "package.json"
             | "requirements.txt"
             | "requirements-dev.txt"
+            | "requirements-prod.txt"
             | "Cargo.toml"
             | ".python-version"
             | ".nvmrc"
@@ -1086,7 +1210,7 @@ fn check_manifest_or_code_file(path: &Path, rel: &str, findings: &mut Vec<GuardF
     ];
     let is_cve_manifest = matches!(
         fname,
-        "pyproject.toml" | "package.json" | "requirements.txt" | "requirements-dev.txt" | "Cargo.toml"
+        "pyproject.toml" | "package.json" | "requirements.txt" | "requirements-dev.txt" | "requirements-prod.txt" | "Cargo.toml"
     );
 
     if is_manifest {
@@ -1120,11 +1244,39 @@ fn check_manifest_or_code_file(path: &Path, rel: &str, findings: &mut Vec<GuardF
                     estimated_monthly_savings_usd: None,
                 });
             }
-            if ((fname == "pyproject.toml" && lower.contains("requires-python"))
-                || (fname.starts_with("requirements") && lower.contains("python"))
-                || fname == ".python-version"
-                || (fname == "Dockerfile" && lower.contains("python:3.")))
-                && contains_eol_python_ver(line)
+            if fname == "pyproject.toml" {
+                let toml_code = strip_toml_inline_comment(line);
+                let toml_low = toml_code.to_ascii_lowercase();
+                if let Some(pos) = toml_low.find("requires-python") {
+                    let after_key = toml_code[pos + "requires-python".len()..].trim_start();
+                    if let Some(val) = after_key.strip_prefix('=') {
+                        if contains_eol_python_ver(val) {
+                            findings.push(GuardFinding {
+                                rule_id: "SC-PY-001".to_string(),
+                                level: "warning".to_string(),
+                                file_path: rel.to_string(),
+                                line: lineno,
+                                message: "End-of-life Python floor (<3.10) declared in pyproject.toml.".to_string(),
+                                remediation: "Raise requires-python to >=3.11.".to_string(),
+                                estimated_monthly_savings_usd: None,
+                            });
+                        }
+                    }
+                }
+            }
+            if fname.starts_with("requirements") && is_eol_python_requirements_line(&lower) {
+                findings.push(GuardFinding {
+                    rule_id: "SC-PY-001".to_string(),
+                    level: "warning".to_string(),
+                    file_path: rel.to_string(),
+                    line: lineno,
+                    message: "End-of-life Python pin (<3.10) declared in requirements.".to_string(),
+                    remediation: "Upgrade Python target to >=3.11.".to_string(),
+                    estimated_monthly_savings_usd: None,
+                });
+            }
+            if (fname == ".python-version" && is_eol_python_version_file_line(line))
+                || (fname == "Dockerfile" && contains_eol_python_prefix(&lower, "python:3"))
             {
                 findings.push(GuardFinding {
                     rule_id: "SC-PY-001".to_string(),
@@ -1201,7 +1353,7 @@ fn check_manifest_or_code_file(path: &Path, rel: &str, findings: &mut Vec<GuardF
                     file_path: rel.to_string(),
                     line: lineno,
                     message: "Hardcoded credential pattern detected in source code.".to_string(),
-                    remediation: "Load secret from environment variables or Cloudflare secret bindings.".to_string(),
+                    remediation: "Load secrets exclusively from environment variables or Worker secret bindings.".to_string(),
                     estimated_monthly_savings_usd: None,
                 });
             }
@@ -1343,8 +1495,17 @@ pub fn scan_repository(target: &Path) -> io::Result<Vec<GuardFinding>> {
                 check_wrangler_file(&root, rel, &mut findings);
                 run_compiled_rules_on_file(&root, rel, false, &mut findings);
             } else if matches!(ext, "yml" | "yaml") {
-                check_workflow_file(&root, rel, &mut findings);
-                run_compiled_rules_on_file(&root, rel, true, &mut findings);
+                let text_single = fs::read_to_string(&root).unwrap_or_default();
+                let is_wf_yaml = matches!(rel, "action.yml" | "action.yaml")
+                    || (text_single.contains("runs-on:") && text_single.contains("steps:"))
+                    || (text_single.contains("on:") && text_single.contains("jobs:"));
+                if is_wf_yaml {
+                    check_workflow_file(&root, rel, &mut findings);
+                    run_compiled_rules_on_file(&root, rel, true, &mut findings);
+                } else {
+                    check_manifest_or_code_file(&root, rel, &mut findings);
+                    run_compiled_rules_on_file(&root, rel, false, &mut findings);
+                }
             } else {
                 check_manifest_or_code_file(&root, rel, &mut findings);
                 run_compiled_rules_on_file(&root, rel, false, &mut findings);

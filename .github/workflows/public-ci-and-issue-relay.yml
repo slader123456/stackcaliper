@@ -13,33 +13,62 @@ on:
 
 permissions:
   contents: read
-  issues: write
-  pull-requests: write
 
 jobs:
   rust-guard-ci:
     if: github.event_name != 'issues'
+    permissions:
+      contents: read
+      pull-requests: write
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - name: Checkout public repo
+        id: checkout
+        continue-on-error: true
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
-      - name: Run Guard unit tests, strict lint, and OpenAPI/example checks
+      - name: Retry checkout on transient 503
+        if: steps.checkout.outcome != 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO_FULL: ${{ github.repository }}
+          TARGET_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          git init -q .
+          git remote set-url origin "https://github.com/${REPO_FULL}.git" || git remote add origin "https://github.com/${REPO_FULL}.git"
+          AUTH_B64="$(printf 'x-access-token:%s' "${GH_TOKEN}" | base64 | tr -d '\n')"
+          git config --local "http.https://github.com/.extraheader" "AUTHORIZATION: basic ${AUTH_B64}"
+          for d in 4 8 16 25; do
+            if git -c http.version=HTTP/1.1 fetch --no-tags --depth=1 origin "${TARGET_SHA}" && git checkout --force FETCH_HEAD; then
+              git config --local --unset-all "http.https://github.com/.extraheader" || true
+              exit 0
+            fi
+            sleep "${d}"
+          done
+          git config --local --unset-all "http.https://github.com/.extraheader" || true
+          exit 1
+
+      - name: Ensure cargo toolchain & run Guard tests, lint, fixtures, and OpenAPI checks
         run: |
           export PATH="${HOME}/.cargo/bin:${PATH}"
+          if ! command -v cargo >/dev/null 2>&1; then
+            curl --proto '=https' --tlsv1.2 -sSf --retry 5 --retry-all-errors --retry-delay 2 https://sh.rustup.rs | sh -s -- -y --profile minimal --component clippy
+            export PATH="${HOME}/.cargo/bin:${PATH}"
+          fi
           cargo test --manifest-path rust-guard/Cargo.toml
           cargo clippy --manifest-path rust-guard/Cargo.toml -- -D warnings
           cargo run --manifest-path rust-guard/Cargo.toml -- . --format json > /tmp/guard-report.json || true
           cargo run --manifest-path rust-guard/Cargo.toml -- . --strict --summary-markdown /tmp/guard-summary.md
-          if [ -n "${GITHUB_STEP_SUMMARY:-}" ] && [ -s /tmp/guard-summary.md ]; then
-            cat /tmp/guard-summary.md >> "${GITHUB_STEP_SUMMARY}"
-          fi
           python3 -m json.tool openapi.json > /dev/null
           python3 -m py_compile examples/python_client.py
+          if command -v node >/dev/null 2>&1; then node --check examples/node_mcp_and_rest.mjs; fi
           bash -n examples/curl_cookbook.sh examples/action_test_clean_baseline.sh examples/action_test_full_spectrum_triggers.sh
+          bash examples/action_test_clean_baseline.sh .
+          bash examples/action_test_full_spectrum_triggers.sh .
 
       - name: Run StackCaliper Self-Audit Action
         uses: ./
@@ -55,7 +84,7 @@ jobs:
           PR_NUM: ${{ github.event.pull_request.number }}
         run: |
           python3 - <<'PY'
-          import json, os, urllib.error, urllib.request
+          import json, os, time, urllib.error, urllib.request
           token = (os.environ.get("GH_TOKEN") or "").strip()
           repo = os.environ.get("REPO_NAME", "")
           pr_num = os.environ.get("PR_NUM", "")
@@ -64,18 +93,30 @@ jobs:
           hdrs = {
               "Accept": "application/vnd.github+json",
               "Authorization": f"Bearer {token}",
+              "X-GitHub-Api-Version": "2022-11-28",
               "Content-Type": "application/json",
-              "User-Agent": "StackCaliper-Public-CI/1.11",
+              "User-Agent": "StackCaliper-Public-CI/1.12",
           }
-          req = urllib.request.Request(
-              f"https://api.github.com/repos/{repo}/pulls/{pr_num}/requested_reviewers",
-              data=json.dumps({"reviewers": ["copilot-pull-request-reviewer[bot]"]}).encode("utf-8"),
-              headers=hdrs,
-              method="POST",
-          )
+          def gh_api(method, url, payload=None):
+              data = json.dumps(payload).encode("utf-8") if payload is not None else None
+              for att in range(3):
+                  try:
+                      with urllib.request.urlopen(urllib.request.Request(url, data=data, headers=hdrs, method=method), timeout=15) as r:
+                          raw = r.read().decode("utf-8")
+                          return r.status, (json.loads(raw) if raw else {})
+                  except urllib.error.HTTPError as exc:
+                      if exc.code in (429, 500, 502, 503, 504) and att < 2:
+                          time.sleep(2 ** att)
+                          continue
+                      raise
+                  except (urllib.error.URLError, TimeoutError, OSError):
+                      if att < 2:
+                          time.sleep(2 ** att)
+                          continue
+                      raise
           try:
-              with urllib.request.urlopen(req, timeout=10) as resp:
-                  print("Requested Copilot review:", resp.status)
+              st_r, _ = gh_api("POST", f"https://api.github.com/repos/{repo}/pulls/{pr_num}/requested_reviewers", {"reviewers": ["copilot-pull-request-reviewer[bot]"]})
+              print("Requested Copilot review:", st_r)
           except urllib.error.HTTPError as exc:
               print(f"::notice::Copilot reviewer request returned HTTP {exc.code} (repository ruleset handles Copilot review automatically when active).")
           marker = "<!-- stackcaliper-public-pr-review -->"
@@ -86,22 +127,17 @@ jobs:
               f"- **Risk Score:** `{rep.get('risk_score', 0)}/100` (Grade: `{rep.get('risk_grade', 'A')}`)\n"
               f"- **Findings:** `{rep.get('count', 0)}` | **SLA:** {rep.get('remediation_sla', 'Clean (0 findings)')}\n"
           )
-          list_req = urllib.request.Request(f"https://api.github.com/repos/{repo}/issues/{pr_num}/comments?per_page=30", headers=hdrs)
-          with urllib.request.urlopen(list_req, timeout=10) as r:
-              comments = json.loads(r.read().decode("utf-8"))
+          _, comments = gh_api("GET", f"https://api.github.com/repos/{repo}/issues/{pr_num}/comments?per_page=30")
           existing = next((c for c in comments if isinstance(c, dict) and marker in str(c.get("body", ""))), None)
-          c_req = urllib.request.Request(
-              f"https://api.github.com/repos/{repo}/issues/comments/{existing['id']}" if existing else f"https://api.github.com/repos/{repo}/issues/{pr_num}/comments",
-              data=json.dumps({"body": body}).encode("utf-8"),
-              headers=hdrs,
-              method=("PATCH" if existing else "POST"),
-          )
-          with urllib.request.urlopen(c_req, timeout=10) as resp:
-              print("Sticky PR Guard comment status:", resp.status)
+          c_url = f"https://api.github.com/repos/{repo}/issues/comments/{existing['id']}" if existing else f"https://api.github.com/repos/{repo}/issues/{pr_num}/comments"
+          c_st, _ = gh_api("PATCH" if existing else "POST", c_url, {"body": body})
+          print("Sticky PR Guard comment status:", c_st)
           PY
 
   relay-issue-to-core:
     if: github.event_name == 'issues'
+    permissions:
+      contents: read
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
@@ -141,9 +177,22 @@ jobs:
               },
               method="POST",
           )
-          try:
-              with urllib.request.urlopen(req, timeout=10) as resp:
-                  print("Dispatched status:", resp.status)
-          except urllib.error.HTTPError as exc:
-              print(f"::warning::Core issue relay returned HTTP {exc.code}; manual triage still active on GitHub Issues.")
+          import time
+          last_err = None
+          for attempt in range(3):
+              try:
+                  with urllib.request.urlopen(req, timeout=10) as resp:
+                      print("Dispatched status:", resp.status)
+                      last_err = None
+                      break
+              except urllib.error.HTTPError as exc:
+                  last_err = exc
+                  if exc.code not in (429, 500, 502, 503, 504) or attempt == 2:
+                      raise SystemExit(f"Core issue relay failed with HTTP {exc.code}.")
+                  time.sleep(2 ** attempt)
+              except (urllib.error.URLError, TimeoutError, OSError) as exc:
+                  last_err = exc
+                  if attempt == 2:
+                      raise SystemExit(f"Core issue relay transport error: {exc}")
+                  time.sleep(2 ** attempt)
           PY

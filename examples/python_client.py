@@ -8,7 +8,7 @@ import os
 import urllib.parse
 import urllib.request
 
-BASE_URL = os.environ.get("STACKCALIPER_URL", "https://stackcaliper.ca").rstrip("/")
+BASE_URL = (os.environ.get("STACKCALIPER_BASE_URL") or os.environ.get("STACKCALIPER_URL") or "https://stackcaliper.ca").rstrip("/")
 API_KEY = os.environ.get("STACKCALIPER_API_KEY", "").strip()
 
 
@@ -16,7 +16,7 @@ def api_get(path: str, params: dict[str, str] | None = None) -> dict[str, object
     url = f"{BASE_URL}{path}"
     if params:
         url = f"{url}?{urllib.parse.urlencode(params)}"
-    headers = {"Accept": "application/json", "User-Agent": "StackCaliper-Python-Example/1.4"}
+    headers = {"Accept": "application/json", "User-Agent": "StackCaliper-Python-Example/1.5"}
     if API_KEY:
         headers["Authorization"] = f"Bearer {API_KEY}"
     req = urllib.request.Request(url, headers=headers, method="GET")
@@ -25,7 +25,7 @@ def api_get(path: str, params: dict[str, str] | None = None) -> dict[str, object
 
 
 def mcp_call(tool_name: str, arguments: dict[str, object]) -> dict[str, object]:
-    headers = {"Content-Type": "application/json", "User-Agent": "StackCaliper-Python-Example/1.4"}
+    headers = {"Content-Type": "application/json", "User-Agent": "StackCaliper-Python-Example/1.5"}
     if API_KEY:
         headers["Authorization"] = f"Bearer {API_KEY}"
     payload = {
@@ -40,6 +40,8 @@ def mcp_call(tool_name: str, arguments: dict[str, object]) -> dict[str, object]:
 
 
 if __name__ == "__main__":
+    if not API_KEY:
+        raise SystemExit("Export STACKCALIPER_API_KEY=sc_live_... (free key at https://stackcaliper.ca/account/) before running this client.")
     kevs = api_get("/api/v1/advisories", {"q": "netscaler", "only_kev": "true", "currency": "CAD", "lang": "en"})
     print(f"Matched NetScaler KEV advisories: {kevs.get('count', 0)} (total {kevs.get('total_available', 0)})")
 
@@ -50,7 +52,10 @@ if __name__ == "__main__":
         "currency": "CAD",
         "current_sku": "gpt-4o",
     })
-    print("Top Coding Model Recommendation:", json.dumps(rec.get("recommended"), indent=2))
+    recs = rec.get("recommendations") if isinstance(rec.get("recommendations"), list) else []
+    print("Top Coding Model Recommendation:", json.dumps(recs[0] if recs else None, indent=2))
 
-    mcp_res = mcp_call("audit_cve_and_eol", {"only_kev": True, "limit": 5})
+    mcp_res = mcp_call("audit_cve_and_eol", {"only_kev": True})
+    if mcp_res.get("error"):
+        raise RuntimeError(f"MCP tool error: {mcp_res['error']}")
     print("MCP tools/call result keys:", list((mcp_res.get("result") or {}).keys()))

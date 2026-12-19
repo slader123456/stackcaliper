@@ -89,13 +89,38 @@ fn main() {
 
     if let Some(md_path) = summary_md {
         let md = findings_to_markdown(&findings);
-        if let Err(err) = fs::write(&md_path, md) {
-            eprintln!("[ERROR] Failed writing Markdown summary to {}: {err}", md_path.display());
-            process::exit(2);
+        let unchanged = fs::read_to_string(&md_path).ok().as_deref() == Some(md.as_str());
+        if !unchanged {
+            if let Some(parent) = md_path.parent() {
+                if !parent.as_os_str().is_empty() {
+                    let _ = fs::create_dir_all(parent);
+                }
+            }
+            if let Err(err) = fs::write(&md_path, md) {
+                eprintln!("[ERROR] Failed writing Markdown summary to {}: {err}", md_path.display());
+                process::exit(2);
+            }
         }
     }
 
     let summary = compute_risk_summary(&findings);
+    if let Ok(gh_out) = env::var("GITHUB_OUTPUT") {
+        if !gh_out.trim().is_empty() {
+            use std::io::Write;
+            if let Ok(mut fh) = fs::OpenOptions::new().create(true).append(true).open(&gh_out) {
+                let _ = write!(
+                    fh,
+                    "count={}\nrisk_score={}\nraw_risk_score={}\nrisk_grade={}\nremediation_sla={}\nactive_rules_checked={}\n",
+                    summary.count,
+                    summary.risk_score,
+                    summary.raw_score,
+                    summary.risk_grade,
+                    summary.remediation_sla,
+                    summary.active_rules_checked
+                );
+            }
+        }
+    }
     match format.as_str() {
         "sarif" => println!("{}", findings_to_sarif(&findings)),
         "json" => println!("{}", findings_to_json(&findings)),

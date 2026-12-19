@@ -70,7 +70,7 @@ runs:
         esac
         if [ -n "${INPUT_SARIF_FILE}" ]; then
           case "${INPUT_SARIF_FILE}" in
-            /*|*..*)
+            /*|..|../*|*/../*|*/..)
               echo "::error::Invalid sarif-file '${INPUT_SARIF_FILE}'. Must be a relative path inside the workspace."
               exit 2
               ;;
@@ -84,23 +84,31 @@ runs:
         if [ "${INPUT_FAIL_ON_FINDINGS}" = "true" ]; then
           EXTRA_FLAGS+=(--strict)
         fi
+        if ! command -v cargo >/dev/null 2>&1; then
+          curl --retry 5 --retry-all-errors --retry-delay 2 --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal
+          export PATH="${HOME}/.cargo/bin:${PATH}"
+        fi
         cargo build --release --manifest-path "${ACTION_DIR}/rust-guard/Cargo.toml" --quiet
         BIN="${ACTION_DIR}/rust-guard/target/release/stackcaliper-guard"
         SUMMARY_TMP="$(mktemp)"
         printf '\033[1;36m==> StackCaliper PR Cost, CVE & EOL Guard (Risk Score + Annotations)\033[0m\n'
         set +e
-        OUT="$("${BIN}" "${TARGET}" --format "${INPUT_OUTPUT_FORMAT}" --summary-markdown "${SUMMARY_TMP}" "${EXTRA_FLAGS[@]}")"
+        GITHUB_OUTPUT="" "${BIN}" "${TARGET}" --format "${INPUT_OUTPUT_FORMAT}" --summary-markdown "${SUMMARY_TMP}" "${EXTRA_FLAGS[@]}"
         RC=$?
         set -e
-        printf '%s\n' "${OUT}"
         if [ -n "${INPUT_SARIF_FILE}" ]; then
           mkdir -p "$(dirname "${INPUT_SARIF_FILE}")"
-          "${BIN}" "${TARGET}" --format sarif > "${INPUT_SARIF_FILE}" || true
+          GITHUB_OUTPUT="" "${BIN}" "${TARGET}" --format sarif > "${INPUT_SARIF_FILE}" || true
         fi
-        JSON_REPORT="$("${BIN}" "${TARGET}" --format json)"
-        python3 - "${JSON_REPORT}" "${GITHUB_OUTPUT:-}" "${INPUT_SARIF_FILE}" <<'PY'
+        JSON_TMP="$(mktemp)"
+        GITHUB_OUTPUT="" "${BIN}" "${TARGET}" --format json > "${JSON_TMP}" || true
+        python3 - "${JSON_TMP}" "${GITHUB_OUTPUT:-}" "${INPUT_SARIF_FILE}" <<'PY'
         import json, sys
-        data = json.loads(sys.argv[1])
+        try:
+            with open(sys.argv[1], encoding="utf-8") as rf:
+                data = json.load(rf)
+        except Exception:
+            data = {}
         out_path = sys.argv[2]
         sarif_path = sys.argv[3]
         if out_path:
@@ -115,6 +123,7 @@ runs:
                     f"sarif_file={sarif_path}\n"
                 )
         PY
+        rm -f "${JSON_TMP}"
         if [ -n "${GITHUB_STEP_SUMMARY:-}" ] && [ -s "${SUMMARY_TMP}" ]; then
           cat "${SUMMARY_TMP}" >> "${GITHUB_STEP_SUMMARY}"
         fi

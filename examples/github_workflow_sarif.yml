@@ -25,6 +25,12 @@ jobs:
           sarif-file: "stackcaliper.sarif"
           fail-on-findings: "true"
 
+      - name: Upload SARIF report to GitHub Code Scanning
+        if: always() && hashFiles('stackcaliper.sarif') != ''
+        uses: github/codeql-action/upload-sarif@v4
+        with:
+          sarif_file: "stackcaliper.sarif"
+
       - name: Print Risk Score & SLA
         if: always()
         run: |

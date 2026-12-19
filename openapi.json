@@ -12,7 +12,7 @@
   "info": {
     "description": "Priority-ordered AI coding/writing/reasoning benchmarks, pricing diffs, NVD/CISA CVEs, runtime EOL dates, live ISO currency conversion (CAD default), 12-language localization, Remote MCP tools, Shared Team Workspaces, multi-key vaults, filtered alert webhooks, universal attribute queries, and 1812 A3 SVG & JSON technical charts.",
     "title": "StackCaliper AI Benchmarks, Pricing Diff, CVE & Vector Plate API",
-    "version": "1.9.0"
+    "version": "1.20.0"
   },
   "openapi": "3.1.0",
   "paths": {
@@ -264,6 +264,13 @@
           {
             "in": "query",
             "name": "status",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "unit",
             "schema": {
               "type": "string"
             }
@@ -663,6 +670,13 @@
           },
           {
             "in": "query",
+            "name": "unit",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
             "name": "ecosystem",
             "schema": {
               "type": "string"
@@ -905,6 +919,13 @@
           {
             "in": "query",
             "name": "status",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "unit",
             "schema": {
               "type": "string"
             }

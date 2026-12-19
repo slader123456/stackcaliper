@@ -1,9 +1,9 @@
 [package]
 name = "stackcaliper-guard"
-version = "1.9.0"
+version = "1.19.0"
 edition = "2021"
 license = "MIT"
-description = "Fast zero-dependency repository guard for AI cost drift, EOL runtimes, Cloudflare caps, and credential leaks."
+description = "Fast zero-dependency repository guard for AI cost drift, EOL runtimes, edge worker caps, and credential leaks."
 repository = "https://github.com/slader123456/stackcaliper"
 homepage = "https://stackcaliper.ca"
 
